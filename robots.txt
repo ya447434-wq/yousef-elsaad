@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ya447434-wq.github.io/yousef-elsaad/sitemap.xml
