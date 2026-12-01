@@ -60,6 +60,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.8);backdrop
 .stage-wrap{position:relative;width:min(900px,94vw);margin:44px auto 0}
 .spin-stage{position:relative;width:100%;aspect-ratio:3/2;background:#fff;border-radius:32px;cursor:grab;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:var(--shadow2)}
 .spin-stage.dragging{cursor:grabbing}
+.spin-stage.hero-mac{cursor:pointer}
 .spin-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s ease;pointer-events:none}
 .spin-stage img.on{opacity:1}
 .spin-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(29,29,31,.72);color:#fff;font-size:12px;padding:6px 14px;border-radius:99px;pointer-events:none;animation:hint 2.4s ease-in-out infinite;white-space:nowrap}
@@ -255,20 +256,15 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <div class="kicker">جديد عندنا · شاشة تاتش بتتقلب 360°</div>
+    <div class="kicker">متاح دلوقتي · MacBook Pro 15" بمعالج Core i9</div>
     <h1>لاب توب استيراد ألماني.<br><span class="grad">فرز أول. بضمان مكتوب.</span></h1>
     <p class="sub">بنقولك حالة الجهاز ومواصفاته بالظبط، وينفع لأنهي شغل، وضمانه قد إيه، قبل ما تدفع ولا جنيه.</p>
     <div class="ctas"><a class="btn blue" href="#shop">شوف الأجهزة والأسعار</a><a class="btn ghost" href="#about">مين يوسف السعد؟</a></div>
     <div class="stage-wrap reveal">
-      <div class="spin-stage" id="heroSpin" tabindex="0" role="img" aria-label="HP ProBook x360 435 G8 من كذا زاوية. اسحب علشان تلفه"></div>
+      <div class="spin-stage hero-mac" id="heroSpin" role="img" aria-label="MacBook Pro 15 بوصة 2018"></div>
       <div class="stage-meta">
-        <div><div class="name">HP ProBook x360 435 G8</div><div class="tag">Ryzen 7 PRO · 13.3" تاتش · بيتقلب لابتوب وتابلت</div></div>
-        <div class="modes" id="heroModes" role="group" aria-label="أوضاع الجهاز">
-          <button type="button" class="active">360°</button>
-          <button type="button" data-src="images/spin/x360-tent.jpg">خيمة</button>
-          <button type="button" data-src="images/spin/x360-stand.jpg">ستاند</button>
-        </div>
-        <div><div class="price">17,500 <small>ج.م</small></div><a class="link" href="#" id="heroOpen">التفاصيل ←</a></div>
+        <div><div class="name">MacBook Pro 15" 2018</div><div class="tag">Core i9 · 32GB رام · 512GB SSD · شاشة Retina</div></div>
+        <div><div class="price">32,500 <small>ج.م</small></div><a class="link" href="#" id="heroOpen">التفاصيل ←</a></div>
       </div>
     </div>
   </div>
@@ -549,12 +545,9 @@ function turntable(stage, frames, { auto = true } = {}) {
   show(0); play();
   return { show, play, stop, showSingle, clearSingle, get count() { return imgs.length; } };
 }
-const hero = turntable($('#heroSpin'), [1, 2, 3, 4, 5].map(n => `images/spin/x360-${n}.jpg`));
-$$('#heroModes button').forEach(b => b.addEventListener('click', () => {
-  $$('#heroModes button').forEach(x => x.classList.toggle('active', x === b));
-  if (b.dataset.src) { hero.stop(); hero.showSingle(b.dataset.src); } else { hero.clearSingle(); hero.play(); }
-}));
-$('#heroOpen').addEventListener('click', e => { e.preventDefault(); openProduct('pb435g8'); });
+turntable($('#heroSpin'), ['images/mbp2018.jpg'], { auto: false });
+$('#heroSpin').addEventListener('click', () => openProduct('mbp2018'));
+$('#heroOpen').addEventListener('click', e => { e.preventDefault(); openProduct('mbp2018'); });
 const fury = turntable($('#furySpin'), [1, 2, 3, 4, 5].map(n => `images/spin/fury-${n}.jpg`), { auto: false });
 function onScroll() {
   const r = $('#furySpin').getBoundingClientRect(), vh = innerHeight;
