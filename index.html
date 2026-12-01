@@ -261,7 +261,7 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
     <p class="sub">بنقولك حالة الجهاز ومواصفاته بالظبط، وينفع لأنهي شغل، وضمانه قد إيه، قبل ما تدفع ولا جنيه.</p>
     <div class="ctas"><a class="btn blue" href="#shop">شوف الأجهزة والأسعار</a><a class="btn ghost" href="#about">مين يوسف السعد؟</a></div>
     <div class="stage-wrap reveal">
-      <div class="spin-stage hero-mac" id="heroSpin" role="img" aria-label="MacBook Pro 15 بوصة 2018"></div>
+      <div class="spin-stage" id="heroSpin" tabindex="0" role="img" aria-label="MacBook Pro 15 بوصة 2018 من كذا زاوية. اسحب علشان تلفه"></div>
       <div class="stage-meta">
         <div><div class="name">MacBook Pro 15" 2018</div><div class="tag">Core i9 · 32GB رام · 512GB SSD · شاشة Retina</div></div>
         <div><div class="price">32,500 <small>ج.م</small></div><a class="link" href="#" id="heroOpen">التفاصيل ←</a></div>
@@ -545,8 +545,12 @@ function turntable(stage, frames, { auto = true } = {}) {
   show(0); play();
   return { show, play, stop, showSingle, clearSingle, get count() { return imgs.length; } };
 }
-turntable($('#heroSpin'), ['images/mbp2018.jpg'], { auto: false });
-$('#heroSpin').addEventListener('click', () => openProduct('mbp2018'));
+turntable($('#heroSpin'), [1, 2, 3].map(n => `images/spin/mac-${n}.jpg`));
+let heroDragged = false;
+$('#heroSpin').addEventListener('pointerdown', e => { heroDragged = false; heroX = e.clientX; });
+$('#heroSpin').addEventListener('pointerup', e => { heroDragged = Math.abs(e.clientX - heroX) > 8; });
+let heroX = 0;
+$('#heroSpin').addEventListener('click', () => { if (!heroDragged) openProduct('mbp2018'); });
 $('#heroOpen').addEventListener('click', e => { e.preventDefault(); openProduct('mbp2018'); });
 const fury = turntable($('#furySpin'), [1, 2, 3, 4, 5].map(n => `images/spin/fury-${n}.jpg`), { auto: false });
 function onScroll() {
