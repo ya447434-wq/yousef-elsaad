@@ -545,7 +545,7 @@ function turntable(stage, frames, { auto = true } = {}) {
   show(0); play();
   return { show, play, stop, showSingle, clearSingle, get count() { return imgs.length; } };
 }
-turntable($('#heroSpin'), [1, 2, 3].map(n => `images/spin/mac-${n}.jpg`));
+turntable($('#heroSpin'), [1, 2, 3, 4, 5, 6].map(n => `images/spin/mac-${n}.jpg`));
 let heroDragged = false;
 $('#heroSpin').addEventListener('pointerdown', e => { heroDragged = false; heroX = e.clientX; });
 $('#heroSpin').addEventListener('pointerup', e => { heroDragged = Math.abs(e.clientX - heroX) > 8; });
