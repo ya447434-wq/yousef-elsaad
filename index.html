@@ -243,34 +243,143 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
 }
 @media(max-width:480px){.t-grid,.b-grid{grid-template-columns:1fr}.pro-specs{grid-template-columns:1fr 1fr}.logo{font-size:15px;letter-spacing:2px}.cat{min-width:128px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== 02-12-2026: مزايا جديدة (شريط متحرك، مفضلة، طلبي، بحث، توصيل، سياسة الشراء) ===== */
+.ticker{background:var(--dark2);color:#d2d2d7;font-size:12.5px;overflow:hidden;white-space:nowrap;padding:8px 0}
+.ticker .track{display:inline-flex;gap:46px;padding-inline-start:46px;animation:tick 38s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker span b{color:#fff}.ticker a{color:var(--cyan)}
+@keyframes tick{to{transform:translateX(50%)}}
+.icon-btn{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;flex:none}
+.icon-btn svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .n{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--blue);color:#fff;font:700 11px/19px var(--latin);text-align:center}
+.icon-btn .n:empty{display:none}
+.promise{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px auto 0;max-width:900px}
+.promise span{background:#fff;border:1px solid var(--soft);border-radius:99px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--ink2);box-shadow:var(--shadow)}
+.search{flex:1 1 260px;position:relative;max-width:420px}
+.search input{width:100%;background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 42px 10px 16px;font:inherit;font-size:14px}
+.search svg{position:absolute;top:50%;right:15px;transform:translateY(-50%);width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:2}
+.card .pic .fav{position:absolute;bottom:12px;left:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--soft);background:#fff;display:grid;place-items:center}
+.fav svg{width:18px;height:18px;fill:none;stroke:var(--ink2);stroke-width:1.8}
+.fav.on svg{fill:#ff3b30;stroke:#ff3b30}
+.card .perks{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+.card .perks span{font-size:11.5px;font-weight:700;color:#1b7f3b;background:#eaf7ee;border-radius:99px;padding:3px 9px}
+.card .foot .acts{display:flex;gap:6px}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.line:hover{border-color:var(--ink)}
+.btn.line.in{background:var(--ink);color:#fff;border-color:var(--ink)}
+.m-box{background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.m-box h4{margin:0 0 8px;font-size:14.5px}
+.m-box select{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px}
+.m-box .out{margin:10px 0 0;font-size:13.5px;line-height:1.9;color:var(--ink2)}
+.m-box ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px;color:var(--ink2)}
+.m-box li:before{content:"✓";color:#1b7f3b;font-weight:900;margin-inline-end:8px}
+.m-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.policy{background:var(--bg)}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.p{background:#fff;border-radius:var(--r);padding:28px 24px;box-shadow:var(--shadow)}
+.p b{display:block;font-size:13px;color:var(--blue);margin-bottom:6px}
+.p h3{margin:0 0 8px;font-size:19px;line-height:1.5}
+.p p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.9}
+.drawer{position:fixed;inset:0;z-index:85;display:none;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.drawer.open{display:block}
+.drawer .panel{position:absolute;top:0;bottom:0;right:0;width:min(440px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.drawer .d-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--soft)}
+.drawer .d-head h3{margin:0;font-size:20px}
+.drawer .d-head .close{position:static}
+.drawer .d-body{flex:1;overflow:auto;padding:16px 22px}
+.drawer .d-foot{padding:16px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--soft);display:grid;gap:10px}
+.d-item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f2}
+.d-item .th{width:72px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:var(--bg)}
+.d-item .th img,.d-item .th .ph{width:100%;height:100%;object-fit:contain}
+.d-item b{display:block;font:800 14px var(--latin);direction:ltr;text-align:right}
+.d-item small{color:var(--muted)}
+.d-item .rm{border:0;background:transparent;color:var(--muted);font-size:13px;text-decoration:underline}
+.d-empty{color:var(--muted);text-align:center;padding:40px 10px;line-height:2}
+.d-total{display:flex;justify-content:space-between;font-weight:800;font-size:17px}
+.d-note{font-size:12.5px;color:var(--muted);line-height:1.8;margin:0}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);z-index:90;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* البانر المتحرك (الهيرو) */
+.banner{position:relative;padding:0;overflow:hidden;background:#eef5ff}
+.b-track{position:relative;height:clamp(500px,44vw,620px)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s;background:
+  radial-gradient(circle at 12% 20%,rgba(41,151,255,.16) 0 120px,transparent 121px),
+  radial-gradient(circle at 88% 85%,rgba(0,102,204,.10) 0 160px,transparent 161px),
+  linear-gradient(120deg,#f4f9ff 0%,#e6f0ff 100%)}
+.slide.on{opacity:1;visibility:visible}
+.slide .inner{position:relative;height:100%;width:min(1180px,84vw);margin-inline:auto;display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "txt pic" "bot bot";column-gap:30px;padding:20px 0 18px}
+.slide .txt{grid-area:txt;align-self:center;z-index:1}
+.slide .eyebrow{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:14px;border-radius:99px;padding:5px 14px;margin-bottom:14px}
+.slide h1,.slide h2{margin:0;font-size:clamp(38px,5.2vw,80px);line-height:1.1;font-weight:900;color:#0a3d91;letter-spacing:-.5px}
+.slide h1 em,.slide h2 em{font-style:normal;background:linear-gradient(90deg,#0066cc,#2997ff 55%,#6e5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide .sub{font-size:clamp(15px,1.5vw,20px);color:var(--ink2);margin:14px 0 20px;max-width:560px;line-height:1.8}
+.slide .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.slide .bprice{font:900 clamp(24px,2.4vw,34px) var(--latin);color:var(--ink)}.slide .bprice small{font:700 14px Cairo;color:var(--muted)}
+.slide .pic{grid-area:pic;position:relative;min-height:0;display:grid;place-items:center}
+.slide .pic img,.slide .pic .ph{width:100%;height:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;transform:translateX(-30px) scale(.96);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.slide.on .pic img{transform:none}
+.slide .brand{grid-area:top;justify-self:end;font:900 18px var(--latin);letter-spacing:3px;color:#0a3d91;direction:ltr}
+.slide .brand span{color:var(--cyan)}
+.slide .bot{grid-area:bot;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.slide .contact{font:800 14px var(--latin);color:#0a3d91;direction:ltr;line-height:1.7;text-align:left}
+.slide .pills{display:flex;gap:8px;flex-wrap:wrap}
+.slide .pills span{background:var(--blue);color:#fff;font-weight:800;font-size:12.5px;border-radius:99px;padding:6px 14px;box-shadow:0 6px 16px rgba(0,102,204,.25)}
+.b-dots{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.b-dots button{width:10px;height:10px;border-radius:99px;border:2px solid #0a3d91;background:transparent;padding:0;transition:width .3s}
+.b-dots button[aria-selected="true"]{background:#0a3d91;width:28px}
+.b-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.85);box-shadow:var(--shadow);font:700 30px/1 var(--latin);color:#0a3d91}
+.b-arrow.prev{right:14px}.b-arrow.next{left:14px}
+.b-arrow:hover{background:#fff}
+.hero .h360{font-size:clamp(28px,3.6vw,44px);margin:0;font-weight:900}
+@media(max-width:760px){
+  .b-track{height:790px}
+  .slide .inner{width:92vw;grid-template-columns:1fr;grid-template-rows:auto 220px auto 1fr;grid-template-areas:"top" "pic" "txt" "bot";text-align:center;padding:16px 0 34px}
+  .slide .brand{justify-self:center}
+  .slide .sub{margin-inline:auto}.slide .row{justify-content:center}
+  .slide .bot{flex-direction:column;align-items:center;justify-content:flex-end}
+  .slide .pills{justify-content:center}.slide .contact{text-align:center;font-size:12.5px}
+  .b-dots{top:auto;bottom:12px}.b-arrow{display:none}
+}
+}
+@media(min-width:761px){.m-pic{align-self:start;position:sticky;top:0;height:min(560px,80vh);border-left:1px solid var(--soft)}}
+@media(max-width:1060px){.p-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.p-grid{grid-template-columns:1fr}.search{max-width:none;flex-basis:100%}.promise span{font-size:12.5px;padding:7px 12px}}
 </style>
 </head>
 <body class="no-js">
 
-<div class="topbar">لاب توب استيراد ألماني فرز أول بضمان مكتوب · 4 فروع · <a data-wa="أهلاً، عايز أسأل على لاب توب" href="https://wa.me/201062647185" target="_blank" rel="noopener">اسألنا على واتساب ←</a></div>
+<div class="ticker" aria-label="معلومات الشراء"><div class="track" id="ticker"></div></div>
 
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="YOUSEF ELSAAD">YOUSEF ELSAAD<span>.</span></a>
     <nav class="navlinks" aria-label="القائمة">
-      <a href="#shop">الأجهزة</a><a href="#pro">Workstations</a><a href="#trust">الضمان</a><a href="#compare">قارن</a><a href="#about">مين يوسف</a><a href="#faq">أسئلة</a><a href="#branches">الفروع</a><a href="#follow">تابعنا</a>
+      <a href="#shop">الأجهزة</a><a href="#pro">Workstations</a><a href="#policy">التوصيل والضمان</a><a href="#compare">قارن</a><a href="#about">مين يوسف</a><a href="#faq">أسئلة</a><a href="#branches">الفروع</a><a href="#follow">تابعنا</a>
     </nav>
-    <div class="navcta"><div class="h-social" id="headSocial"></div><a class="btn blue sm" href="#shop">تسوّق</a><a class="btn wa sm" data-wa="أهلاً، عايز أسأل على لاب توب" href="https://wa.me/201062647185" target="_blank" rel="noopener">واتساب</a></div>
+    <div class="navcta"><div class="h-social" id="headSocial"></div>
+      <button type="button" class="icon-btn" id="favBtn" aria-label="المفضلة" title="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="favN"></span></button>
+      <button type="button" class="icon-btn" id="bagBtn" aria-label="طلبي" title="طلبي"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n" id="bagN"></span></button>
+      <a class="btn blue sm" href="#shop">تسوّق</a><a class="btn wa sm" data-wa="أهلاً، عايز أسأل على لاب توب" href="https://wa.me/201062647185" target="_blank" rel="noopener">واتساب</a></div>
   </div>
 </header>
 
 <main id="top">
+<section class="banner" aria-roledescription="carousel" aria-label="عروض وأجهزة">
+  <div class="b-track" id="bTrack"></div>
+  <button type="button" class="b-arrow prev" id="bPrev" aria-label="اللي قبله">›</button>
+  <button type="button" class="b-arrow next" id="bNext" aria-label="اللي بعده">‹</button>
+  <div class="b-dots" id="bDots" role="tablist" aria-label="اختار العرض"></div>
+</section>
+
 <section class="hero">
   <div class="wrap">
     <div class="kicker">متاح دلوقتي · MacBook Pro 15" بمعالج Core i9</div>
-    <h1>اشتري وانت مطمّن.<br><span class="grad">بسعر هيخليك تشتري النهارده.</span></h1>
-    <p class="sub">بنقولك حالة الجهاز ومواصفاته بالظبط، وينفع لأنهي شغل، وضمانه قد إيه، قبل ما تدفع ولا جنيه.</p>
-    <div class="ctas"><a class="btn blue" href="#shop">شوف الأجهزة والأسعار</a><a class="btn ghost" href="#about">مين يوسف السعد؟</a></div>
+    <h2 class="h360">لف الجهاز بإيدك.</h2>
     <div class="stage-wrap reveal">
       <div class="spin-stage" id="heroSpin" tabindex="0" role="img" aria-label="MacBook Pro 15 بوصة 2018 من كذا زاوية. اسحب علشان تلفه"></div>
       <div class="stage-meta">
         <div><div class="name">MacBook Pro 15" 2018</div><div class="tag">Core i9 · 32GB رام · 512GB SSD · شاشة Retina</div></div>
-        <div><div class="price">32,500 <small>ج.م</small></div><a class="link" href="#" id="heroOpen">التفاصيل ←</a></div>
+        <div><div class="price" id="heroPrice">32,500 <small>ج.م</small></div><a class="link" href="#" id="heroOpen">التفاصيل ←</a></div>
       </div>
     </div>
   </div>
@@ -282,6 +391,7 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
   <div class="wrap">
     <div class="sec-head reveal"><h2>الأجهزة المتاحة.</h2><p>كل الأسعار بالجنيه المصري ومحدّثة يوم <b id="priceDate"></b>. أكّد السعر والتوافر على واتساب قبل ما تيجي.</p></div>
     <div class="toolbar">
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على جهاز: EliteBook، i7، 16GB، تاتش..." aria-label="دوّر على جهاز"></label>
       <div class="chips" id="brandChips" role="group" aria-label="الماركة"></div>
       <div class="selects">
         <select id="fBudget" aria-label="الميزانية"><option value="0">أي ميزانية</option><option value="13000">لحد 13,000</option><option value="16000">لحد 16,000</option><option value="20000">لحد 20,000</option><option value="27000">لحد 27,000</option><option value="40000">لحد 40,000</option></select>
@@ -304,7 +414,7 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
         <div><b>RTX A2000</b><span>كارت شاشة احترافي للبرامج الهندسية</span></div>
         <div><b>i7-11850H</b><span>8 أنوية من الجيل الحادي عشر</span></div>
         <div><b>16GB · 512GB</b><span>رامات DDR4 وتخزين SSD</span></div>
-        <div class="buy"><span class="p">38,000 <small>ج.م</small></span><a class="btn blue sm" href="#" id="furyOpen">التفاصيل والطلب</a></div>
+        <div class="buy"><span class="p" id="furyPrice">38,000 <small>ج.م</small></span><a class="btn blue sm" href="#" id="furyOpen">التفاصيل والطلب</a></div>
       </div>
     </div>
   </div>
@@ -312,12 +422,24 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
 
 <section class="trust" id="trust">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>اشتري وانت مطمّن.</h2><p>كل معلومة عن حالة الجهاز بتتقالك قبل الشراء، مش بعده.</p></div>
+    <div class="sec-head reveal"><h2>بوريك كل حاجة بعينك.</h2><p>كل معلومة عن حالة الجهاز بتتقالك قبل الشراء، مش بعده.</p></div>
     <div class="t-grid">
       <div class="t reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><h3>فحص قبل البيع</h3><p>الشاشة، والكيبورد، والمنافذ، والتخزين، والبطارية، قبل ما الجهاز يتعرض.</p></div>
       <div class="t reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M7 10v4M10 10v4M13 10v4"/></svg></div><h3>حالة البطارية</h3><p>بنقولك صحة البطارية للجهاز اللي هتاخده بعد ما تتقاس.</p></div>
-      <div class="t reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div><h3>ضمان مكتوب</h3><p>من 6 شهور لسنة حسب الجهاز، والشروط مكتوبة وبتستلمها مع الجهاز.</p></div>
+      <div class="t reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div><h3>ضمان مكتوب</h3><p>سنة سوفتوير و6 شهور هاردوير، والشروط مكتوبة وبتستلمها مع الجهاز.</p></div>
       <div class="t reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>4 فروع</h3><p>تعالى شوف الجهاز وجرّبه بنفسك، أو اطلب فيديو للجهاز نفسه على واتساب.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="policy" id="policy">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>التوصيل والضمان والتقسيط.</h2><p>كل الشروط مكتوبة هنا قبل ما تطلب.</p></div>
+    <div class="p-grid">
+      <div class="p reveal"><b>التوصيل والدفع</b><h3>بنوصّل لكل محافظات مصر</h3><p>بتدفع 300 جنيه شحن بس، وتمن الجهاز تدفعه للمندوب لما يوصلك. ولو قريب من فرع، تقدر تستلمه من الفرع.</p></div>
+      <div class="p reveal"><b>الضمان</b><h3>سنة سوفتوير + 6 شهور هاردوير</h3><p>الضمان مكتوب وبتستلمه مع الجهاز، وبيتنفذ في أي فرع من فروعنا الأربعة.</p></div>
+      <div class="p reveal"><b>الاستبدال والاسترجاع</b><h3>14 يوم</h3><p>لو الجهاز فيه مشكلة أو ماعجبكش، تقدر تبدّله أو ترجّعه خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات.</p></div>
+      <div class="p reveal"><b>التقسيط</b><h3>على أبلكيشنات التقسيط أو فيزا المشتريات</h3><p>اسألنا على واتساب على الجهاز اللي عايزه ونقولك تقسّطه إزاي.</p></div>
     </div>
   </div>
 </section>
@@ -352,7 +474,10 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
     <div class="sec-head reveal"><h2>أسئلة بتتسأل كتير.</h2></div>
     <div class="faq-list reveal">
       <details><summary>الأجهزة جديدة؟</summary><p>لأ. الأجهزة استيراد ألماني فرز أول، يعني اتستخدمت قبل كده بس حالتها ممتازة واتفحصت. وأي ملاحظة على جهاز معين (خدش أو كسر بسيط أو من غير كاميرا) بنقولهالك قبل ما تشتري.</p></details>
-      <details><summary>الضمان قد إيه؟</summary><p>من 6 شهور لسنة حسب الجهاز، والضمان مكتوب وبتستلمه مع الجهاز. اسأل على مدة الضمان للجهاز اللي عايزه بالظبط.</p></details>
+      <details><summary>الضمان قد إيه؟</summary><p>سنة سوفتوير و6 شهور هاردوير، والضمان مكتوب وبتستلمه مع الجهاز.</p></details>
+      <details><summary>بتوصّلوا المحافظات؟ والدفع إزاي؟</summary><p>أيوه، بنوصّل لكل محافظات مصر. بتدفع 300 جنيه شحن، وتمن الجهاز تدفعه للمندوب لما يوصلك.</p></details>
+      <details><summary>أقدر أبدّل أو أرجّع الجهاز؟</summary><p>أيوه، خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات.</p></details>
+      <details><summary>فيه تقسيط؟</summary><p>أيوه، على أبلكيشنات التقسيط أو بفيزا المشتريات. اسألنا على الجهاز اللي عايزه ونقولك التفاصيل.</p></details>
       <details><summary>أقدر أشوف الجهاز قبل ما أشتري؟</summary><p>أيوه. تعالى أي فرع من الأربعة وشوفه وجرّبه بنفسك. ولو بعيد، اطلب على واتساب صور وفيديو للجهاز نفسه.</p></details>
       <details><summary>الصور اللي على الموقع هي نفس الجهاز اللي هاخده؟</summary><p>الصور توضيحية للموديل. الجهاز اللي هتستلمه ممكن يختلف في اللون أو الحالة، علشان كده بنبعتلك صوره الحقيقية قبل الشراء.</p></details>
       <details><summary>إزاي أعرف أنهي جهاز يناسبني؟</summary><p>قولنا على واتساب هتستخدمه في إيه (دراسة، شغل مكتبي، برمجة، هندسة وتصميم) وميزانيتك قد إيه، ويوسف هيرشحلك الجهاز المناسب، مش الأغلى.</p></details>
@@ -393,7 +518,7 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
     <div class="f-grid">
       <div><a class="logo" href="#top">YOUSEF ELSAAD<span>.</span></a><p>لاب توب استيراد ألماني فرز أول بضمان مكتوب. 4 فروع في مصر.</p></div>
       <div><h4>تسوّق</h4><a href="#shop">كل الأجهزة</a><a href="#pro">Workstations</a><a href="#compare">قارن الأجهزة</a></div>
-      <div><h4>مساعدة</h4><a href="#faq">أسئلة شائعة</a><a href="#trust">الضمان والفحص</a><a href="#branches">الفروع</a></div>
+      <div><h4>مساعدة</h4><a href="#policy">التوصيل والدفع</a><a href="#policy">الضمان والاسترجاع</a><a href="#policy">التقسيط</a><a href="#faq">أسئلة شائعة</a><a href="#branches">الفروع</a></div>
       <div><h4>تابعنا</h4><div class="f-social" id="footSocial"></div></div>
     </div>
     <div class="f-bottom"><span>© <span id="year"></span> YOUSEF ELSAAD — يوسف السعد</span><span>واتساب: <a class="latin" href="https://wa.me/201062647185" target="_blank" rel="noopener">0106 264 7185</a></span></div>
@@ -413,10 +538,27 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
       <div class="price" id="mPrice"></div>
       <p id="mDesc"></p>
       <div class="m-specs" id="mSpecs"></div>
-      <a class="btn wa" id="mWa" target="_blank" rel="noopener">اطلب الجهاز ده على واتساب</a>
+      <div class="m-box"><h4>🚚 يوصلك لحد فين؟</h4><select id="mGov" aria-label="المحافظة"></select><p class="out" id="mShip"></p></div>
+      <div class="m-box"><ul><li>ضمان سنة سوفتوير + 6 شهور هاردوير</li><li>14 يوم استبدال أو استرجاع</li><li>تقسيط على الأبلكيشنات أو فيزا المشتريات</li><li>هنبعتلك صور وفيديو الجهاز نفسه قبل ما تطلب</li></ul></div>
+      <div class="m-acts"><button type="button" class="btn line" id="mBag">أضف لطلبي</button><button type="button" class="btn line" id="mFav">♡ المفضلة</button></div>
+      <a class="btn wa" id="mWa" target="_blank" rel="noopener" style="margin-top:10px">اطلب الجهاز ده على واتساب</a>
     </div>
   </div>
 </div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="panel">
+    <div class="d-head"><h3 id="dTitle">طلبي</h3><button class="close" id="dClose" aria-label="إغلاق">×</button></div>
+    <div class="d-body" id="dBody"></div>
+    <div class="d-foot" id="dFoot">
+      <div class="m-box" style="margin:0"><h4>المحافظة</h4><select id="dGov" aria-label="المحافظة"></select></div>
+      <div class="d-total"><span>إجمالي الأجهزة</span><span class="latin" id="dTotal"></span></div>
+      <p class="d-note" id="dNote"></p>
+      <a class="btn wa" id="dWa" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/devices.js?v=71AA9F85B1"></script>
 <script>
@@ -434,6 +576,17 @@ const SITE = {
   ],
 };
 
+/* سياسة الشراء (قرارات يوسف 02-12-2026). غيّر هنا بس */
+const POLICY = {
+  shipFee: 300,
+  warranty: 'ضمان سنة سوفتوير + 6 شهور هاردوير',
+  returns: '14 يوم استبدال أو استرجاع',
+  installments: 'تقسيط على أبلكيشنات التقسيط أو فيزا المشتريات',
+  // المحافظات اللي فيها فروع (الاستلام من الفرع من غير شحن)
+  branches: { 'القاهرة': 'مدينة نصر (82 مصطفى النحاس) أو وسط البلد', 'الجيزة': '6 أكتوبر', 'الفيوم': 'الفيوم' },
+};
+const GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح','شمال سيناء','جنوب سيناء'];
+
 const DEVICES = window.DEVICES || [];
 /* ===================================================== */
 
@@ -449,6 +602,23 @@ $('#priceDate').textContent = SITE.priceDate;
 $('#year').textContent = new Date().getFullYear();
 $$('[data-wa]').forEach(a => a.href = waLink(a.dataset.wa));
 $('#waFloat').href = waLink('أهلاً، عايز أسأل على لاب توب');
+
+/* الشريط المتحرك فوق */
+const TICK = [`🚚 <b>بنوصّل لكل محافظات مصر</b>: ${POLICY.shipFee} جنيه شحن، والجهاز تدفعه لما يوصلك`, `🛡️ <b>${POLICY.warranty}</b>`, `↩️ <b>${POLICY.returns}</b>`, `💳 <b>${POLICY.installments}</b>`, `📍 4 فروع: مدينة نصر · وسط البلد · أكتوبر · الفيوم`, `<a href="${waLink('أهلاً، عايز أسأل على لاب توب')}" target="_blank" rel="noopener">اسألنا على واتساب ←</a>`];
+$('#ticker').innerHTML = [...TICK, ...TICK].map(t => `<span>${t}</span>`).join('');
+
+/* المفضلة وطلبي (بتتحفظ على جهاز العميل بس) */
+const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+let favs = store.get('ye_favs'), bag = store.get('ye_bag'), onlyFav = false, q = '';
+const govOptions = sel => `<option value="">اختار محافظتك</option>` + GOVS.map(g => `<option${g === sel ? ' selected' : ''}>${g}</option>`).join('');
+let gov = localStorage.getItem('ye_gov') || '';
+const shipText = g => !g ? `بنوصّل لكل محافظات مصر. الشحن ${POLICY.shipFee} جنيه، وتمن الجهاز تدفعه للمندوب لما يوصلك.`
+  : `الشحن لـ <b>${esc(g)}</b>: ${POLICY.shipFee} جنيه مقدّم، وتمن الجهاز تدفعه للمندوب لما يوصلك.` + (POLICY.branches[g] ? `<br>أو استلمه من فرع <b>${esc(POLICY.branches[g])}</b> من غير شحن.` : '');
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+function syncCounts() { $('#favN').textContent = favs.length || ''; $('#bagN').textContent = bag.length || ''; }
+function toggleFav(id) { favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; store.set('ye_favs', favs); syncCounts(); toast(favs.includes(id) ? 'اتضاف للمفضلة' : 'اتشال من المفضلة'); }
+function toggleBag(id) { bag = bag.includes(id) ? bag.filter(x => x !== id) : [...bag, id]; store.set('ye_bag', bag); syncCounts(); toast(bag.includes(id) ? 'اتضاف لطلبك' : 'اتشال من طلبك'); }
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 
 const ICONS = {
   fb:'<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg>',
@@ -482,23 +652,30 @@ $$('.chip').forEach(b => b.addEventListener('click', () => { brand = b.dataset.b
 
 function render() {
   const budget = Number($('#fBudget').value), sort = $('#fSort').value, cf = CATS.find(c => c.k === cat).f;
-  const list = LIST.filter(d => cf(d) && (brand === 'all' || d.brand === brand) && (!budget || d.price <= budget))
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hay = d => [d.name, d.brand, d.cpu, d.ram, d.storage, d.gpu, d.screen, d.tag, d.touch ? 'تاتش touch' : '', ...d.use.map(u => USE[u])].join(' ').toLowerCase();
+  const list = LIST.filter(d => cf(d) && (brand === 'all' || d.brand === brand) && (!budget || d.price <= budget) && (!onlyFav || favs.includes(d.id)) && words.every(w => hay(d).includes(w)))
     .sort((a, b) => sort === 'price-desc' ? b.price - a.price : a.price - b.price);
-  $('#count').textContent = `${list.length} موديل`;
+  $('#count').textContent = `${list.length} موديل` + (onlyFav ? ' في المفضلة' : '');
   $('#grid').innerHTML = list.length ? list.map(d => `
     <article class="card" data-id="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.name)}">
-      <div class="pic"><span class="badge">${esc(d.tag)}</span>${d.note ? `<span class="badge alt">${esc(d.note)}</span>` : ''}${pic(d)}</div>
+      <div class="pic"><span class="badge">${esc(d.tag)}</span>${d.note ? `<span class="badge alt">${esc(d.note)}</span>` : ''}${pic(d)}<button type="button" class="fav${favs.includes(d.id) ? ' on' : ''}" data-fav="${esc(d.id)}" aria-label="أضف للمفضلة">${HEART}</button></div>
       <div class="body">
         <h3>${esc(d.name)}</h3>
         <p class="for">${esc(d.use.map(u => USE[u]).join(' · '))}</p>
+        <div class="perks"><span>🚚 توصيل لكل مصر</span><span>💵 الدفع عند الاستلام</span><span>💳 تقسيط</span></div>
         <ul class="spec-list">${specs(d).slice(0, 4).map(([k, v]) => `<li><span>${k}</span><span>${esc(v)}</span></li>`).join('')}</ul>
-        <div class="foot"><span class="price">${money(d.price)}</span><span class="btn blue sm">التفاصيل</span></div>
+        <div class="foot"><span class="price">${money(d.price)}</span><span class="acts"><button type="button" class="btn line sm${bag.includes(d.id) ? ' in' : ''}" data-bag="${esc(d.id)}">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button><span class="btn blue sm">التفاصيل</span></span></div>
       </div>
     </article>`).join('')
-    : `<div class="empty">مفيش جهاز بالشروط دي دلوقتي.<br><br><a class="btn wa" href="${waLink('أهلاً، بدور على لاب توب ومش لاقي اللي يناسبني في الموقع')}" target="_blank" rel="noopener">قولنا انت عايز إيه</a></div>`;
-  $$('#grid .card').forEach(c => { c.addEventListener('click', () => openProduct(c.dataset.id)); c.addEventListener('keydown', e => { if (e.key === 'Enter') openProduct(c.dataset.id); }); });
+    : `<div class="empty">${onlyFav && !favs.length ? 'لسه ماضفتش أجهزة للمفضلة. دوس على ♡ في أي جهاز.' : 'مفيش جهاز بالشروط دي دلوقتي.'}<br><br><a class="btn wa" href="${waLink('أهلاً، بدور على لاب توب ومش لاقي اللي يناسبني في الموقع')}" target="_blank" rel="noopener">قولنا انت عايز إيه</a></div>`;
+  $$('#grid .card').forEach(c => { c.addEventListener('click', () => openProduct(c.dataset.id)); c.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === c) openProduct(c.dataset.id); }); });
+  $$('#grid [data-fav]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFav(b.dataset.fav); b.classList.toggle('on', favs.includes(b.dataset.fav)); if (onlyFav) render(); }));
+  $$('#grid [data-bag]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleBag(b.dataset.bag); render(); }));
 }
 ['#fBudget', '#fSort'].forEach(s => $(s).addEventListener('change', render));
+$('#q').addEventListener('input', e => { q = e.target.value.trim(); render(); });
+$('#favBtn').addEventListener('click', () => { onlyFav = !onlyFav; $('#favBtn').setAttribute('aria-pressed', onlyFav); render(); $('#shop').scrollIntoView({ behavior: 'smooth' }); if (onlyFav) toast('بتشوف المفضلة بس · دوس تاني علشان ترجع لكل الأجهزة'); });
 
 function fillCompare() {
   const o = LIST.map(d => `<option value="${esc(d.id)}">${esc(d.name)} · ${esc(d.cpu)} · ${d.price.toLocaleString('en')}</option>`).join('');
@@ -523,9 +700,43 @@ function openProduct(id) {
   $('#mSpecs').innerHTML = [...specs(d), ['البطارية', 'بنقولك صحتها قبل الشراء'], ['مناسب لـ', d.use.map(u => USE[u]).join('، ')]]
     .map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('');
   $('#mPic').innerHTML = pic(d, false) + `<div class="cap">${d.photo === false ? 'هنبعتلك صور الجهاز الحقيقية على واتساب' : 'صورة توضيحية للموديل · هنبعتلك صور جهازك الحقيقية على واتساب'}</div>`;
-  $('#mWa').href = waLink(`أهلاً يا يوسف، مهتم بجهاز ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) اللي بـ ${d.price.toLocaleString('en')} جنيه. ممكن صوره الحقيقية والضمان؟`);
+  modal.dataset.id = d.id;
+  $('#mGov').innerHTML = govOptions(gov);
+  updateModal();
   modal.classList.add('open'); document.body.style.overflow = 'hidden'; $('#mClose').focus();
 }
+function updateModal() {
+  const d = LIST.find(x => x.id === modal.dataset.id); if (!d) return;
+  $('#mShip').innerHTML = shipText(gov);
+  $('#mBag').textContent = bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'; $('#mBag').classList.toggle('in', bag.includes(d.id));
+  $('#mFav').textContent = favs.includes(d.id) ? '♥ في المفضلة' : '♡ المفضلة'; $('#mFav').classList.toggle('in', favs.includes(d.id));
+  $('#mWa').href = waLink(`أهلاً يا يوسف، مهتم بجهاز ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) اللي بـ ${d.price.toLocaleString('en')} جنيه.${gov ? ` أنا من ${gov}.` : ''} ممكن صوره الحقيقية؟`);
+}
+$('#mGov').addEventListener('change', e => { gov = e.target.value; localStorage.setItem('ye_gov', gov); updateModal(); });
+$('#mBag').addEventListener('click', () => { toggleBag(modal.dataset.id); updateModal(); render(); });
+$('#mFav').addEventListener('click', () => { toggleFav(modal.dataset.id); updateModal(); render(); });
+
+/* درج "طلبي": بيجمع الأجهزة في رسالة واتساب واحدة (مفيش دفع أونلاين) */
+const drawer = $('#drawer');
+function renderBag() {
+  const items = bag.map(id => LIST.find(d => d.id === id)).filter(Boolean);
+  $('#dBody').innerHTML = items.length ? items.map(d => `<div class="d-item"><div class="th">${pic(d)}</div><div><b>${esc(d.name)}</b><small class="latin">${d.price.toLocaleString('en')} ج.م</small></div><button type="button" class="rm" data-rm="${esc(d.id)}">شيل</button></div>`).join('')
+    : `<div class="d-empty">طلبك فاضي.<br>دوس "أضف لطلبي" على أي جهاز، وبعدين ابعت الطلب كله على واتساب مرة واحدة.</div>`;
+  $('#dFoot').style.display = items.length ? '' : 'none';
+  const total = items.reduce((s, d) => s + d.price, 0);
+  $('#dTotal').textContent = `${total.toLocaleString('en')} ج.م`;
+  $('#dGov').innerHTML = govOptions(gov);
+  $('#dNote').innerHTML = shipText(gov) + `<br>${POLICY.warranty} · ${POLICY.returns}. والأسعار بتتأكد على واتساب.`;
+  $('#dWa').href = waLink(`أهلاً يا يوسف، عايز أطلب:\n${items.map((d, i) => `${i + 1}. ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) بـ ${d.price.toLocaleString('en')} جنيه`).join('\n')}\nالإجمالي: ${total.toLocaleString('en')} جنيه${gov ? `\nالمحافظة: ${gov}` : ''}\nممكن صور الأجهزة الحقيقية وتأكيد التوافر؟`);
+  $$('#dBody [data-rm]').forEach(b => b.addEventListener('click', () => { toggleBag(b.dataset.rm); renderBag(); render(); }));
+}
+function openBag() { renderBag(); drawer.classList.add('open'); document.body.style.overflow = 'hidden'; $('#dClose').focus(); }
+function closeBag() { drawer.classList.remove('open'); if (!modal.classList.contains('open')) document.body.style.overflow = ''; }
+$('#bagBtn').addEventListener('click', () => { if (modal.classList.contains('open')) closeModal(); openBag(); });
+$('#dClose').addEventListener('click', closeBag);
+drawer.addEventListener('click', e => { if (e.target === drawer) closeBag(); });
+$('#dGov').addEventListener('change', e => { gov = e.target.value; localStorage.setItem('ye_gov', gov); renderBag(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeBag(); });
 function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; lastFocus?.focus?.(); }
 $('#mClose').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
@@ -571,7 +782,56 @@ $('#furyOpen').addEventListener('click', e => { e.preventDefault(); openProduct(
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.reveal').forEach(el => io.observe(el));
 
-render(); fillCompare();
+/* ===== البانر المتحرك: غيّر الشرايح من هنا ===== */
+const SLIDES = [
+  { id:'mbp2018', eyebrow:'YOUSEF ELSAAD', title:'زي ما هختاره<br><em>لأخويا.</em>', sub:'لاب توب استيراد بضمان مكتوب. بقولك حالة الجهاز بالظبط قبل ما تدفع ولا جنيه.', cta:['شوف الأجهزة والأسعار', '#shop'] },
+  { id:'eb850g8', eyebrow:'التوصيل', title:'بنوصّل لكل<br><em>محافظات مصر.</em>', sub:`${POLICY.shipFee} جنيه شحن بس، وتمن الجهاز تدفعه للمندوب لما يوصلك.`, wa:'أهلاً يا يوسف، عايز أطلب لاب توب يوصلني', ctaText:'اطلب على واتساب' },
+  { id:'zbfury', eyebrow:'للمهندسين والمصممين', title:'قوة <em>Workstation</em><br>حقيقية.', sub:'HP ZBook Fury 15 G8 · RTX A2000 · i7-11850H. أوتوكاد وريفيت والريندر من غير تهنيج.', price:true, open:true },
+  { id:'eb845g9r7', eyebrow:'الضمان', title:'ضمان سنة<br><em>+ 14 يوم استرجاع.</em>', sub:'سنة سوفتوير و6 شهور هاردوير، و14 يوم استبدال أو استرجاع. والضمان مكتوب في إيدك.', cta:['اعرف الشروط', '#policy'] },
+  { id:'eb845g8t', eyebrow:'التقسيط', title:'قسّطه<br><em>براحتك.</em>', sub:'على أبلكيشنات التقسيط أو بفيزا المشتريات. اسألنا على الجهاز اللي عايزه.', wa:'أهلاً يا يوسف، عايز أقسّط لاب توب', ctaText:'اسأل على التقسيط' },
+].filter(s => LIST.some(d => d.id === s.id));
+const PILLS = ['🚚 توصيل لكل مصر', '💵 الدفع عند الاستلام', '🛡️ ضمان سنة', '↩️ 14 يوم استرجاع', '💳 تقسيط'];
+$('#bTrack').innerHTML = SLIDES.map((s, i) => {
+  const d = LIST.find(x => x.id === s.id);
+  const btn = s.open ? `<a class="btn blue" href="#" data-open="${esc(d.id)}">التفاصيل والطلب</a>`
+    : s.wa ? `<a class="btn wa" href="${waLink(s.wa)}" target="_blank" rel="noopener">${esc(s.ctaText)}</a>`
+    : `<a class="btn blue" href="${s.cta[1]}">${esc(s.cta[0])}</a>`;
+  const H = i === 0 ? 'h1' : 'h2';
+  return `<div class="slide${i === 0 ? ' on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} من ${SLIDES.length}"><div class="inner">
+    <div class="txt"><span class="eyebrow">${esc(s.eyebrow)}</span><${H}>${s.title}</${H}><p class="sub">${esc(s.sub)}</p>
+      <div class="row">${btn}${s.price ? `<span class="bprice">${money(d.price)}</span>` : `<a class="btn ghost" href="#about">مين يوسف؟</a>`}</div></div>
+    <div class="pic">${pic(d, i !== 0)}</div>
+    <div class="brand">YOUSEF ELSAAD<span>.</span></div>
+    <div class="bot"><div class="pills">${PILLS.map(p => `<span>${p}</span>`).join('')}</div><div class="contact">📞 0106 264 7185<br>📍 مدينة نصر · وسط البلد · أكتوبر · الفيوم</div></div>
+  </div></div>`;
+}).join('');
+$$('#bTrack [data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openProduct(a.dataset.open); }));
+(() => {
+  const slides = $$('#bTrack .slide'); if (slides.length < 2) return;
+  let i = 0, timer = null;
+  $('#bDots').innerHTML = slides.map((_, k) => `<button type="button" role="tab" aria-label="العرض ${k + 1}" aria-selected="${k === 0}"></button>`).join('');
+  const dots = $$('#bDots button');
+  const go = n => { i = (n + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-selected', k === i)); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 5000); };
+  dots.forEach((d, k) => d.addEventListener('click', () => { go(k); play(); }));
+  $('#bNext').addEventListener('click', () => { go(i + 1); play(); });
+  $('#bPrev').addEventListener('click', () => { go(i - 1); play(); });
+  const track = $('#bTrack'); let x0 = null;
+  track.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  track.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(i + (dx > 0 ? 1 : -1)); play(); } });
+  $('.banner').addEventListener('mouseenter', () => clearInterval(timer));
+  $('.banner').addEventListener('mouseleave', play);
+  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : play());
+  play();
+})();
+
+/* الأسعار في الهيرو وقسم الـ Workstation بتتقري من قايمة الأجهزة (عشان ماتبقاش قديمة) */
+const priceOf = id => LIST.find(d => d.id === id)?.price;
+if (priceOf('mbp2018')) $('#heroPrice').innerHTML = money(priceOf('mbp2018'));
+if (priceOf('zbfury')) $('#furyPrice').innerHTML = money(priceOf('zbfury'));
+
+syncCounts(); render(); fillCompare();
 </script>
 </body>
 </html>
