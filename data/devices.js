@@ -1,6 +1,7 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
    آخر تحديث: 02-12-2026 */
+window.DEVICES_UPDATED = '2 ديسمبر 2026، الساعة 7:16 م';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },

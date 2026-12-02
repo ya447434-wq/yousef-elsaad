@@ -560,7 +560,7 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data/devices.js?v=71AA9F85B1"></script>
+<script src="data/devices.js?v=46EB82437F"></script>
 <script>
 /* ================= CONFIG: غيّر هنا بس ================= */
 const SITE = {
@@ -598,7 +598,7 @@ const USE = { work:'شغل ودراسة', dev:'برمجة', design:'هندسة �
 const LIST = DEVICES.filter(d => d.price != null);
 
 document.body.classList.remove('no-js');
-$('#priceDate').textContent = SITE.priceDate;
+$('#priceDate').textContent = window.DEVICES_UPDATED || SITE.priceDate; // بيتحدّث لوحده من المزامنة مع الشيتين
 $('#year').textContent = new Date().getFullYear();
 $$('[data-wa]').forEach(a => a.href = waLink(a.dataset.wa));
 $('#waFloat').href = waLink('أهلاً، عايز أسأل على لاب توب');
@@ -784,7 +784,7 @@ $$('.reveal').forEach(el => io.observe(el));
 
 /* ===== البانر المتحرك: غيّر الشرايح من هنا ===== */
 const SLIDES = [
-  { id:'mbp2018', eyebrow:'YOUSEF ELSAAD', title:'زي ما هختاره<br><em>لأخويا.</em>', sub:'لاب توب استيراد بضمان مكتوب. بقولك حالة الجهاز بالظبط قبل ما تدفع ولا جنيه.', cta:['شوف الأجهزة والأسعار', '#shop'] },
+  { id:'mbp2018', eyebrow:'YOUSEF ELSAAD', title:'ثقتك أغلى<br><em>من أي بيعة.</em>', sub:'', cta:['شوف الأجهزة والأسعار', '#shop'] },
   { id:'eb850g8', eyebrow:'التوصيل', title:'بنوصّل لكل<br><em>محافظات مصر.</em>', sub:`${POLICY.shipFee} جنيه شحن بس، وتمن الجهاز تدفعه للمندوب لما يوصلك.`, wa:'أهلاً يا يوسف، عايز أطلب لاب توب يوصلني', ctaText:'اطلب على واتساب' },
   { id:'zbfury', eyebrow:'للمهندسين والمصممين', title:'قوة <em>Workstation</em><br>حقيقية.', sub:'HP ZBook Fury 15 G8 · RTX A2000 · i7-11850H. أوتوكاد وريفيت والريندر من غير تهنيج.', price:true, open:true },
   { id:'eb845g9r7', eyebrow:'الضمان', title:'ضمان سنة<br><em>+ 14 يوم استرجاع.</em>', sub:'سنة سوفتوير و6 شهور هاردوير، و14 يوم استبدال أو استرجاع. والضمان مكتوب في إيدك.', cta:['اعرف الشروط', '#policy'] },
@@ -798,7 +798,7 @@ $('#bTrack').innerHTML = SLIDES.map((s, i) => {
     : `<a class="btn blue" href="${s.cta[1]}">${esc(s.cta[0])}</a>`;
   const H = i === 0 ? 'h1' : 'h2';
   return `<div class="slide${i === 0 ? ' on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} من ${SLIDES.length}"><div class="inner">
-    <div class="txt"><span class="eyebrow">${esc(s.eyebrow)}</span><${H}>${s.title}</${H}><p class="sub">${esc(s.sub)}</p>
+    <div class="txt"><span class="eyebrow">${esc(s.eyebrow)}</span><${H}>${s.title}</${H}>${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : `<div style="height:22px"></div>`}
       <div class="row">${btn}${s.price ? `<span class="bprice">${money(d.price)}</span>` : `<a class="btn ghost" href="#about">مين يوسف؟</a>`}</div></div>
     <div class="pic">${pic(d, i !== 0)}</div>
     <div class="brand">YOUSEF ELSAAD<span>.</span></div>
