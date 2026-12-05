@@ -1,7 +1,7 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
-   آخر تحديث: 02-12-2026 */
-window.DEVICES_UPDATED = '2 ديسمبر 2026، الساعة 7:16 م';
+   آخر تحديث: 05-12-2026 */
+window.DEVICES_UPDATED = '5 ديسمبر 2026، الساعة 10:05 ص';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
@@ -41,11 +41,11 @@ window.DEVICES = [
     desc:'لون أسود. شاشة تاتش بجودة عالية وتصميم أنيق وخفيف. الرامات مش بتتزود.' },
   { id:'surface3', brand:'Microsoft', name:'Surface Laptop 3', cpu:'Core i7-1065G7', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Plus', screen:'13.5" Touch', touch:true, price:19500, use:['work','dev'], tag:'أسود · تاتش',
     desc:'لون أسود. i7 و16GB رام بشاشة تاتش. خفيف وأنيق.' },
+  { id:'surface3i5', brand:'Microsoft', name:'Surface Laptop 3', cpu:'Core i5-1035G7', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Plus', screen:'13.5" Touch', touch:true, price:14000, use:['work'], tag:'تاتش',
+    desc:'شاشة تاتش بجودة عالية وتصميم أنيق وخفيف، مناسب للشغل والدراسة. الرامات ثابتة ومش بتتزود.' },
   { id:'lat7420', brand:'Dell', name:'Dell Latitude 7420', cpu:'Core i5 (Gen 11)', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" FHD', touch:false, price:14000, use:['work'], tag:'أوفر اختيار',
     desc:'جهاز بيزنس من Dell بسعر كويس للشغل والدراسة. الرامات Onboard ومش بتتزود.' },
   { id:'lat7430', brand:'Dell', name:'Dell Latitude 7430', cpu:'Core i7-1265U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" FHD', touch:false, price:19800, use:['work','dev'], tag:'الجيل 12',
     desc:'معالج Intel الجيل الثاني عشر و16GB رام.' },
-  { id:'chromebook7410', brand:'Dell', name:'Dell Latitude 7410 Chromebook', cpu:'Intel Core', ram:null, storage:'128GB SSD', gpu:'Intel', screen:'14" FHD', touch:false, price:6000, use:['work'], tag:'Chrome OS',
-    desc:'Chromebook شغال بنظام Chrome OS، مش ويندوز. مناسب للإنترنت والدراسة الأونلاين والشغل على جوجل. مابيشغلش برامج الويندوز.' },
 ];
 
