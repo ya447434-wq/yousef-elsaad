@@ -1,7 +1,7 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
-   آخر تحديث: 05-12-2026 */
-window.DEVICES_UPDATED = '5 ديسمبر 2026، الساعة 10:05 ص';
+   آخر تحديث: 06-12-2026 */
+window.DEVICES_UPDATED = '6 ديسمبر 2026، الساعة 10:03 ص';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
@@ -21,7 +21,7 @@ window.DEVICES = [
     desc:'جهاز بيزنس 14 بوصة بمعالج Intel الجيل الحادي عشر.' },
   { id:'eb645g10', brand:'HP', name:'HP EliteBook 645 G10', cpu:'Ryzen 5 PRO 7530U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:17800, use:['work','dev'], tag:'موديل حديث',
     desc:'موديل حديث بمعالج Ryzen 5 PRO 7530U.' },
-  { id:'pb435g8', brand:'HP', name:'HP ProBook x360 435 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'13.3" Touch', touch:true, price:17500, use:['work','dev'], tag:'بيتقلب 360°',
+  { id:'pb435g8', brand:'HP', name:'HP ProBook x360 435 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'13.3" Touch', touch:true, price:18500, use:['work','dev'], tag:'بيتقلب 360°',
     desc:'Ryzen 7 في جهاز صغير 13.3 بوصة، شاشته تاتش وبتتقلب 360 درجة، فيبقى لابتوب أو تابلت. سهل في الشيل والتنقل، ومناسب للمذاكرة والشرح والعرض.' },
   { id:'fortis', brand:'HP', name:'HP Pro x360 Fortis 11 G10', cpu:'Core i5-1230U', ram:'8GB (ثابتة)', storage:'128GB SSD', gpu:'Intel Iris Xe', screen:'11.6" Touch', touch:true, price:12000, use:['work'], tag:'بيتقلب 360°',
     desc:'جهاز صغير وتقيل في التحمل، معمول للطلبة. شاشته تاتش وبتتقلب 360 درجة، فيبقى لابتوب أو تابلت. الرامات مش بتتزود والتخزين 128GB، فمناسب للمذاكرة والاستخدام الخفيف.' },
