@@ -476,6 +476,32 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
   .l-item .btn{grid-column:1/-1}.look-acts .btn{flex:1}
 }
 @media(prefers-reduced-motion:reduce){.ls-pic.walk-in,.ls-pic.walk-out,.l-item{animation:none;opacity:1;transform:none}}
+/* ===== إضافات 08-12: ساعدني أختار، معاينة، شفتهم قريب، أجهزة شبهه ===== */
+.finder-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#0b1b33,#0066cc);color:#fff;border-radius:var(--r);padding:20px 24px;margin:0 0 22px;box-shadow:var(--shadow)}
+.finder-cta b{font-size:18px;display:block}.finder-cta small{opacity:.85}
+.finder-cta .btn{background:#fff;color:var(--blue)}
+.recent{margin:0 0 22px}.recent h4{margin:0 0 10px;font-size:15px;color:var(--ink2)}
+.rrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.rcard{flex:0 0 auto;width:170px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:10px;text-align:right;border:1px solid transparent;transition:.2s}
+.rcard:hover{border-color:var(--blue)}
+.rcard img,.rcard .ph{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:10px;background:#fff}
+.rcard b{display:block;font:700 13px var(--latin);direction:ltr;text-align:right;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard span{font:800 14px var(--latin);color:var(--blue)}
+.m-book{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.m-book select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.m-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13.5px}
+.m-links a,.m-links button{background:none;border:0;padding:0;color:var(--blue);font-weight:700;cursor:pointer}
+.similar{margin-top:16px}.similar h4{margin:0 0 8px;font-size:14px}
+.similar .rrow .rcard{width:150px}
+.quiz .modal-box{max-width:560px}
+.qbox{padding:26px}
+.qbox h3{margin:0 0 4px;font-size:22px}.qbox p{margin:0 0 14px;color:var(--muted)}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.qopt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:700;transition:.2s}
+.qopt i{display:block;font-style:normal;font-size:22px}
+.qopt.on,.qopt:hover{border-color:var(--blue);color:var(--blue)}
+.qres .rrow{flex-wrap:wrap}.qres .rcard{width:calc(33.3% - 7px);min-width:140px}
+.qstep{font-size:12.5px;color:var(--muted);margin-bottom:6px}
 </style>
 </head>
 <body class="no-js">
@@ -554,6 +580,8 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
 <section class="shop" id="shop">
   <div class="wrap">
     <div class="sec-head reveal"><h2>الأجهزة المتاحة.</h2><p>كل الأسعار بالجنيه المصري ومحدّثة يوم <b id="priceDate"></b>. أكّد السعر والتوافر على واتساب قبل ما تيجي.</p></div>
+    <div class="finder-cta reveal"><div><b>مش عارف تختار؟</b><small>جاوب على سؤالين، ونرشّحلك أنسب 3 أجهزة لاستخدامك وميزانيتك.</small></div><button type="button" class="btn" id="finderOpen">ساعدني أختار ←</button></div>
+    <div class="recent" id="recent" hidden><h4>شفتهم قريب</h4><div class="rrow" id="recentRow"></div></div>
     <div class="toolbar">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على جهاز: EliteBook، i7، 16GB، تاتش..." aria-label="دوّر على جهاز"></label>
       <div class="chips" id="brandChips" role="group" aria-label="الماركة"></div>
@@ -703,9 +731,12 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
       <p id="mDesc"></p>
       <div class="m-specs" id="mSpecs"></div>
       <div class="m-box"><h4>🚚 يوصلك لحد فين؟</h4><select id="mGov" aria-label="المحافظة"></select><p class="out" id="mShip"></p></div>
+      <div class="m-box"><h4>📍 عاين الجهاز في الفرع قبل ما تدفع</h4><div class="m-book"><select id="mBranch" aria-label="الفرع"><option>مدينة نصر</option><option>وسط البلد</option><option>6 أكتوبر</option><option>الفيوم</option></select><a class="btn blue sm" id="mBook" target="_blank" rel="noopener">احجز معاينة</a></div></div>
       <div class="m-box"><ul><li>ضمان سنة سوفتوير + 6 شهور هاردوير</li><li>14 يوم استبدال أو استرجاع</li><li>تقسيط على الأبلكيشنات أو فيزا المشتريات</li><li>هنبعتلك صور وفيديو الجهاز نفسه قبل ما تطلب</li></ul></div>
       <div class="m-acts"><button type="button" class="btn line" id="mBag">أضف لطلبي</button><button type="button" class="btn line" id="mFav">♡ المفضلة</button></div>
       <a class="btn wa" id="mWa" target="_blank" rel="noopener" style="margin-top:10px">اطلب الجهاز ده على واتساب</a>
+      <div class="m-links"><button type="button" id="mShare">🔗 شارك الجهاز</button><a id="mAlert" target="_blank" rel="noopener">🔔 بلّغني لو السعر نزل</a></div>
+      <div class="similar" id="mSimilar"></div>
     </div>
   </div>
 </div>
@@ -723,6 +754,9 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal quiz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="modal-box"><button class="close" id="qClose" aria-label="إغلاق">×</button><div class="qbox" id="qBox"></div></div>
+</div>
 
 <!-- شريط "اسأل" العايم تحت (فكرة من Shopify 2027) -->
 <form class="askbar" id="askBar" role="search" aria-label="قولّي بتشتغل إيه">
@@ -764,7 +798,10 @@ const DEVICES = window.DEVICES || [];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = p => `${p.toLocaleString('en')} <small>ج.م</small>`;
-const waLink = t => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t)}`;
+/* كود مصدر العميل (إعلان A1 مثلًا): ?src=A1 أو utm_content/utm_campaign. بيتحفظ وبيتكتب في آخر كل رسالة واتساب علشان نعرف العميل جه منين */
+const SRC = (() => { try { const p = new URLSearchParams(location.search); const v = (p.get('src') || p.get('utm_content') || p.get('utm_campaign') || '').replace(/[^\w\-]/g, '').slice(0, 20); if (v) localStorage.setItem('ye_src', v); return v || localStorage.getItem('ye_src') || ''; } catch { return ''; } })();
+const waLink = t => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(SRC ? `${t}
+(كود: ${SRC})` : t)}`;
 const USE = { work:'شغل ودراسة', dev:'برمجة', design:'هندسة وتصميم', mac:'ماك' };
 const LIST = DEVICES.filter(d => d.price != null);
 
@@ -1004,8 +1041,7 @@ if (priceOf('zbfury')) $('#furyPrice').innerHTML = money(priceOf('zbfury'));
 
 syncCounts(); render(); fillCompare();
 
-/* =====================================================================
-   أفكار مواقع 2027 (08-12-2026): الرف + دواير الستوري + طيران الجهاز لطلبي
+/* ==============================================================   أفكار مواقع 2027 (08-12-2026): الرف + دواير الستوري + طيران الجهاز لطلبي
    + مؤشر "شوف" + شريط "اسأل" العايم
    ===================================================================== */
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1260,6 +1296,86 @@ rail.addEventListener('click', () => {
   show(0, true);
   new IntersectionObserver(([en]) => en.isIntersecting ? play() : clearInterval(timer)).observe($('#look'));
 })();
+/* ===== إضافات 08-12 ===== */
+/* 1) لينك مباشر لكل جهاز (?d=id) — علشان الإعلان يفتح على الجهاز نفسه */
+const devUrl = id => `${location.origin}${location.pathname}?d=${encodeURIComponent(id)}${SRC ? `&src=${encodeURIComponent(SRC)}` : ''}`;
+const _open = openProduct;
+openProduct = function (id) {
+  _open(id);
+  const d = LIST.find(x => x.id === id); if (!d) return;
+  try { const u = new URL(location.href); u.searchParams.set('d', id); history.replaceState(null, '', u); } catch {}
+  /* شفتهم قريب */
+  recent = [id, ...recent.filter(x => x !== id)].slice(0, 8); store.set('ye_recent', recent); renderRecent();
+  /* معاينة + تنبيه السعر + أجهزة شبهه */
+  updateExtras(d);
+};
+const _close = closeModal;
+closeModal = function () { _close(); try { const u = new URL(location.href); u.searchParams.delete('d'); history.replaceState(null, '', u); } catch {} };
+const clearD = () => { try { const u = new URL(location.href); u.searchParams.delete('d'); history.replaceState(null, '', u); } catch {} };
+$('#mClose').addEventListener('click', clearD);
+modal.addEventListener('click', e => { if (e.target === modal) clearD(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') clearD(); });
+
+function updateExtras(d) {
+  const br = $('#mBranch').value;
+  $('#mBook').href = waLink(`أهلاً يا يوسف، عايز أحجز معاينة لجهاز ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) في فرع ${br}. إمتى ينفع آجي؟`);
+  $('#mAlert').href = waLink(`أهلاً، بلّغني لو سعر ${d.name} (${d.price.toLocaleString('en')} جنيه) نزل أو جه منه عرض.`);
+  const sim = LIST.filter(x => x.id !== d.id && x.use.some(u => d.use.includes(u)) && Math.abs(x.price - d.price) <= d.price * 0.3)
+    .sort((a, b) => Math.abs(a.price - d.price) - Math.abs(b.price - d.price)).slice(0, 4);
+  $('#mSimilar').innerHTML = sim.length ? `<h4>أجهزة شبهه ممكن تعجبك</h4><div class="rrow">${sim.map(miniCard).join('')}</div>` : '';
+  $$('#mSimilar [data-go]').forEach(b => b.addEventListener('click', () => openProduct(b.dataset.go)));
+}
+$('#mBranch').addEventListener('change', () => { const d = LIST.find(x => x.id === modal.dataset.id); if (d) updateExtras(d); });
+$('#mShare').addEventListener('click', async () => {
+  const d = LIST.find(x => x.id === modal.dataset.id); if (!d) return;
+  const url = devUrl(d.id), text = `${d.name} — ${d.price.toLocaleString('en')} جنيه | YOUSEF ELSAAD`;
+  try { if (navigator.share) { await navigator.share({ title: d.name, text, url }); return; } } catch { return; }
+  try { await navigator.clipboard.writeText(url); toast('اتنسخ لينك الجهاز'); } catch { prompt('انسخ اللينك:', url); }
+});
+
+/* 2) كارت صغير يتكرر في: شفتهم قريب، أجهزة شبهه، نتيجة ساعدني أختار */
+const miniCard = d => `<button type="button" class="rcard" data-go="${esc(d.id)}">${pic(d)}<b>${esc(d.name)}</b><span>${d.price.toLocaleString('en')} ج.م</span></button>`;
+let recent = store.get('ye_recent');
+function renderRecent() {
+  const items = recent.map(id => LIST.find(d => d.id === id)).filter(Boolean);
+  $('#recent').hidden = !items.length;
+  $('#recentRow').innerHTML = items.map(miniCard).join('');
+  $$('#recentRow [data-go]').forEach(b => b.addEventListener('click', () => openProduct(b.dataset.go)));
+}
+renderRecent();
+
+/* 3) ساعدني أختار: سؤالين ← أنسب 3 أجهزة */
+const quiz = $('#quiz');
+const Q_USE = [['work', '🎓', 'شغل ودراسة'], ['dev', '⌨️', 'برمجة'], ['design', '📐', 'هندسة وتصميم وأوتوكاد'], ['any', '🤷', 'مش متأكد']];
+const Q_BUD = [[16000, 'لحد 16,000'], [20000, 'لحد 20,000'], [27000, 'لحد 27,000'], [45000, 'أكتر من 27,000']];
+let qUse = null;
+function quizStep1() {
+  $('#qBox').innerHTML = `<div class="qstep">سؤال 1 من 2</div><h3 id="qTitle">هتستخدم الجهاز في إيه؟</h3><p>اختار أقرب حاجة لشغلك.</p><div class="qopts">${Q_USE.map(([k, i, t]) => `<button type="button" class="qopt" data-u="${k}"><i>${i}</i>${t}</button>`).join('')}</div>`;
+  $$('#qBox [data-u]').forEach(b => b.addEventListener('click', () => { qUse = b.dataset.u; quizStep2(); }));
+}
+function quizStep2() {
+  $('#qBox').innerHTML = `<div class="qstep">سؤال 2 من 2</div><h3 id="qTitle">ميزانيتك قد إيه؟</h3><p>بالجنيه المصري.</p><div class="qopts">${Q_BUD.map(([v, t]) => `<button type="button" class="qopt" data-b="${v}">${t}</button>`).join('')}</div>`;
+  $$('#qBox [data-b]').forEach(b => b.addEventListener('click', () => quizResult(Number(b.dataset.b), b.textContent)));
+}
+function quizResult(bud, budText) {
+  const useOk = d => qUse === 'any' || d.use.includes(qUse);
+  let res = LIST.filter(d => useOk(d) && d.price <= bud).sort((a, b) => b.price - a.price).slice(0, 3);
+  if (!res.length) res = LIST.filter(useOk).sort((a, b) => a.price - b.price).slice(0, 3);
+  const useText = (Q_USE.find(x => x[0] === qUse) || [])[2];
+  $('#qBox').innerHTML = `<h3 id="qTitle">أنسب أجهزة ليك</h3><p>${esc(useText)} · ${esc(budText)}. دوس على أي جهاز تشوف تفاصيله.</p><div class="qres"><div class="rrow">${res.map(miniCard).join('')}</div></div>
+    <div class="ctas" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`أهلاً يا يوسف، عايز ترشيح لاب توب. استخدامي: ${useText}، وميزانيتي: ${budText}.`)}">اسأل يوسف على واتساب</a><button type="button" class="btn line" id="qAgain">ابدأ من الأول</button></div>`;
+  $$('#qBox [data-go]').forEach(b => b.addEventListener('click', () => { closeQuiz(); openProduct(b.dataset.go); }));
+  $('#qAgain').addEventListener('click', quizStep1);
+}
+function openQuiz() { quizStep1(); quiz.classList.add('open'); document.body.style.overflow = 'hidden'; $('#qClose').focus(); }
+function closeQuiz() { quiz.classList.remove('open'); document.body.style.overflow = ''; }
+$('#finderOpen').addEventListener('click', openQuiz);
+$('#qClose').addEventListener('click', closeQuiz);
+quiz.addEventListener('click', e => { if (e.target === quiz) closeQuiz(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && quiz.classList.contains('open')) closeQuiz(); });
+
+/* 4) لو اللينك فيه ?d=id افتح الجهاز على طول */
+(() => { const id = new URLSearchParams(location.search).get('d'); if (id && LIST.some(d => d.id === id)) setTimeout(() => openProduct(id), 300); })();
 </script>
 </body>
 </html>
