@@ -344,6 +344,138 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
 @media(min-width:761px){.m-pic{align-self:start;position:sticky;top:0;height:min(560px,80vh);border-left:1px solid var(--soft)}}
 @media(max-width:1060px){.p-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.p-grid{grid-template-columns:1fr}.search{max-width:none;flex-basis:100%}.promise span{font-size:12.5px;padding:7px 12px}}
+
+/* ===== الرف (08-12-2026) ===== */
+.rail-sec{background:#fff;padding:80px 0 40px;overflow:hidden}
+.stories{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 4px;justify-content:center}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:0 0 auto;width:86px;border:0;background:none;padding:0;text-align:center;display:grid;justify-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.story .ring{width:76px;height:76px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#2997ff,#7a5cff,#ff4fa3,#ffb547,#2997ff);transition:transform .25s}
+.story .ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;border:3px solid #fff;overflow:hidden}
+.story .ring img{width:118%;max-width:none;mix-blend-mode:multiply}
+.story.seen .ring{background:var(--line)}
+.story.active .ring{transform:scale(1.08)}
+.story.active{color:var(--blue)}
+.story:hover .ring{transform:scale(1.06)}
+.rail-wrap{position:relative;margin-top:26px;height:440px}
+.rail{display:flex;gap:28px;align-items:flex-end;height:100%;overflow-x:auto;overflow-y:hidden;padding:30px 6vw 70px;scrollbar-width:none;cursor:grab;scroll-snap-type:none}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{cursor:grabbing;user-select:none}
+.rail-line{position:absolute;left:0;right:0;bottom:62px;height:10px;background:linear-gradient(180deg,#e8e8ed,#d2d2d7);border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.08);pointer-events:none}
+.r-item{flex:0 0 auto;width:270px;border:0;background:none;padding:0;position:relative;text-align:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s;transform-origin:50% 100%}
+.r-item img{width:100%;height:190px;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;-webkit-user-drag:none}
+.r-item .ph{height:190px}
+.r-item .nm{display:block;font:700 13.5px var(--latin);direction:ltr;margin-top:26px;color:var(--ink)}
+.r-item .pr{display:block;font:700 13px var(--latin);color:var(--muted)}
+.r-item .pr small{font-family:Cairo}
+.rail.idle .r-item{animation:sway 5s ease-in-out infinite}
+.rail.idle .r-item:nth-child(2n){animation-delay:-1.6s}.rail.idle .r-item:nth-child(3n){animation-delay:-3.1s}
+@keyframes sway{50%{transform:translateY(-6px)}}
+.rail:hover .r-item{opacity:.55}
+.rail .r-item:hover,.rail .r-item:focus-visible{opacity:1;transform:translateY(-16px) scale(1.06);animation:none}
+.r-item.out{opacity:0!important;transform:translateY(40px) scale(.9)!important;pointer-events:none}
+.rail-wrap.picked .rail{pointer-events:none}
+.rail-wrap.picked .r-item{opacity:.08!important;filter:blur(3px);animation:none!important}
+.rail-pick{position:absolute;inset:0;display:none;grid-template-columns:1.15fr 1fr;align-items:center;gap:20px;padding:0 6vw}
+.rail-wrap.picked .rail-pick{display:grid}
+.rp-stage{position:relative;height:100%;display:grid;place-items:center}
+.rp-stage img{width:min(560px,100%);max-height:340px;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.rp-info{opacity:0;transform:translateX(-30px);transition:.5s .25s;text-align:right}
+.rail-wrap.picked.ready .rp-info{opacity:1;transform:none}
+.rp-info .kicker{margin:0}
+.rp-info h3{font:800 clamp(24px,3vw,34px)/1.15 var(--latin);direction:ltr;text-align:right;margin:4px 0 6px}
+.rp-info .price{font:800 26px var(--latin)}
+.rp-info .price small{font:600 14px Cairo;color:var(--muted)}
+.rp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.rp-chips span{background:var(--bg);border-radius:99px;padding:6px 13px;font:600 13px var(--latin);direction:ltr}
+.rp-acts{display:flex;gap:10px;flex-wrap:wrap}
+.rp-close{position:absolute;top:6px;left:6vw;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;z-index:2}
+.rp-more{display:inline-block;margin-top:14px}
+.rail-hint{color:var(--muted);font-size:13px;text-align:center;margin-top:-6px}
+@media(max-width:760px){
+  .rail-sec{padding:60px 0 30px}.stories{justify-content:flex-start;padding-inline:5vw}
+  .rail-wrap{height:360px}.r-item{width:210px}.r-item img,.r-item .ph{height:150px}
+  .rail-wrap.picked{height:auto;min-height:360px}
+  .rail-wrap.picked .rail{position:absolute;inset:0}
+  .rail-pick{position:relative;grid-template-columns:1fr;padding:50px 6vw 10px;gap:6px}
+  .rp-stage{height:220px}.rp-stage img{max-height:210px}
+  .rp-info{text-align:center;transform:translateY(20px)}.rp-info h3{text-align:center}.rp-chips,.rp-acts{justify-content:center}
+  .rail-wrap.picked .rail-line{display:none}
+}
+/* طيران الجهاز لـ "طلبي" */
+.fly{position:fixed;z-index:200;pointer-events:none;border-radius:14px;background:#fff;box-shadow:var(--shadow2);object-fit:contain}
+.icon-btn.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.25)}}
+/* مؤشر "شوف" */
+.cursor-dot{position:fixed;top:0;left:0;z-index:150;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,102,204,.92);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;pointer-events:none;transform:scale(0);transition:transform .2s;will-change:left,top}
+.cursor-dot.on{transform:scale(1)}
+@media(hover:none),(pointer:coarse){.cursor-dot{display:none}}
+/* شريط اسأل */
+.askbar{position:fixed;left:50%;bottom:22px;z-index:58;width:min(560px,calc(100% - 180px));transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.askbar.on{transform:translate(-50%,0)}
+.ask-pill{display:flex;align-items:center;gap:8px;background:rgba(29,29,31,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:99px;padding:7px 7px 7px 7px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.ask-ic{color:#ffb547;padding-inline:10px 2px;font-size:16px}
+.ask-pill input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:600 15px Cairo;outline:0;padding:8px 0}
+.ask-pill input::placeholder{color:#a1a1a6}
+.ask-pill button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:18px;font-weight:800;flex:none}
+.ask-sugs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.askbar.focus .ask-sugs{opacity:1;transform:none;pointer-events:auto}
+.ask-sugs button{border:0;background:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+@media(max-width:760px){.askbar{width:calc(100% - 8vw);bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.rail.idle .r-item{animation:none}}
+/* تمايل الأجهزة على الرف مع السحب */
+.r-item img,.r-item .ph{transform:rotate(var(--tilt,0deg));transform-origin:50% 100%;transition:transform .9s cubic-bezier(.25,1.8,.45,1)}
+.rail.swinging .r-item img,.rail.swinging .r-item .ph{transition:transform .12s linear}
+/* زوايا الجهاز في الاختيار */
+.rp-angles{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.rp-angles button{width:54px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;padding:2px;opacity:.7;transition:.2s}
+.rp-angles button.on{border-color:var(--ink);opacity:1}
+.rp-angles img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.rp-stage img.swap{animation:swapIn .35s ease}
+@keyframes swapIn{from{opacity:0;transform:scale(.96)}}
+/* زرار بيتضاف */
+.btn.loading{pointer-events:none;opacity:.75}
+.btn.loading::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* إنت مين؟ */
+.look-sec{background:var(--bg);padding:80px 0;overflow:hidden}
+.look-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:24px 0 30px}
+.look-tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 18px;font-weight:700;font-size:14px;transition:.2s}
+.look-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.look{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.look-stage{position:relative;height:420px;border-radius:32px;background:#fff;overflow:hidden;box-shadow:var(--shadow2)}
+.ls-word{position:absolute;inset:auto 0 18px;text-align:center;font:900 clamp(70px,11vw,150px)/1 Cairo;color:var(--ink);opacity:.06;white-space:nowrap;pointer-events:none}
+.ls-emoji{position:absolute;top:22px;right:24px;width:58px;height:58px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:28px}
+.ls-need{position:absolute;top:26px;right:96px;left:24px;text-align:right}
+.ls-need b{display:block;font-size:20px;font-weight:800}
+.ls-need span{color:var(--muted);font-size:14px}
+.ls-pic{position:absolute;inset:104px 50px 44px;display:grid;place-items:center}
+.ls-pic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ls-pic.walk-in{animation:walkIn .8s cubic-bezier(.2,.8,.2,1)}
+.ls-pic.walk-out{animation:walkOut .35s ease-in forwards}
+@keyframes walkIn{from{opacity:0;transform:translateX(-90px)}}
+@keyframes walkOut{to{opacity:0;transform:translateX(90px)}}
+.ls-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.ls-dots i{width:6px;height:6px;border-radius:99px;background:#d2d2d7;transition:.3s}
+.ls-dots i.on{width:22px;background:var(--ink)}
+.look-items{display:grid;gap:12px}
+.l-item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:12px 14px;opacity:0;transform:translateY(14px);animation:lIn .5s forwards}
+.l-item:nth-child(2){animation-delay:.08s}.l-item:nth-child(3){animation-delay:.16s}
+@keyframes lIn{to{opacity:1;transform:none}}
+.l-item img{width:96px;height:64px;object-fit:contain;mix-blend-mode:multiply;cursor:pointer}
+.l-item .nm{font:700 14.5px var(--latin);direction:ltr;text-align:right}
+.l-item .sp{color:var(--muted);font:600 12.5px var(--latin);direction:ltr;text-align:right}
+.l-item .pr{font:800 15px var(--latin)}.l-item .pr small{font:600 12px Cairo;color:var(--muted)}
+.l-item .btn{padding:9px 14px;font-size:13px}
+.look-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:760px){
+  .look-sec{padding:60px 0}.look{grid-template-columns:1fr}.look-stage{height:300px}
+  .look-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-5vw;padding-inline:5vw}
+  .look-tabs::-webkit-scrollbar{display:none}.look-tabs button{flex:none}
+  .ls-pic{inset:96px 20px 40px}.l-item{grid-template-columns:76px 1fr;row-gap:8px}.l-item img{width:76px;height:52px}
+  .l-item .btn{grid-column:1/-1}.look-acts .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){.ls-pic.walk-in,.ls-pic.walk-out,.l-item{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body class="no-js">
@@ -386,6 +518,38 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
 </section>
 
 <div class="cats"><div class="wrap"><div class="cat-row" id="cats"></div></div></div>
+
+<!-- الرف: اختار جهازك من على الرف (فكرة من مواقع 2027) -->
+<section class="rail-sec" id="rail" aria-labelledby="railTitle">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 id="railTitle">اختار جهازك من على الرف.</h2><p>اسحب الرف يمين وشمال، ودوس على أي جهاز ينزل لك قدامك بكل تفاصيله.</p></div>
+    <div class="stories" id="stories" role="group" aria-label="اختار نوع الجهاز"></div>
+  </div>
+  <div class="rail-wrap" id="railWrap">
+    <div class="rail" id="railTrack" role="list"></div>
+    <div class="rail-line" aria-hidden="true"></div>
+    <div class="rail-pick" id="railPick" aria-live="polite">
+      <div class="rp-stage" id="rpStage"></div>
+      <div class="rp-info" id="rpInfo"></div>
+    </div>
+  </div>
+  <div class="wrap rail-hint" aria-hidden="true">⟷ اسحب الرف</div>
+</section>
+
+<!-- "إنت مين؟" كل شغلانة وأجهزتها (فكرة اللوك من MANTO) -->
+<section class="look-sec" id="look" aria-labelledby="lookTitle">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 id="lookTitle">إنت مين؟ ده جهازك.</h2><p>كل شغلانة ليها الأجهزة اللي تريّحها. اختار نفسك وشوف ترشيحاتنا.</p></div>
+    <div class="look-tabs" id="lookTabs" role="tablist" aria-label="اختار شغلانتك"></div>
+    <div class="look" id="lookBox">
+      <div class="look-stage" id="lookStage" aria-live="polite"></div>
+      <div class="look-side">
+        <div class="look-items" id="lookItems"></div>
+        <div class="look-acts"><button type="button" class="btn line" id="lookCmp">قارن أول جهازين</button><a class="btn wa" id="lookWa" target="_blank" rel="noopener">اسأل يوسف أنهي الأنسب ليك</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="shop" id="shop">
   <div class="wrap">
@@ -559,6 +723,13 @@ footer{background:var(--bg);color:var(--muted);font-size:13px;padding:40px 0 100
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- شريط "اسأل" العايم تحت (فكرة من Shopify 2027) -->
+<form class="askbar" id="askBar" role="search" aria-label="قولّي بتشتغل إيه">
+  <div class="ask-sugs" id="askSugs"></div>
+  <div class="ask-pill"><span class="ask-ic" aria-hidden="true">✦</span><input id="askQ" type="text" autocomplete="off" placeholder="قولّي بتشتغل إيه… وأنا أطلعلك جهازك" aria-label="قولّي بتشتغل إيه"><button type="submit" aria-label="دوّر">←</button></div>
+</form>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true">شوف</div>
 
 <script src="data/devices.js?v=3FE61847CF"></script>
 <script>
@@ -832,6 +1003,263 @@ if (priceOf('mbp2018')) $('#heroPrice').innerHTML = money(priceOf('mbp2018'));
 if (priceOf('zbfury')) $('#furyPrice').innerHTML = money(priceOf('zbfury'));
 
 syncCounts(); render(); fillCompare();
+
+/* =====================================================================
+   أفكار مواقع 2027 (08-12-2026): الرف + دواير الستوري + طيران الجهاز لطلبي
+   + مؤشر "شوف" + شريط "اسأل" العايم
+   ===================================================================== */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 1) طيران الجهاز لأيقونة "طلبي" */
+function flyToBag(fromEl) {
+  const target = $('#bagBtn'); if (!fromEl || !target || REDUCE) { target?.classList.add('bump'); setTimeout(() => target?.classList.remove('bump'), 500); return; }
+  const src = fromEl.tagName === 'IMG' ? fromEl : fromEl.querySelector('img'); if (!src) return;
+  const a = src.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const f = src.cloneNode(); f.className = 'fly'; f.removeAttribute('loading');
+  Object.assign(f.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+  document.body.appendChild(f);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  f.animate([
+    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+    { transform: `translate(${dx * .55}px,${dy * .35 - 80}px) scale(.45)`, opacity: 1, offset: .55 },
+    { transform: `translate(${dx}px,${dy}px) scale(.08)`, opacity: .4 },
+  ], { duration: 850, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = () => { f.remove(); target.classList.add('bump'); setTimeout(() => target.classList.remove('bump'), 500); };
+}
+/* نربطه بأزرار "أضف لطلبي" اللي موجودة (الكروت والنافذة) من غير ما نغيّر منطقها */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-bag], #mBag'); if (!b) return; // الكارت بيتعاد رسمه، فالزرار ممكن يكون اتشال من الصفحة
+  const id = b.dataset.bag || modal.dataset.id;
+  if (!bag.includes(id)) return; // اتشال، مش اتضاف (الحدث ده بيتنفّذ بعد ما المنطق الأصلي اتنفّذ)
+  const from = b.id === 'mBag' ? $('#mPic') : $(`#grid .card[data-id="${CSS.escape(id)}"] .pic`);
+  flyToBag(from);
+});
+
+/* 2) دواير الستوري */
+const STORY = [
+  { k:'all', t:'الكل', id:'eb845g9r7', f:() => true },
+  { k:'work', t:'شغل ودراسة', id:'eb845g8', f:d => d.use.includes('work') },
+  { k:'dev', t:'برمجة', id:'eb845g9r5', f:d => d.use.includes('dev') },
+  { k:'design', t:'هندسة و3D', id:'zbfury', f:d => d.use.includes('design') },
+  { k:'touch', t:'تاتش', id:'eb845g8t', f:d => d.touch },
+  { k:'mac', t:'أبل', id:'mbp2018', f:d => d.brand === 'Apple' },
+  { k:'surface', t:'Surface', id:'surface4', f:d => d.brand === 'Microsoft' },
+  { k:'budget', t:'أقل من 16 ألف', id:'eb845g7', f:d => d.price < 16000 },
+].filter(s => LIST.some(s.f));
+let seen = store.get('ye_seen'), railCat = 'all';
+const storyPic = s => { const d = LIST.find(x => x.id === s.id) || LIST.find(s.f); return d && d.photo !== false ? `<img src="images/${esc(d.id)}.jpg" alt="" loading="lazy">` : '💻'; };
+function renderStories() {
+  $('#stories').innerHTML = STORY.map(s => `<button type="button" class="story${s.k === railCat ? ' active' : ''}${seen.includes(s.k) && s.k !== railCat ? ' seen' : ''}" data-s="${s.k}" aria-pressed="${s.k === railCat}"><span class="ring"><i>${storyPic(s)}</i></span>${esc(s.t)}</button>`).join('');
+}
+renderStories();
+$('#stories').addEventListener('click', e => {
+  const b = e.target.closest('.story'); if (!b) return;
+  railCat = b.dataset.s; if (!seen.includes(railCat)) { seen.push(railCat); store.set('ye_seen', seen); }
+  closePick(true); renderStories(); filterRail();
+});
+
+/* 3) الرف */
+const rail = $('#railTrack'), railWrap = $('#railWrap');
+const RAIL = [...LIST].sort((a, b) => a.price - b.price);
+rail.innerHTML = RAIL.map(d => `<button type="button" class="r-item" role="listitem" data-id="${esc(d.id)}" aria-label="${esc(d.name)}">${pic(d)}<span class="nm">${esc(d.name)}</span><span class="pr">${money(d.price)}</span></button>`).join('');
+rail.classList.toggle('idle', !REDUCE);
+function filterRail() {
+  const f = STORY.find(s => s.k === railCat).f; let first = null;
+  $$('#railTrack .r-item').forEach((el, i) => {
+    const ok = f(LIST.find(d => d.id === el.dataset.id));
+    if (ok) { el.style.display = ''; if (!first) first = el; requestAnimationFrame(() => setTimeout(() => el.classList.remove('out'), 30 + i * 18)); }
+    else { el.classList.add('out'); setTimeout(() => { if (el.classList.contains('out')) el.style.display = 'none'; }, 450); }
+  });
+  rail.scrollTo({ left: 0, behavior: REDUCE ? 'auto' : 'smooth' });
+}
+/* السحب بالماوس (الموبايل بيسحب لوحده) */
+let rx0 = null, rs0 = 0, rMoved = false;
+rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; rx0 = e.clientX; rs0 = rail.scrollLeft; rMoved = false; });
+addEventListener('pointermove', e => { if (rx0 == null) return; const dx = e.clientX - rx0; if (Math.abs(dx) > 5) { rMoved = true; rail.classList.add('dragging'); } rail.scrollLeft = rs0 - dx; });
+addEventListener('pointerup', () => { if (rx0 == null) return; rx0 = null; setTimeout(() => rail.classList.remove('dragging'), 0); });
+rail.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey) return; }, { passive: true });
+
+/* اختيار جهاز: بينزل من على الرف للنص وتفاصيله تظهر جنبه */
+let picked = null;
+rail.addEventListener('click', e => {
+  const it = e.target.closest('.r-item'); if (!it || rMoved) return;
+  openPick(it);
+});
+function openPick(it) {
+  const d = LIST.find(x => x.id === it.dataset.id); if (!d) return;
+  picked = d.id;
+  const from = it.querySelector('img, .ph').getBoundingClientRect();
+  $('#rpStage').innerHTML = `<button type="button" class="rp-close" id="rpClose" aria-label="رجّع الجهاز للرف">×</button>${pic(d, false)}`;
+  const chips = [d.cpu, d.ram, d.storage, d.gpu, d.screen].filter(Boolean).map(v => `<span>${esc(v)}</span>`).join('');
+  $('#rpInfo').innerHTML = `<div class="kicker">${esc(d.tag || '')}</div><h3>${esc(d.name)}</h3><div class="price">${money(d.price)}</div>
+    <div class="rp-chips">${chips}</div>
+    <div class="rp-acts"><button type="button" class="btn line${bag.includes(d.id) ? ' in' : ''}" id="rpBag">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button>
+    <a class="btn wa" target="_blank" rel="noopener" href="${waLink(`أهلاً يا يوسف، شفت جهاز ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) على الموقع بـ ${d.price.toLocaleString('en')} جنيه. ممكن صوره الحقيقية؟`)}">اطلبه على واتساب</a></div>
+    <a class="link rp-more" href="#" id="rpMore">كل التفاصيل والضمان والشحن ←</a>`;
+  railWrap.classList.add('picked'); railWrap.classList.remove('ready');
+  const img = $('#rpStage img, #rpStage .ph');
+  if (img && !REDUCE) {
+    const to = img.getBoundingClientRect();
+    const s = from.width / (to.width || 1);
+    img.style.transition = 'none';
+    img.style.transform = `translate(${from.left + from.width / 2 - (to.left + to.width / 2)}px, ${from.top + from.height / 2 - (to.top + to.height / 2)}px) scale(${s})`;
+    img.getBoundingClientRect();
+    img.style.transition = ''; img.style.transform = '';
+  }
+  setTimeout(() => railWrap.classList.add('ready'), REDUCE ? 0 : 120);
+  $('#rpClose').addEventListener('click', () => closePick());
+  $('#rpMore').addEventListener('click', ev => { ev.preventDefault(); openProduct(d.id); });
+  $('#rpBag').addEventListener('click', ev => {
+    const was = bag.includes(d.id); toggleBag(d.id); render();
+    ev.currentTarget.textContent = was ? 'أضف لطلبي' : 'في طلبك ✓'; ev.currentTarget.classList.toggle('in', !was);
+    if (!was) flyToBag($('#rpStage'));
+  });
+  if (innerWidth <= 760) railWrap.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+}
+function closePick(instant) {
+  if (!picked) return;
+  const it = $(`#railTrack .r-item[data-id="${CSS.escape(picked)}"]`), img = $('#rpStage img, #rpStage .ph');
+  picked = null;
+  const done = () => { railWrap.classList.remove('picked', 'ready'); $('#rpStage').innerHTML = ''; $('#rpInfo').innerHTML = ''; it?.focus({ preventScroll: true }); };
+  if (instant || REDUCE || !it || !img || it.style.display === 'none') return done();
+  railWrap.classList.remove('ready');
+  const a = img.getBoundingClientRect(), b = it.querySelector('img, .ph').getBoundingClientRect();
+  img.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(${b.width / (a.width || 1)})`;
+  setTimeout(done, 520);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' && picked && !modal.classList.contains('open')) closePick(); });
+
+/* 4) مؤشر "شوف" على الكمبيوتر */
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const dot = $('#cursorDot');
+  addEventListener('pointermove', e => {
+    dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+    dot.classList.toggle('on', !!e.target.closest?.('#railTrack .r-item, #grid .card .pic') && !railWrap.classList.contains('picked'));
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => dot.classList.remove('on'));
+})();
+
+/* 5) شريط "قولّي بتشتغل إيه" العايم */
+(() => {
+  const bar = $('#askBar'), inp = $('#askQ');
+  const SUG = [['🎓 طالب', 'work'], ['⌨️ مبرمج', 'dev'], ['📐 مهندس / 3D', 'design'], ['👆 تاتش', 'touch'], ['🍎 أبل', 'mac'], ['💰 أرخص حاجة', 'budget']].filter(([, k]) => STORY.some(s => s.k === k));
+  $('#askSugs').innerHTML = SUG.map(([t, k]) => `<button type="button" data-k="${k}">${t}</button>`).join('');
+  const MAP = [[/طالب|دراس|جامع|كلي|مكتب|شغل|اوفيس|أوفيس|office/i, 'work'], [/برمج|مبرمج|كود|code|dev|ويب/i, 'dev'], [/هندس|مهندس|3d|اوتوكاد|أوتوكاد|ريفيت|رندر|ريندر|تصميم|مونتاج|جرافيك|فوتوشوب/i, 'design'], [/تاتش|touch|x360|قلم/i, 'touch'], [/ابل|أبل|ماك|mac|apple/i, 'mac'], [/سيرفس|surface/i, 'surface'], [/رخيص|ارخص|أرخص|ميزاني|اقتصاد/i, 'budget']];
+  const go = k => { railCat = k; if (!seen.includes(k)) { seen.push(k); store.set('ye_seen', seen); } closePick(true); renderStories(); filterRail(); inp.blur(); $('#rail').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }); };
+  $('#askSugs').addEventListener('pointerdown', e => e.preventDefault()); // مايقفلش الاقتراحات قبل الضغطة
+  $('#askSugs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.k); });
+  bar.addEventListener('submit', e => {
+    e.preventDefault(); const t = inp.value.trim(); if (!t) { inp.focus(); return; }
+    const hit = MAP.find(([re, k]) => re.test(t) && STORY.some(s => s.k === k));
+    if (hit) { go(hit[1]); toast(`طلعتلك أجهزة ${STORY.find(s => s.k === hit[1]).t}`); }
+    else { q = t; $('#q').value = t; render(); inp.blur(); $('#shop').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }); }
+    inp.value = '';
+  });
+  inp.addEventListener('focus', () => bar.classList.add('focus'));
+  inp.addEventListener('blur', () => bar.classList.remove('focus'));
+  const show = () => { const y = scrollY, end = document.body.scrollHeight - innerHeight - 500; bar.classList.toggle('on', (y > 500 && y < end) || document.activeElement === inp); };
+  addEventListener('scroll', show, { passive: true }); show();
+})();
+
+/* 6) زرار "بيتضاف…" قبل ما يتضاف (زي Shopify) */
+function addWithLoad(btn, id, fromEl, after) {
+  if (bag.includes(id)) { toggleBag(id); render(); after?.(false); return; }
+  const txt = btn.textContent; btn.classList.add('loading'); btn.textContent = 'بيتضاف…';
+  setTimeout(() => { btn.classList.remove('loading'); btn.textContent = txt; toggleBag(id); render(); flyToBag(fromEl); after?.(true); }, REDUCE ? 0 : 450);
+}
+
+/* 7) الأجهزة بتتمايل على الرف مع السحب */
+(() => {
+  if (REDUCE) return;
+  let last = rail.scrollLeft, t = null;
+  rail.addEventListener('scroll', () => {
+    const v = rail.scrollLeft - last; last = rail.scrollLeft;
+    rail.classList.add('swinging');
+    rail.style.setProperty('--tilt', Math.max(-9, Math.min(9, v * .35)).toFixed(2) + 'deg');
+    clearTimeout(t); t = setTimeout(() => { rail.classList.remove('swinging'); rail.style.setProperty('--tilt', '0deg'); }, 90);
+  }, { passive: true });
+})();
+
+/* 8) زوايا الجهاز (أمام / جنب / ضهر) جوه الاختيار + زرار بيتضاف */
+const ANGLES = {
+  mbp2018: [1, 2, 3, 4, 5, 6].map(n => `images/spin/macbook-${n}.jpg`),
+  zbfury: [1, 2, 3, 4, 5].map(n => `images/spin/fury-${n}.jpg`),
+  pb435g8: ['x360-1', 'x360-2', 'x360-3', 'x360-4', 'x360-5', 'x360-tent', 'x360-stand'].map(n => `images/spin/${n}.jpg`),
+};
+ANGLES.zbfuryt = ANGLES.zbfuryt1200 = ANGLES.zbfury;
+rail.addEventListener('click', () => {
+  if (!picked) return;
+  const d = LIST.find(x => x.id === picked);
+  // زرار الإضافة: نستبدله بنسخة فيها "بيتضاف…"
+  const old = $('#rpBag'); if (old) {
+    const nb = old.cloneNode(true); old.replaceWith(nb);
+    nb.addEventListener('click', () => addWithLoad(nb, d.id, $('#rpStage'), on => { nb.textContent = on ? 'في طلبك ✓' : 'أضف لطلبي'; nb.classList.toggle('in', on); }));
+  }
+  const fr = ANGLES[d.id]; if (!fr) return;
+  const st = $('#rpStage'), main = () => st.querySelector(':scope > img');
+  const box = document.createElement('div'); box.className = 'rp-angles'; box.setAttribute('aria-label', 'صور من زوايا تانية');
+  box.innerHTML = [`images/${d.id}.jpg`, ...fr].map((s, k) => `<button type="button" class="${k ? '' : 'on'}" data-src="${esc(s)}" aria-label="زاوية ${k + 1}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('');
+  st.appendChild(box);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); const m = main(); if (!b || !m) return;
+    box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    m.src = b.dataset.src; m.classList.remove('swap'); void m.offsetWidth; m.classList.add('swap');
+  });
+});
+
+/* 9) إنت مين؟ ده جهازك (فكرة اللوك من MANTO) */
+(() => {
+  const P = [
+    { k:'student', t:'طالب', e:'🎓', need:'خفيف وبطاريته حلوة وسعره مريح', f:d => d.use.includes('work') },
+    { k:'dev', t:'مبرمج', e:'⌨️', need:'معالج قوي ورام تشغّل أكتر من حاجة مع بعض', f:d => d.use.includes('dev') },
+    { k:'design', t:'مهندس', e:'📐', need:'كارت شاشة منفصل لأوتوكاد وريفيت والرندر', f:d => d.use.includes('design') },
+    { k:'touch', t:'بتاع تاتش', e:'✍️', need:'شاشة تاتش تتقلب تابلت وتكتب عليها', f:d => d.touch },
+    { k:'mac', t:'بتاع أبل', e:'🍎', need:'ماك بوك برو بشاشة Retina', f:d => d.brand === 'Apple' },
+    { k:'budget', t:'ميزانيتي محدودة', e:'💰', need:'أحسن جهاز بأقل سعر', f:d => d.price < 16000 },
+  ].map(p => {
+    const l = LIST.filter(p.f).sort((a, b) => a.price - b.price);
+    const pick = l.length <= 3 ? l : [l[0], l[Math.floor(l.length / 2)], l[l.length - 1]];
+    return { ...p, items: pick };
+  }).filter(p => p.items.length);
+  if (!P.length) { $('#look').remove(); return; }
+  let cur = 0, timer = null, touched = false;
+  $('#lookTabs').innerHTML = P.map((p, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${p.e} ${esc(p.t)}</button>`).join('');
+  function show(i, first) {
+    cur = (i + P.length) % P.length; const p = P[cur], hero = p.items[Math.min(1, p.items.length - 1)];
+    $$('#lookTabs button').forEach((b, k) => b.setAttribute('aria-selected', k === cur));
+    const paint = () => {
+      $('#lookStage').innerHTML = `<div class="ls-word" aria-hidden="true">${esc(p.t)}</div><div class="ls-emoji" aria-hidden="true">${p.e}</div>
+        <div class="ls-need"><b>لو إنت ${esc(p.t)}</b><span>محتاج: ${esc(p.need)}</span></div>
+        <div class="ls-pic${REDUCE ? '' : ' walk-in'}">${pic(hero, false)}</div>
+        <div class="ls-dots" aria-hidden="true">${P.map((_, k) => `<i class="${k === cur ? 'on' : ''}"></i>`).join('')}</div>`;
+      $('#lookItems').innerHTML = p.items.map(d => `<div class="l-item" data-id="${esc(d.id)}">${pic(d)}<div><div class="nm">${esc(d.name)}</div><div class="sp">${esc([d.cpu, d.ram, d.storage].filter(Boolean).join(' · '))}</div><div class="pr">${money(d.price)}</div></div>
+        <button type="button" class="btn line${bag.includes(d.id) ? ' in' : ''}" data-ladd="${esc(d.id)}">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button></div>`).join('');
+      $('#lookCmp').hidden = p.items.length < 2;
+      $('#lookWa').href = waLink(`أهلاً يا يوسف، أنا ${p.t}. محتار بين ${p.items.map(d => d.name).join(' و ')}. أنهي الأنسب ليا؟`);
+    };
+    const pc = $('#lookStage .ls-pic');
+    if (first || REDUCE || !pc) paint(); else { pc.classList.remove('walk-in'); pc.classList.add('walk-out'); setTimeout(paint, 330); }
+  }
+  const play = () => { clearInterval(timer); if (!REDUCE && !touched) timer = setInterval(() => show(cur + 1), 6000); };
+  const stopAuto = () => { touched = true; clearInterval(timer); };
+  $('#lookTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stopAuto(); show(+b.dataset.i); });
+  $('#lookItems').addEventListener('click', e => {
+    const a = e.target.closest('[data-ladd]'), it = e.target.closest('.l-item');
+    if (a) { stopAuto(); addWithLoad(a, a.dataset.ladd, it.querySelector('img, .ph'), on => { a.textContent = on ? 'في طلبك ✓' : 'أضف لطلبي'; a.classList.toggle('in', on); }); return; }
+    if (it && e.target.closest('img, .ph, .nm')) { stopAuto(); openProduct(it.dataset.id); }
+  });
+  $('#lookCmp').addEventListener('click', () => {
+    const [a, b] = P[cur].items; $('#cmpA').value = a.id; $('#cmpB').value = b.id; renderCompare();
+    $('#compare').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' });
+  });
+  $('#lookBox').addEventListener('pointerenter', () => clearInterval(timer));
+  $('#lookBox').addEventListener('pointerleave', play);
+  // التمرير بالسحب على الصورة (موبايل)
+  let sx = null; $('#lookStage').addEventListener('pointerdown', e => sx = e.clientX);
+  $('#lookStage').addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { stopAuto(); show(cur + (dx > 0 ? 1 : -1)); } });
+  show(0, true);
+  new IntersectionObserver(([en]) => en.isIntersecting ? play() : clearInterval(timer)).observe($('#look'));
+})();
 </script>
 </body>
 </html>
