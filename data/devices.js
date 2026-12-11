@@ -45,9 +45,9 @@ window.DEVICES = [
     desc:'جهاز بيزنس من Dell بسعر كويس للشغل والدراسة. الرامات Onboard ومش بتتزود.' },
   { id:'lat7430', brand:'Dell', name:'Dell Latitude 7430', cpu:'Core i7-1265U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" FHD', touch:false, price:19800, use:['work','dev'], tag:'الجيل 12',
     desc:'معالج Intel الجيل الثاني عشر و16GB رام.' },
-  { id:'lat5511', brand:'Dell', name:'Dell Latitude 5511', cpu:'Core i7-10850H', ram:'16GB DDR4', storage:'256GB SSD', gpu:'Intel', screen:'15" Touch', touch:true, price:19800, use:['work','dev'], tag:'شاشة كبيرة تاتش', photo:false,
+  { id:'lat5511', brand:'Dell', name:'Dell Latitude 5511', cpu:'Core i7-10850H', ram:'16GB DDR4', storage:'256GB SSD', gpu:'Intel', screen:'15" Touch', touch:true, price:19800, use:['work','dev'], tag:'شاشة كبيرة تاتش',
     desc:'شاشة تاتش كبيرة 15 بوصة، ومعالج i7-10850H، و16GB رام. مناسب للشغل والبرمجة.' },
-  { id:'x1c6', brand:'Lenovo', name:'Lenovo ThinkPad X1 Carbon Gen 6', cpu:'Core i7-8650U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel', screen:'14"', touch:false, price:14900, use:['work','dev'], tag:'16GB رام', photo:false,
+  { id:'x1c6', brand:'Lenovo', name:'Lenovo ThinkPad X1 Carbon Gen 6', cpu:'Core i7-8650U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel', screen:'14"', touch:false, price:14900, use:['work','dev'], tag:'16GB رام',
     desc:'لابتوب بيزنس 14 بوصة بمعالج i7 و16GB رام. الرامات ثابتة ومش بتتزود.' },
 ];
 
