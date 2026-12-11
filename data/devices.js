@@ -1,7 +1,7 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
-   آخر تحديث: 06-12-2026 */
-window.DEVICES_UPDATED = '6 ديسمبر 2026، الساعة 10:03 ص';
+   آخر تحديث: 12-12-2026 */
+window.DEVICES_UPDATED = '12 ديسمبر 2026، الساعة 1:18 ص';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
@@ -21,8 +21,6 @@ window.DEVICES = [
     desc:'جهاز بيزنس 14 بوصة بمعالج Intel الجيل الحادي عشر.' },
   { id:'eb645g10', brand:'HP', name:'HP EliteBook 645 G10', cpu:'Ryzen 5 PRO 7530U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:17800, use:['work','dev'], tag:'موديل حديث',
     desc:'موديل حديث بمعالج Ryzen 5 PRO 7530U.' },
-  { id:'pb435g8', brand:'HP', name:'HP ProBook x360 435 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'13.3" Touch', touch:true, price:18500, use:['work','dev'], tag:'بيتقلب 360°',
-    desc:'Ryzen 7 في جهاز صغير 13.3 بوصة، شاشته تاتش وبتتقلب 360 درجة، فيبقى لابتوب أو تابلت. سهل في الشيل والتنقل، ومناسب للمذاكرة والشرح والعرض.' },
   { id:'fortis', brand:'HP', name:'HP Pro x360 Fortis 11 G10', cpu:'Core i5-1230U', ram:'8GB (ثابتة)', storage:'128GB SSD', gpu:'Intel Iris Xe', screen:'11.6" Touch', touch:true, price:12000, use:['work'], tag:'بيتقلب 360°',
     desc:'جهاز صغير وتقيل في التحمل، معمول للطلبة. شاشته تاتش وبتتقلب 360 درجة، فيبقى لابتوب أو تابلت. الرامات مش بتتزود والتخزين 128GB، فمناسب للمذاكرة والاستخدام الخفيف.' },
   { id:'zb14u', brand:'HP', name:'HP ZBook 14u G6', cpu:'Core i7 (Gen 8)', ram:'8GB DDR4', storage:'256GB SSD', gpu:'Radeon Pro 4GB', screen:'14" FHD', touch:false, price:16500, use:['work','design'], tag:'Workstation',
@@ -35,7 +33,7 @@ window.DEVICES = [
     desc:'نفس قوة الـ Fury مع RTX A2000، بشاشة تاتش.' },
   { id:'zbfuryt1200', brand:'HP', name:'HP ZBook Fury 15 G8 Touch', cpu:'Core i7 (Gen 11)', ram:'16GB DDR4', storage:'512GB SSD', gpu:'NVIDIA T1200', screen:'15.6" Touch', touch:true, price:37500, use:['design','dev'], tag:'Workstation تاتش',
     desc:'ZBook Fury بكارت T1200 وشاشة تاتش.' },
-  { id:'mbp2018', brand:'Apple', name:'MacBook Pro 15" 2018', cpu:'Core i9-8750H', ram:'32GB', storage:'512GB SSD', gpu:'Radeon Pro 4GB', screen:'15.4" Retina', touch:false, price:32500, use:['mac','design'], tag:'ماك',
+  { id:'mbp2018', brand:'Apple', name:'MacBook Pro 15" 2018', cpu:'Core i9-8750H', ram:'32GB', storage:'512GB SSD', gpu:'Radeon Pro 4GB', screen:'15.4" Retina', touch:false, price:33000, use:['mac','design'], tag:'ماك',
     desc:'MacBook Pro موديل A1990 بمعالج i9 و32GB رام. مناسب للمونتاج والتصميم على الماك. ملحوظة: برامج زي Revit وSolidWorks مابتشتغلش على الماك.' },
   { id:'surface4', brand:'Microsoft', name:'Surface Laptop 4', cpu:'Core i5-1145G7', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'13.5" Touch', touch:true, price:15500, use:['work'], tag:'أسود · تاتش',
     desc:'لون أسود. شاشة تاتش بجودة عالية وتصميم أنيق وخفيف. الرامات مش بتتزود.' },
@@ -47,5 +45,9 @@ window.DEVICES = [
     desc:'جهاز بيزنس من Dell بسعر كويس للشغل والدراسة. الرامات Onboard ومش بتتزود.' },
   { id:'lat7430', brand:'Dell', name:'Dell Latitude 7430', cpu:'Core i7-1265U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" FHD', touch:false, price:19800, use:['work','dev'], tag:'الجيل 12',
     desc:'معالج Intel الجيل الثاني عشر و16GB رام.' },
+  { id:'lat5511', brand:'Dell', name:'Dell Latitude 5511', cpu:'Core i7-10850H', ram:'16GB DDR4', storage:'256GB SSD', gpu:'Intel', screen:'15" Touch', touch:true, price:19800, use:['work','dev'], tag:'شاشة كبيرة تاتش', photo:false,
+    desc:'شاشة تاتش كبيرة 15 بوصة، ومعالج i7-10850H، و16GB رام. مناسب للشغل والبرمجة.' },
+  { id:'x1c6', brand:'Lenovo', name:'Lenovo ThinkPad X1 Carbon Gen 6', cpu:'Core i7-8650U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel', screen:'14"', touch:false, price:14900, use:['work','dev'], tag:'16GB رام', photo:false,
+    desc:'لابتوب بيزنس 14 بوصة بمعالج i7 و16GB رام. الرامات ثابتة ومش بتتزود.' },
 ];
 
