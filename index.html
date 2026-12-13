@@ -535,7 +535,7 @@ body.at-pay .askbar,body.at-pay .askbar.on{transform:translate(-50%,200%)}
 .pos-body:before{content:"";display:block;width:80%;height:7px;border-radius:9px;background:#2a2b30;margin:0 auto 14px;box-shadow:inset 0 2px 3px #000}
 .pos-scr{background:#f3f5fa;border:5px solid #15161a;border-radius:14px;overflow:hidden}
 .pos-top{background:#0a3fb5;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:700;font-size:14px}
-.pos-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}
+.pos-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
 .pos-apps button{height:58px;border:2px solid transparent;border-radius:11px;background:#fff;box-shadow:0 1px 4px rgba(20,40,90,.13);display:grid;place-items:center;padding:2px;transition:transform .12s,border-color .15s}
 .pos-apps button:active{transform:scale(.94)}
 .pos-apps button:last-child{grid-column:1/-1}
@@ -566,7 +566,7 @@ dialog.ck::backdrop{background:rgba(8,12,24,.6);backdrop-filter:blur(8px)}
 .meth{display:grid;gap:10px}
 .meth .opt{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:center}
 .more{background:var(--bg);border-radius:14px;padding:16px}
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ap{height:56px;border:2px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center;padding:2px}
 .ap[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,204,.22)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chipx{border:1.5px solid var(--line);border-radius:99px;background:#fff;padding:9px 16px;min-height:44px;font-weight:600}
@@ -587,6 +587,8 @@ dialog.ck::backdrop{background:rgba(8,12,24,.6);backdrop-filter:blur(8px)}
 .resume[hidden]{display:none}.resume span{flex:1;min-width:160px}
 @media(max-width:900px){.pay-grid{grid-template-columns:minmax(0,1fr)}.pay-copy{display:contents}.pay-head{order:0}.pay-head p{margin-bottom:0}.pos{order:1}.pay-pick{order:2}.pay-how{min-height:0}}
 @media(max-width:640px){dialog.ck{width:100%;height:100dvh;border-radius:0;margin:0}.pay-pick .btn.blue{width:100%}.ck-head,.ck-body,.ck-foot,.ck-bar{padding-inline:18px}}
+@media(max-width:350px){.pos-apps .mk,.apps .mk{font-size:11.5px;letter-spacing:0}.pos-body{padding-inline:12px}.rcpt{width:86%}}
+@media(max-width:374px){.navcta .btn.wa{display:none}.pos-apps .mk-vf{white-space:normal;text-align:center;line-height:1.25}}
 </style>
 </head>
 <body class="no-js">
@@ -734,7 +736,7 @@ dialog.ck::backdrop{background:rgba(8,12,24,.6);backdrop-filter:blur(8px)}
       <div class="p reveal"><b>التوصيل والدفع</b><h3>بنوصّل لكل محافظات مصر</h3><p>بتدفع 300 جنيه شحن بس، وتمن الجهاز تدفعه للمندوب لما يوصلك. ولو قريب من فرع، تقدر تستلمه من الفرع.</p></div>
       <div class="p reveal"><b>الضمان</b><h3>سنة سوفتوير + 6 شهور هاردوير</h3><p>الضمان مكتوب وبتستلمه مع الجهاز، وبيتنفذ في أي فرع من فروعنا الأربعة.</p></div>
       <div class="p reveal"><b>الاستبدال والاسترجاع</b><h3>14 يوم</h3><p>لو الجهاز فيه مشكلة أو ماعجبكش، تقدر تبدّله أو ترجّعه خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات.</p></div>
-      <div class="p reveal"><b>التقسيط</b><h3>على 9 أبلكيشنات أو فيزا المشتريات</h3><p>أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو. <a class="link" href="#pay">اختار طريقتك</a></p></div>
+      <div class="p reveal"><b>التقسيط</b><h3>على 9 أبلكيشنات أو فيزا المشتريات</h3><p>أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو. التقسيط من المكتب في مدينة نصر. <a class="link" href="#pay">اختار طريقتك</a></p></div>
     </div>
   </div>
 </section>
@@ -772,7 +774,7 @@ dialog.ck::backdrop{background:rgba(8,12,24,.6);backdrop-filter:blur(8px)}
       <details><summary>الضمان قد إيه؟</summary><p>سنة سوفتوير و6 شهور هاردوير، والضمان مكتوب وبتستلمه مع الجهاز.</p></details>
       <details><summary>بتوصّلوا المحافظات؟ والدفع إزاي؟</summary><p>أيوه، بنوصّل لكل محافظات مصر. بتدفع 300 جنيه شحن، وتمن الجهاز تدفعه للمندوب لما يوصلك. وتقدر كمان تحوّل المبلغ فودافون كاش أو إنستا باي.</p></details>
       <details><summary>أقدر أبدّل أو أرجّع الجهاز؟</summary><p>أيوه، خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات.</p></details>
-      <details><summary>فيه تقسيط؟</summary><p>أيوه. على أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو، أو بفيزا المشتريات من البنوك. <a class="link" href="#pay">اختار طريقتك وابعت الطلب</a>.</p></details>
+      <details><summary>فيه تقسيط؟</summary><p>أيوه. على أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو، أو بفيزا المشتريات من البنوك. التقسيط بيتعمل في المكتب بس: 82 شارع مصطفى النحاس، مدينة نصر. <a class="link" href="#pay">اختار طريقتك وابعت الطلب</a>.</p></details>
       <details><summary>أقدر أشوف الجهاز قبل ما أشتري؟</summary><p>أيوه. تعالى أي فرع من الأربعة وشوفه وجرّبه بنفسك. ولو بعيد، اطلب على واتساب صور وفيديو للجهاز نفسه.</p></details>
       <details><summary>الصور اللي على الموقع هي نفس الجهاز اللي هاخده؟</summary><p>الصور توضيحية للموديل. الجهاز اللي هتستلمه ممكن يختلف في اللون أو الحالة، علشان كده بنبعتلك صوره الحقيقية قبل الشراء.</p></details>
       <details><summary>إزاي أعرف أنهي جهاز يناسبني؟</summary><p>قولنا على واتساب هتستخدمه في إيه (دراسة، شغل مكتبي، برمجة، هندسة وتصميم) وميزانيتك قد إيه، ويوسف هيرشحلك الجهاز المناسب، مش الأغلى.</p></details>
@@ -835,7 +837,7 @@ dialog.ck::backdrop{background:rgba(8,12,24,.6);backdrop-filter:blur(8px)}
       <div class="m-specs" id="mSpecs"></div>
       <div class="m-box"><h4>🚚 يوصلك لحد فين؟</h4><select id="mGov" aria-label="المحافظة"></select><p class="out" id="mShip"></p></div>
       <div class="m-box"><h4>📍 عاين الجهاز في الفرع قبل ما تدفع</h4><div class="m-book"><select id="mBranch" aria-label="الفرع"><option>مدينة نصر</option><option>وسط البلد</option><option>6 أكتوبر</option><option>الفيوم</option></select><a class="btn blue sm" id="mBook" target="_blank" rel="noopener">احجز معاينة</a></div></div>
-      <div class="m-box"><ul><li>ضمان سنة سوفتوير + 6 شهور هاردوير</li><li>14 يوم استبدال أو استرجاع</li><li>تقسيط على الأبلكيشنات أو فيزا المشتريات</li><li>هنبعتلك صور وفيديو الجهاز نفسه قبل ما تطلب</li></ul></div>
+      <div class="m-box"><ul><li>ضمان سنة سوفتوير + 6 شهور هاردوير</li><li>14 يوم استبدال أو استرجاع</li><li>تقسيط من المكتب على الأبلكيشنات أو فيزا المشتريات</li><li>هنبعتلك صور وفيديو الجهاز نفسه قبل ما تطلب</li></ul></div>
       <div class="m-acts"><button type="button" class="btn line" id="mBag">أضف لطلبي</button><button type="button" class="btn line" id="mFav">♡ المفضلة</button></div>
       <button type="button" class="btn blue" id="mOrder" style="margin-top:10px;min-height:50px">اطلب واختار طريقة الدفع</button>
       <a class="btn wa" id="mWa" target="_blank" rel="noopener" style="margin-top:10px">اسأل على الجهاز في واتساب</a>
@@ -896,7 +898,7 @@ const POLICY = {
   shipFee: 300,
   warranty: 'ضمان سنة سوفتوير + 6 شهور هاردوير',
   returns: '14 يوم استبدال أو استرجاع',
-  installments: 'تقسيط على أبلكيشنات التقسيط أو فيزا المشتريات',
+  installments: 'تقسيط من المكتب على 9 أبلكيشنات أو فيزا المشتريات',
   // المحافظات اللي فيها فروع (الاستلام من الفرع من غير شحن)
   branches: { 'القاهرة': 'مدينة نصر (82 مصطفى النحاس) أو وسط البلد', 'الجيزة': '6 أكتوبر', 'الفيوم': 'الفيوم' },
 };
@@ -1106,7 +1108,7 @@ const SLIDES = [
   { id:'eb850g8', eyebrow:'التوصيل', title:'بنوصّل لكل<br><em>محافظات مصر.</em>', sub:`${POLICY.shipFee} جنيه شحن بس، وتمن الجهاز تدفعه للمندوب لما يوصلك.`, wa:'أهلاً يا يوسف، عايز أطلب لاب توب يوصلني', ctaText:'اطلب على واتساب' },
   { id:'zbfury', eyebrow:'للمهندسين والمصممين', title:'قوة <em>Workstation</em><br>حقيقية.', sub:'HP ZBook Fury 15 G8 · RTX A2000 · i7-11850H. أوتوكاد وريفيت والريندر من غير تهنيج.', price:true, open:true },
   { id:'eb845g9r7', eyebrow:'الضمان', title:'ضمان سنة<br><em>+ 14 يوم استرجاع.</em>', sub:'سنة سوفتوير و6 شهور هاردوير، و14 يوم استبدال أو استرجاع. والضمان مكتوب في إيدك.', cta:['اعرف الشروط', '#policy'] },
-  { id:'eb845g8t', eyebrow:'التقسيط', title:'قسّطه<br><em>براحتك.</em>', sub:'على 9 أبلكيشنات تقسيط أو بفيزا المشتريات. اختار طريقتك وابعت الطلب من هنا.', cta:['اختار طريقة التقسيط', '#pay'] },
+  { id:'eb845g8t', eyebrow:'التقسيط', title:'قسّطه<br><em>براحتك.</em>', sub:'على 9 أبلكيشنات تقسيط أو بفيزا المشتريات، من مكتبنا في مدينة نصر.', cta:['اختار طريقة التقسيط', '#pay'] },
 ].filter(s => LIST.some(d => d.id === s.id));
 const PILLS = ['🚚 توصيل لكل مصر', '💵 الدفع عند الاستلام', '🛡️ ضمان سنة', '↩️ 14 يوم استرجاع', '💳 تقسيط'];
 $('#bTrack').innerHTML = SLIDES.map((s, i) => {
@@ -1498,6 +1500,7 @@ const PAY = {
     ['tru', 'TRU', 'TRU'], ['souhoola', 'سهولة', 'سهولة'], ['valu', 'ڤاليو', 'val<i>U</i>'],
   ],
   banks: ['البنك الأهلي', 'بنك مصر', 'بنك القاهرة', 'بنك تاني'],
+  office: ['مدينة نصر', '82 شارع مصطفى النحاس'], // التقسيط والفيزا من المكتب بس (قرار يوسف 13-12)
   months: ['6 شهور', '12 شهر', '18 شهر', '24 شهر', '36 شهر', 'مش محدد لسه'],
 };
 const WALLET = { vf: 'فودافون كاش', ip: 'إنستا باي' };
@@ -1510,10 +1513,15 @@ const ck = $('#ck');
 const O = { ids: [], step: 1, ship: 'home', gov, addr: '', branch: 'مدينة نصر', name: '', phone: '', pay: 'cash', via: 'vf', app: '', bank: '', bankName: '', months: 'مش محدد لسه', down: '', code: '', err: {} };
 const oItems = () => O.ids.map(id => LIST.find(d => d.id === id)).filter(Boolean);
 
+/* التقسيط على ماكينة المكتب بس، فالاستلام بيبقى من المكتب */
+const isInst = () => O.pay === 'app' || O.pay === 'bank';
+const shipTo = () => isInst() ? 'branch' : O.ship;
+const branchOf = () => isInst() ? PAY.office[0] : O.branch;
+
 /* الحسبة كلها في مكان واحد */
 function bill() {
-  const goods = oItems().reduce((s, d) => s + d.price, 0), fee = O.ship === 'home' ? POLICY.shipFee : 0;
-  const wallet = O.pay === 'vf' || O.pay === 'ip', inst = O.pay === 'app' || O.pay === 'bank';
+  const goods = oItems().reduce((s, d) => s + d.price, 0), fee = shipTo() === 'home' ? POLICY.shipFee : 0;
+  const wallet = O.pay === 'vf' || O.pay === 'ip', inst = isInst();
   const down = inst ? Math.min(Number(digits(O.down)) || 0, goods) : 0;
   return { goods, fee, inst, down, total: goods + fee, loan: goods - down, send: wallet ? goods + fee : fee, via: wallet ? O.pay : O.via, full: wallet };
 }
@@ -1524,12 +1532,12 @@ function orderText() {
   return [`أهلاً يا يوسف، طلب جديد رقم ${O.code}`, '',
     ...oItems().map((d, i) => `${i + 1}. ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}): ${n(d.price)}`),
     '', `الاسم: ${O.name.trim()}`, `الموبايل: ${digits(O.phone)}`,
-    O.ship === 'home' ? `التوصيل: ${O.gov}، ${O.addr.trim()}` : `الاستلام: فرع ${O.branch}`,
+    shipTo() === 'home' ? `التوصيل: ${O.gov}، ${O.addr.trim()}` : b.inst ? `هاجي المكتب في ${branchOf()} أعاين وأقسّط` : `الاستلام: فرع ${O.branch}`,
     `الدفع: ${payText()}`,
     ...(b.inst ? [`المقدم: ${b.down ? n(b.down) : 'من غير مقدم'}`, `المبلغ المطلوب تقسيطه: ${n(b.loan)}`, `المدة: ${O.months}`] : []),
     ...(b.fee ? [`الشحن: ${n(b.fee)}`] : []), `الإجمالي: ${n(b.total)}`,
     ...(b.send ? [`هحوّل ${n(b.send)} على ${WALLET[b.via]} بعد تأكيدك`] : []),
-    '', 'ممكن تأكدلي إن الجهاز متاح وتبعتلي صوره الحقيقية؟'].join('\n');
+    '', b.inst ? 'ممكن تأكدلي إن الجهاز متاح، وأجيلك إمتى، وأجيب معايا إيه؟' : 'ممكن تأكدلي إن الجهاز متاح وتبعتلي صوره الحقيقية؟'].join('\n');
 }
 
 const press = on => `aria-pressed="${!!on}"`;
@@ -1541,14 +1549,18 @@ const chips = (key, list) => `<div class="chips">${list.map(([v, t]) => `<button
 
 function step1() {
   const opt = (v, t, s) => `<button type="button" class="opt" data-set="ship:${v}" ${press(O.ship === v)}><b>${t}</b><small>${s}</small></button>`;
-  return `<h4>هتستلم إزاي؟</h4><div class="seg">${opt('home', 'توصيل لحد عندك', `${POLICY.shipFee} جنيه لأي محافظة`)}${opt('branch', 'استلام من الفرع', 'من غير شحن، وتجرّبه قبل ما تدفع')}</div>
+  const where = isInst() ? `<h4>الاستلام من المكتب</h4><div class="more"><p class="hint" style="margin:0">${O.pay === 'app' ? `التقسيط على ${appName(O.app) || 'الأبلكيشنات'}` : 'فيزا المشتريات'} بيتعمل على الماكينة في المكتب بس: <b>${PAY.office.join('، ')}</b>. بتيجي، وتجرّب الجهاز، وتقسّط وتستلم في نفس الزيارة.</p>
+      <button type="button" class="btn ghost sm" style="margin-top:12px;min-height:44px" data-set="pay:cash">عايز توصيل؟ ادفع كاش أو حوّل</button></div>`
+    : `<h4>هتستلم إزاي؟</h4><div class="seg">${opt('home', 'توصيل لحد عندك', `${POLICY.shipFee} جنيه لأي محافظة`)}${opt('branch', 'استلام من الفرع', 'من غير شحن، وتجرّبه قبل ما تدفع')}</div>
     ${O.ship === 'home' ? fld('ckGov', 'المحافظة', `<select id="ckGov" ${bad('ckGov')}>${govOptions(O.gov)}</select>`) + fld('ckAddr', 'العنوان بالتفصيل', inp('ckAddr', O.addr, 'autocomplete="street-address" placeholder="المنطقة، الشارع، رقم العمارة"'))
-      : fld('ckBranch', 'الفرع', `<select id="ckBranch">${['مدينة نصر', 'وسط البلد', '6 أكتوبر', 'الفيوم'].map(b => `<option${b === O.branch ? ' selected' : ''}>${b}</option>`).join('')}</select>`)}
+      : fld('ckBranch', 'الفرع', `<select id="ckBranch">${['مدينة نصر', 'وسط البلد', '6 أكتوبر', 'الفيوم'].map(b => `<option${b === O.branch ? ' selected' : ''}>${b}</option>`).join('')}</select>`)}`;
+  return `${where}
     <h4>بياناتك</h4>${fld('ckName', 'الاسم', inp('ckName', O.name, 'autocomplete="name"'))}
     ${fld('ckPhone', 'رقم الموبايل', inp('ckPhone', O.phone, 'type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"'))}`;
 }
 function step2() {
   const b = bill(), home = O.ship === 'home';
+  const office = `<p class="safe" style="margin:0 0 16px">ده من المكتب بس: <b>${PAY.office.join('، ')}</b>. هتيجي تجرّب الجهاز وتقسّط وتستلم، ومن غير شحن.</p>`;
   const feeVia = b.fee ? `<h4>الشحن (${b.fee} جنيه) هتحوّله على إيه؟</h4>${chips('via', Object.entries(WALLET))}` : '';
   const plan = `<h4>المدة اللي تريحك</h4>${chips('months', PAY.months.map(t => [t, t]))}
     ${fld('ckDown', 'هتدفع مقدم كام؟ (لو حابب)', inp('ckDown', O.down, 'inputmode="numeric" dir="ltr" placeholder="0"'))}
@@ -1556,16 +1568,16 @@ function step2() {
   const wallet = w => `<div class="more"><p class="hint" style="margin:0">هتحوّل <b>${egp(b.send)}</b> على ${WALLET[w]} بعد ما يوسف يأكدلك الجهاز. الرقم والخطوات هيظهرولك بعد ما تبعت الطلب.</p></div>`;
   const extra = {
     cash: `<div class="more">${feeVia}<p class="hint">${home ? `وتدفع <b>${egp(b.goods)}</b> للمندوب لما الجهاز يوصلك.` : `هتشوف الجهاز وتجرّبه في فرع ${esc(O.branch)}، وبعدين تدفع <b>${egp(b.goods)}</b>.`}</p></div>`,
-    app: `<div class="more"><h4>اختار الأبلكيشن</h4><div class="apps">${PAY.apps.map(([k, n, t]) => `<button type="button" class="ap" data-a="${k}" data-set="app:${k}" aria-label="${n}" ${press(O.app === k)}>${mark(k, t)}</button>`).join('')}</div>${errP('app')}${plan}${feeVia}</div>`,
-    bank: `<div class="more"><h4>فيزا أنهي بنك؟</h4>${chips('bank', PAY.banks.map(t => [t, t]))}${errP('bank')}${O.bank === 'بنك تاني' ? fld('ckBankName', 'اسم البنك', inp('ckBankName', O.bankName)) : ''}${plan}${feeVia}<p class="safe">متبعتش رقم الكارت ولا الرقم السري لأي حد، حتى لينا. الكارت بيتحط على ماكينة الدفع بس.</p></div>`,
+    app: `<div class="more">${office}<h4 style="margin-top:0">اختار الأبلكيشن</h4><div class="apps">${PAY.apps.map(([k, n, t]) => `<button type="button" class="ap" data-a="${k}" data-set="app:${k}" aria-label="${n}" ${press(O.app === k)}>${mark(k, t)}</button>`).join('')}</div>${errP('app')}${plan}</div>`,
+    bank: `<div class="more">${office}<h4 style="margin-top:0">فيزا أنهي بنك؟</h4>${chips('bank', PAY.banks.map(t => [t, t]))}${errP('bank')}${O.bank === 'بنك تاني' ? fld('ckBankName', 'اسم البنك', inp('ckBankName', O.bankName)) : ''}${plan}<p class="safe">متبعتش رقم الكارت ولا الرقم السري لأي حد، حتى لينا. الكارت بيتحط على ماكينة الدفع بس.</p></div>`,
     vf: wallet('vf'), ip: wallet('ip'),
   };
   return `<h4>هتدفع إزاي؟</h4><div class="meth">${[
     ['cash', mark('cash', 'كاش'), home ? 'كاش عند الاستلام' : 'كاش في الفرع', home ? 'ادفع للمندوب لما الجهاز يوصلك' : 'شوف الجهاز وجرّبه وبعدين ادفع'],
-    ['app', mark('valu', 'val<i>U</i>'), 'تقسيط على أبلكيشن', 'أمان، كونتكت، فرصة، حالًا، ڤاليو و4 غيرهم'],
-    ['bank', mark('bank', 'VISA'), 'فيزا المشتريات', 'الأهلي، مصر، القاهرة، وباقي البنوك'],
-    ['vf', mark('vf', 'فودافون'), 'فودافون كاش', 'تحويل من أي محفظة موبايل'],
-    ['ip', mark('ip', 'InstaPay'), 'إنستا باي', 'تحويل من حسابك البنكي'],
+    ['app', mark('valu', 'val<i>U</i>'), 'تقسيط على أبلكيشن', 'من المكتب: أمان، كونتكت، فرصة، حالًا، ڤاليو و4 غيرهم'],
+    ['bank', mark('bank', 'VISA'), 'فيزا المشتريات', 'من المكتب: الأهلي، مصر، القاهرة، وباقي البنوك'],
+    ['vf', mark('vf', 'فودافون'), 'فودافون كاش', 'حوّل من الأبلكيشن وإنت في بيتك'],
+    ['ip', mark('ip', 'InstaPay'), 'إنستا باي', 'حوّل من الأبلكيشن وإنت في بيتك'],
   ].map(([k, m, t, s]) => `<button type="button" class="opt" data-set="pay:${k}" ${press(O.pay === k)}>${m}<span><b>${t}</b><small>${s}</small></span></button>${O.pay === k ? extra[k] : ''}`).join('')}</div>`;
 }
 function step3() {
@@ -1573,12 +1585,12 @@ function step3() {
   return `<h4>راجع طلبك</h4><div class="bill">${oItems().map(d => `<div><b class="ltr">${esc(d.name)}</b><b>${egp(d.price)}</b></div>`).join('')}
     ${b.fee ? row('الشحن', egp(b.fee)) : ''}${row('الإجمالي', egp(b.total), 'big')}</div>
     <div class="bill" style="margin-top:12px">${row('الدفع', esc(payText()))}${b.inst ? row('المقدم', b.down ? egp(b.down) : 'من غير مقدم') + row('هيتقسّط', egp(b.loan)) + row('المدة', O.months) : ''}
-    ${row('الاستلام', O.ship === 'home' ? esc(`${O.gov}، ${O.addr}`) : `فرع ${esc(O.branch)}`)}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block">${esc(digits(O.phone))}</span>`)}</div>
+    ${row('الاستلام', shipTo() === 'home' ? esc(`${O.gov}، ${O.addr}`) : b.inst ? `المكتب، ${PAY.office[0]}` : `فرع ${esc(O.branch)}`)}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block">${esc(digits(O.phone))}</span>`)}</div>
     <p class="hint">الزرار هيفتحلك واتساب والطلب مكتوب جاهز. دوس "إرسال" هناك، ويوسف بنفسه هيأكدلك الجهاز ويبعتلك صوره الحقيقية. <b>مفيش فلوس بتتدفع دلوقتي.</b></p>`;
 }
 function nextSteps() {
   const b = bill(), r = [];
-  if (b.inst) r.push(`يوسف يقولك خطوات ${O.pay === 'app' ? `التقسيط على ${appName(O.app)}` : 'الدفع بالفيزا'} والقسط النهائي، وتوافق قبل أي حاجة.`);
+  if (b.inst) return [`تتفقوا على ميعاد وتيجي المكتب: ${PAY.office.join('، ')}.`, 'تجرّب الجهاز بنفسك، ويوسف يقولك القسط النهائي قبل ما توافق.', `تقسّط على الماكينة${O.pay === 'app' ? ` بحسابك على ${appName(O.app)}` : ' بالفيزا بتاعتك'}، وتستلم الجهاز.`];
   if (b.send) r.push(`تحوّل ${egp(b.send)}${b.full ? '' : ' شحن'} على ${WALLET[b.via]}.`);
   const cash = O.pay === 'cash' ? egp(b.goods) : '';
   r.push(O.ship === 'home' ? `الجهاز يوصلك لحد عندك${cash ? `، وتدفع ${cash} للمندوب` : ''}.` : `تستلم من فرع ${O.branch}${cash ? `، وتدفع ${cash} بعد ما تجرّب الجهاز` : ''}.`);
@@ -1611,8 +1623,8 @@ function renderCk(top = true) {
 function checkStep() {
   const e = O.err = {};
   if (O.step === 1) {
-    if (O.ship === 'home' && !O.gov) e.ckGov = 'اختار المحافظة علشان نعرف نوصّلك.';
-    if (O.ship === 'home' && O.addr.trim().length < 5) e.ckAddr = 'اكتب المنطقة والشارع.';
+    if (shipTo() === 'home' && !O.gov) e.ckGov = 'اختار المحافظة علشان نعرف نوصّلك.';
+    if (shipTo() === 'home' && O.addr.trim().length < 5) e.ckAddr = 'اكتب المنطقة والشارع.';
     if (O.name.trim().length < 2) e.ckName = 'اكتب اسمك.';
     if (!/^(?:(?:00)?20)?0?1[0125]\d{8}$/.test(digits(O.phone))) e.ckPhone = 'اكتب رقم موبايل مصري من 11 رقم، زي 01012345678.';
   } else if (O.step === 2) {
@@ -1649,7 +1661,7 @@ ck.addEventListener('click', async e => {
   if (act === 'close') closeCk();
   if (act === 'back') { O.step--; O.err = {}; renderCk(); $('#ckBody').focus(); }
   if (act === 'next') {
-    if (checkStep()) { O.step++; renderCk(); $('#ckBody').focus(); }
+    if (checkStep()) { O.step = O.step === 2 && shipTo() === 'home' && (!O.gov || O.addr.trim().length < 5) ? 1 : O.step + 1; if (O.step === 1) checkStep(); renderCk(); $('#ckBody').focus(); }
     else { renderCk(false); const b = ck.querySelector('.bad') || ck.querySelector('.err'); b.scrollIntoView({ block: 'center' }); b.focus?.({ preventScroll: true }); }
   }
   if (act === 'send') {
@@ -1681,13 +1693,13 @@ function renderPos(print = true) {
   const transfer = from => ['ابعت طلبك، ويوسف يأكدلك إن الجهاز متاح.', `حوّل المبلغ على رقمنا من ${from}.`, 'ابعت صورة التحويل على واتساب.'];
   const how = {
     cash: ['كاش عند الاستلام', [`تحوّل ${POLICY.shipFee} جنيه شحن بس.`, 'الجهاز يوصلك لحد عندك.', 'تدفع تمنه للمندوب. أو استلم من الفرع من غير شحن.']],
-    vf: ['فودافون كاش', transfer('أي محفظة موبايل')], ip: ['إنستا باي', transfer('حسابك البنكي')],
-    bank: ['فيزا المشتريات', ['اختار بنكك والمدة اللي تريحك.', 'يوسف يقولك القسط النهائي قبل ما توافق.', 'الكارت بيتحط على ماكينة الدفع، ومحدش بيطلب رقمه.']],
-  }[posKey] || [`تقسيط على ${n}`, [`لازم يكون حسابك على ${n} متفعّل وفيه حد يكفي.`, 'اختار المدة والمقدم اللي يريحوك.', 'يوسف يقولك القسط النهائي قبل ما توافق.']];
+    vf: ['فودافون كاش', transfer('أبلكيشن المحفظة وإنت في بيتك')], ip: ['إنستا باي', transfer('أبلكيشن إنستا باي وإنت في بيتك')],
+    bank: ['فيزا المشتريات', [`من المكتب بس: ${PAY.office.join('، ')}.`, 'تجرّب الجهاز، وتعرف القسط النهائي قبل ما توافق.', 'الكارت بيتحط على ماكينة الدفع، ومحدش بيطلب رقمه.']],
+  }[posKey] || [`تقسيط على ${n}`, [`من المكتب بس: ${PAY.office.join('، ')}.`, `هات موبايلك وعليه حسابك على ${n}، ويكون فيه حد يكفي.`, 'تجرّب الجهاز، وتعرف القسط النهائي، وتستلم في نفس الزيارة.']];
   $$('#payApps button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pk === posKey));
   $('#payHow').innerHTML = `<h3>${how[0]}</h3><ol>${how[1].map(x => `<li>${x}</li>`).join('')}</ol>`;
   const r = $('#payRcpt');
-  r.innerHTML = `<b class="h">YOUSEF ELSAAD</b><div><span class="ltr">${esc(d.name)}</span></div><div><span>السعر</span><span>${egp(d.price)}</span></div><div><span>الدفع</span><span>${app ? 'تقسيط ' : ''}${n}</span></div><div><span>الضمان</span><span>مكتوب مع الجهاز</span></div>`;
+  r.innerHTML = `<b class="h">YOUSEF ELSAAD</b><div><span class="ltr">${esc(d.name)}</span></div><div><span>السعر</span><span>${egp(d.price)}</span></div><div><span>الدفع</span><span>${app ? 'تقسيط ' : ''}${n}</span></div><div><span>المكان</span><span>${app || posKey === 'bank' ? 'المكتب، ' + PAY.office[0] : posKey === 'cash' ? 'بيتك أو الفرع' : 'من الأبلكيشن'}</span></div>`;
   if (print) { r.classList.remove('print'); void r.offsetWidth; r.classList.add('print'); }
 }
 $('#payApps').addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (b) { posKey = b.dataset.pk; renderPos(); } });
