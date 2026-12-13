@@ -1601,7 +1601,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && quiz.classList.cont
    ===================================================================== */
 const PAY = {
   number: '01062647185', // إنستا باي وفودافون كاش
-  vfQr: 'lEBjY3&qrString=62b6560438796570eded98425b269c610db028e84a268c30d7907bfb6a512dfd', // اللينك الكامل من QR فودافون كاش اللي يوسف بعته 13-12 (باسمه)
+  vfQr: 'lEBjY3', // لينك المشاركة من أنا فودافون (باسم يوسف). qrString الطويل اتجرّب 13-12 ومابيملاش خانة الرقم
   ipLink: 'https://ipn.eg/C/Q/youssef01062647185/instapay?ISIGN=23052603MEUCIB9U8oBUHvpknDH3naM6OZiLaMV0lbwkbJgggGcrHi5lAiEAiTh1kdYtZ/okcVvbaJ4mXj1hzmbdCrUP4o76/YF5CEw=', // من كود QR بتاع يوسف (13-12). بيفتح إنستا باي على حسابه
   ipa: 'youssef01062647185@instapay',
   apps: [
@@ -1859,7 +1859,7 @@ function renderPay() {
     cash: 'الجهاز يوصلك لأي محافظة وتدفع تمنه للمندوب. ولو هتستلم من الفرع، مفيش شحن.',
     app: wApp === 'other' ? 'مش لاقي أبلكيشنك؟ اكتب اسمه في الطلب، وأكّد مع يوسف على واتساب إنه متاح قبل ما تيجي الفرع.' : `هات موبايلك وعليه حسابك على ${appName(wApp)}، وتعالى الفرع: ${PAY.office.join('، ')}. تجرّب الجهاز وتعرف القسط النهائي قبل ما توافق.`,
     bank: `تعالى بكارتك الفرع: ${PAY.office.join('، ')}. الكارت بيتحط على الماكينة قدامك، ومحدش بيطلب رقمه.`,
-  }[wPay] || (wPay === 'ip' ? 'الزرار بيفتح إنستا باي على حساب يوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته.' : `الزرار بيفتح أنا فودافون على التحويل ليوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته. العمولة ${PAY.vfFee} جنيه على كل 1,000.`);
+  }[wPay] || (wPay === 'ip' ? 'الزرار بيفتح إنستا باي على حساب يوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته.' : `الزرار بيفتح أنا فودافون، ورقم يوسف بيتنسخ لوحده. الصقه في خانة الرقم واكتب المبلغ. لما ترجع، اكتب عنوانك وابعته. العمولة ${PAY.vfFee} جنيه على كل 1,000.`);
   $('#paySafe').textContent = now ? 'بتدفع من الأبلكيشن بتاعك، ومفيش بيانات بتتكتب هنا' : 'مش هتدفع حاجة قبل ما يوسف يأكدلك الجهاز';
   $('#payGo').textContent = { cash: 'اطلب وادفع عند الاستلام', app: `احجز ميعاد التقسيط في الفرع`, bank: 'احجز ميعاد التقسيط في الفرع' }[wPay] || `${IS_PHONE ? 'افتح' : 'ادفع'} ${IS_PHONE ? APP[wPay] : WALLET[wPay]}${IS_PHONE ? ' وادفع' : ''}`;
   $('#payGo').href = now && IS_PHONE ? appUrl(wPay) : '#pay';
@@ -1912,7 +1912,7 @@ function walletOrder(from) { const b = bill(); return { code: O.code, send: b.se
 function saveOrder(t, extra = {}) { if (!t.full && !t.from) return; try { const { text, ...keep } = t; localStorage.setItem('ye_order', JSON.stringify({ ...keep, at: Date.now(), ...extra })); } catch {} showResume(); }
 /* الزرار نفسه لينك للأبلكيشن، والشاشة بتستنى العميل لما يرجع */
 function goWallet(t) { openPay(t); if (IS_PHONE) leave(); }
-function leave() { P.left = true; copyText(String(doneOrder.send)); saveOrder(doneOrder, { left: 1 });
+function leave() { P.left = true; copyText(doneOrder.via === 'ip' ? String(doneOrder.send) : PAY.number); saveOrder(doneOrder, { left: 1 });
   /* آيفون: Safari بيسأل «فتح في أنا فودافون؟». لو الأبلكيشن مش موجود العميل بيفضل هنا ويلاقي البديل */
   if (IS_IOS && doneOrder.via === 'vf') { P.away = false; setTimeout(() => { if (P.away || document.hidden || !ck.open || O.step !== 5 || P.at !== 1) return; P.stuck = true; renderCk(); }, 3500); }
 }
@@ -1932,7 +1932,7 @@ function payView(t) {
   const amt = t.send.toLocaleString('en'), ip = t.via === 'ip', items = t.full ? oItems() : [];
   const row = (k, show, v) => `<button type="button" class="ps-row" data-pcopy="${v}"><span>${k}</span><b class="ltr">${show}</b><em>نسخ</em></button>`;
   const rows = `<div class="ps-rows">${ip ? row('العنوان', `<small>${PAY.ipa}</small>`, PAY.ipa) : ''}${row('الرقم', '0106 264 7185', PAY.number)}${row('المبلغ', amt, t.send)}</div>`;
-  const how = ip ? 'هيفتح على حساب يوسف. الصق المبلغ وأكّد.' : `${IS_IOS ? 'لو سألك «فتح في أنا فودافون؟» دوس فتح. ' : ''}هيفتح على التحويل ليوسف. الصق المبلغ وأكّد.`;
+  const how = ip ? 'هيفتح على حساب يوسف. الصق المبلغ وأكّد.' : `${IS_IOS ? 'لو سألك «فتح في أنا فودافون؟» دوس فتح. ' : ''}<b>رقم يوسف بيتنسخ لوحده:</b> الصقه في خانة الرقم، واكتب المبلغ <b class="ltr" style="display:inline-block">${amt}</b>.`;
   const ask = items.length ? `<a class="linkb ps-ask" target="_blank" rel="noopener" href="${esc(waLink(`أهلاً يا يوسف، ${items.map(d => d.name).join(' و ')} متاح؟ عايز أدفع ${WALLET[t.via]}.`))}">عايز تتأكد إن الجهاز متاح الأول؟ اسأل يوسف</a>` : '';
   const one = `${items.length ? shipChips(O.ship, 'data-pship') : ''}
     ${IS_PHONE ? `${ip ? '' : rows}${P.stuck ? `${walletBtn('id="psOpen"', t.via, 'btn ps-go')}<p class="ps-how"><b>مافتحش؟</b> جرّب تاني ودوس «فتح». لو الأبلكيشن مش عندك، <a class="link" href="${VF_STORE.ios}">نزّل أنا فودافون</a>، أو حوّل بالرقم والمبلغ اللي فوق.</p>` : `${walletBtn('id="psOpen"', t.via, 'btn ps-go')}<p class="ps-how">${how}</p>`}
