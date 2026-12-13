@@ -635,6 +635,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 @media(prefers-reduced-motion:reduce){.wcard,.ok,.ok svg,dialog.ck[open]{transition:none;animation:none}}
 .pdev img,.ck-it img{height:auto}
 .wcard.solo .mid strong{direction:ltr;unicode-bidi:isolate;text-align:right}.wcard.solo .top{height:70px;--s:40px}
+.ck-foot .sum{white-space:nowrap}@media(max-width:640px){.ck-foot .btn.txt{padding-inline:8px}.ck-foot .btn.wa{padding-inline:18px}}
 </style>
 </head>
 <body class="no-js">
@@ -817,7 +818,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
     <div class="faq-list reveal">
       <details><summary>الأجهزة جديدة؟</summary><p>لأ. الأجهزة استيراد ألماني فرز أول، يعني اتستخدمت قبل كده بس حالتها ممتازة واتفحصت. وأي ملاحظة على جهاز معين (خدش أو كسر بسيط أو من غير كاميرا) بنقولهالك قبل ما تشتري.</p></details>
       <details><summary>الضمان قد إيه؟</summary><p>سنة سوفتوير و6 شهور هاردوير، والضمان مكتوب وبتستلمه مع الجهاز.</p></details>
-      <details><summary>بتوصّلوا المحافظات؟ والدفع إزاي؟</summary><p>أيوه، بنوصّل لكل محافظات مصر. بتدفع 300 جنيه شحن، وتمن الجهاز تدفعه للمندوب لما يوصلك. وتقدر كمان تحوّل المبلغ فودافون كاش أو إنستا باي.</p></details>
+      <details><summary>بتوصّلوا المحافظات؟ والدفع إزاي؟</summary><p>أيوه، بنوصّل لكل محافظات مصر. بتدفع 300 جنيه شحن، وتمن الجهاز تدفعه للمندوب لما يوصلك. وتقدر كمان تحوّل المبلغ على إنستا باي أو فودافون كاش (عمولة فودافون كاش 10 جنيه على كل 1,000).</p></details>
       <details><summary>أقدر أبدّل أو أرجّع الجهاز؟</summary><p>أيوه، خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات.</p></details>
       <details><summary>فيه تقسيط؟</summary><p>أيوه. على أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو، أو بفيزا المشتريات من البنوك. التقسيط بيتعمل في المكتب بس: 82 شارع مصطفى النحاس، مدينة نصر. <a class="link" href="#pay">اختار طريقتك وابعت الطلب</a>.</p></details>
       <details><summary>أقدر أشوف الجهاز قبل ما أشتري؟</summary><p>أيوه. تعالى أي فرع من الأربعة وشوفه وجرّبه بنفسك. ولو بعيد، اطلب على واتساب صور وفيديو للجهاز نفسه.</p></details>
@@ -1549,9 +1550,11 @@ const PAY = {
   ],
   banks: ['البنك الأهلي', 'بنك مصر', 'بنك القاهرة', 'بنك تاني'],
   office: ['مدينة نصر', '82 شارع مصطفى النحاس'], // التقسيط والفيزا من المكتب بس (قرار يوسف 13-12)
+  vfFee: 10, // عمولة فودافون كاش: 10 جنيه على كل 1000 (قرار يوسف 13-12)
   months: ['6 شهور', '12 شهر', '18 شهر', '24 شهر', '36 شهر', 'مش محدد لسه'],
 };
-const WALLET = { vf: 'فودافون كاش', ip: 'إنستا باي' };
+const WALLET = { ip: 'إنستا باي', vf: 'فودافون كاش' };
+const vfComm = n => Math.ceil(n * PAY.vfFee / 1000);
 const LOGO = {
   visa: '<svg viewBox="0 7.5 24 9" aria-hidden="true"><path d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg>',
   mc: '<svg viewBox="0 0 36 24" aria-hidden="true"><circle cx="12.5" cy="12" r="10" style="fill:#eb001b"/><circle cx="23.5" cy="12" r="10" style="fill:#f79e1b"/><path d="M18 3.65a10 10 0 0 1 0 16.7 10 10 0 0 1 0-16.7z" style="fill:#ff5f00"/></svg>',
@@ -1569,7 +1572,7 @@ const egp = n => `${n.toLocaleString('en')} ج.م`;
 const digits = v => String(v).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/\D/g, '');
 
 const ck = $('#ck');
-const O = { ids: [], step: 1, ship: 'home', gov, addr: '', branch: 'مدينة نصر', name: '', phone: '', pay: 'cash', via: 'vf', app: '', bank: '', bankName: '', months: 'مش محدد لسه', down: '', code: '', err: {} };
+const O = { ids: [], step: 1, ship: 'home', gov, addr: '', branch: 'مدينة نصر', name: '', phone: '', pay: 'cash', via: 'ip', app: '', bank: '', bankName: '', months: 'مش محدد لسه', down: '', code: '', err: {} };
 const oItems = () => O.ids.map(id => LIST.find(d => d.id === id)).filter(Boolean);
 
 /* التقسيط على ماكينة المكتب بس، فالاستلام بيبقى من المكتب */
@@ -1582,7 +1585,8 @@ function bill() {
   const goods = oItems().reduce((s, d) => s + d.price, 0), fee = shipTo() === 'home' ? POLICY.shipFee : 0;
   const wallet = O.pay === 'vf' || O.pay === 'ip', inst = isInst();
   const down = inst ? Math.min(Number(digits(O.down)) || 0, goods) : 0;
-  return { goods, fee, inst, down, total: goods + fee, loan: goods - down, send: wallet ? goods + fee : fee, via: wallet ? O.pay : O.via, full: wallet };
+  const via = wallet ? O.pay : O.via, base = wallet ? goods + fee : fee, comm = via === 'vf' ? vfComm(base) : 0;
+  return { goods, fee, inst, down, comm, total: goods + fee + comm, loan: goods - down, send: base + comm, via, full: wallet };
 }
 const bankLabel = () => O.bank === 'بنك تاني' && O.bankName.trim() ? O.bankName.trim() : O.bank;
 const payText = () => ({ cash: O.ship === 'home' ? 'كاش عند الاستلام' : 'كاش في الفرع', vf: WALLET.vf, ip: WALLET.ip, app: `تقسيط على ${appName(O.app)}`, bank: `فيزا ${bankLabel()}` }[O.pay]);
@@ -1594,7 +1598,7 @@ function orderText() {
     shipTo() === 'home' ? `التوصيل: ${O.gov}، ${O.addr.trim()}` : b.inst ? `هاجي المكتب في ${branchOf()} أعاين وأقسّط` : `الاستلام: فرع ${O.branch}`,
     `الدفع: ${payText()}`,
     ...(b.inst ? [`المقدم: ${b.down ? n(b.down) : 'من غير مقدم'}`, `المبلغ المطلوب تقسيطه: ${n(b.loan)}`, `المدة: ${O.months}`] : []),
-    ...(b.fee ? [`الشحن: ${n(b.fee)}`] : []), `الإجمالي: ${n(b.total)}`,
+    ...(b.fee ? [`الشحن: ${n(b.fee)}`] : []), ...(b.comm ? [`عمولة فودافون كاش: ${n(b.comm)}`] : []), `الإجمالي: ${n(b.total)}`,
     ...(b.send ? [`هحوّل ${n(b.send)} على ${WALLET[b.via]} بعد تأكيدك`] : []),
     '', b.inst ? 'ممكن تأكدلي إن الجهاز متاح، وأجيلك إمتى، وأجيب معايا إيه؟' : 'ممكن تأكدلي إن الجهاز متاح وتبعتلي صوره الحقيقية؟'].join('\n');
 }
@@ -1619,11 +1623,11 @@ function step1() {
 function step2() {
   const b = bill(), home = O.ship === 'home';
   const office = `<div class="note">${LOGO.pin}<span>من المكتب بس: <b>${PAY.office.join('، ')}</b>. تجرّب الجهاز وتستلمه في نفس الزيارة.</span></div>`;
-  const feeVia = b.fee ? `<h4>الشحن (${b.fee} جنيه) هتحوّله على إيه؟</h4>${chips('via', Object.entries(WALLET))}` : '';
+  const feeVia = b.fee ? `<h4>الشحن (${b.fee} جنيه) هتحوّله على إيه؟</h4>${chips('via', Object.entries(WALLET))}${b.comm ? `<p class="hint">هتحوّل <b>${egp(b.send)}</b>، منهم ${egp(b.comm)} عمولة فودافون كاش. إنستا باي من غير العمولة دي.</p>` : ''}` : '';
   const plan = `<h4>المدة اللي تريحك</h4>${chips('months', PAY.months.map(t => [t, t]))}
     ${fld('ckDown', 'هتدفع مقدم كام؟ (لو حابب)', inp('ckDown', O.down, 'inputmode="numeric" dir="ltr" placeholder="0"'))}
     <p class="hint">هتقسّط <b id="ckLoan">${egp(b.loan)}</b>. المدة والمصاريف النهائية ${O.pay === 'app' ? 'بتحددها شركة التقسيط حسب حسابك' : 'بيحددها البنك حسب كارتك'}، ويوسف بيقولك القسط قبل ما توافق.</p>`;
-  const wallet = w => `<div class="more"><p class="hint" style="margin:0">هتحوّل <b>${egp(b.send)}</b> على ${WALLET[w]} بعد ما يوسف يأكدلك الجهاز. الرقم والخطوات هيظهرولك بعد ما تبعت الطلب.</p></div>`;
+  const wallet = w => `<div class="more"><p class="hint" style="margin:0">هتحوّل <b>${egp(b.send)}</b> على ${WALLET[w]} بعد ما يوسف يأكدلك الجهاز.${b.comm ? ` المبلغ شامل <b>${egp(b.comm)}</b> عمولة فودافون كاش (${PAY.vfFee} جنيه على كل 1,000).` : ''} الرقم والخطوات هيظهرولك بعد ما تبعت الطلب.</p></div>`;
   const extra = {
     cash: `<div class="more">${feeVia}<p class="hint">${home ? `وتدفع <b>${egp(b.goods)}</b> للمندوب لما الجهاز يوصلك.` : `هتشوف الجهاز وتجرّبه في فرع ${esc(O.branch)}، وبعدين تدفع <b>${egp(b.goods)}</b>.`}</p></div>`,
     app: `<div class="more">${office}<div class="papps">${appBtns(O.app, k => `data-set="app:${k}"`)}</div>${errP('app')}${plan}</div>`,
@@ -1633,7 +1637,7 @@ function step2() {
   return `<h4>هتدفع إزاي؟</h4><div class="meth">${[
     ['cash', home ? 'كاش عند الاستلام' : 'كاش في الفرع', home ? 'ادفع للمندوب لما الجهاز يوصلك' : 'شوف الجهاز وجرّبه وبعدين ادفع'],
     ['ip', 'إنستا باي', 'حوّل من الأبلكيشن وإنت في بيتك'],
-    ['vf', 'فودافون كاش', 'حوّل من الأبلكيشن وإنت في بيتك'],
+    ['vf', 'فودافون كاش', `حوّل من الأبلكيشن. عمولة ${PAY.vfFee} جنيه على كل 1,000`],
     ['app', 'تقسيط على أبلكيشن', 'أمان، وكونتكت، وڤاليو، و6 غيرهم. من المكتب'],
     ['bank', 'فيزا المشتريات', 'من كل البنوك. من المكتب'],
   ].map(([k, t, s]) => `<button type="button" class="mrow" data-set="pay:${k}" ${press(O.pay === k)}>${ico(k)}<span><b>${t}</b><small>${s}</small></span></button>${O.pay === k ? extra[k] : ''}`).join('')}</div>`;
@@ -1642,13 +1646,13 @@ function step3() {
   const b = bill(), row = (k, v, c = '') => `<div class="${c}"><span>${k}</span><b class="v">${v}</b></div>`;
   return `<h4>راجع طلبك</h4><div class="bill">${oItems().map(d => `<div><b class="ltr">${esc(d.name)}</b><b>${egp(d.price)}</b></div>`).join('')}
     ${row('الدفع', esc(payText()))}${b.inst ? row('المقدم', b.down ? egp(b.down) : 'من غير مقدم') + row('هيتقسّط', egp(b.loan)) + row('المدة', O.months) : ''}
-    ${row('الاستلام', shipTo() === 'home' ? esc(`${O.gov}، ${O.addr}`) : b.inst ? `المكتب، ${PAY.office[0]}` : `فرع ${esc(O.branch)}`)}${b.fee ? row('الشحن', egp(b.fee)) : ''}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block;color:inherit">${esc(digits(O.phone))}</span>`)}${row('الإجمالي', egp(b.total))}</div>
+    ${row('الاستلام', shipTo() === 'home' ? esc(`${O.gov}، ${O.addr}`) : b.inst ? `المكتب، ${PAY.office[0]}` : `فرع ${esc(O.branch)}`)}${b.fee ? row('الشحن', egp(b.fee)) : ''}${b.comm ? row('عمولة فودافون كاش', egp(b.comm)) : ''}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block;color:inherit">${esc(digits(O.phone))}</span>`)}${row('الإجمالي', egp(b.total))}</div>
     <p class="hint">الزرار هيفتحلك واتساب والطلب مكتوب جاهز. دوس "إرسال" هناك، ويوسف بنفسه هيأكدلك الجهاز ويبعتلك صوره الحقيقية. <b>مفيش فلوس بتتدفع دلوقتي.</b></p>`;
 }
 function nextSteps() {
   const b = bill(), r = [];
   if (b.inst) return [`تتفقوا على ميعاد وتيجي المكتب: ${PAY.office.join('، ')}.`, 'تجرّب الجهاز بنفسك، ويوسف يقولك القسط النهائي قبل ما توافق.', `تقسّط على الماكينة${O.pay === 'app' ? ` بحسابك على ${appName(O.app)}` : ' بالفيزا بتاعتك'}، وتستلم الجهاز.`];
-  if (b.send) r.push(`تحوّل ${egp(b.send)}${b.full ? '' : ' شحن'} على ${WALLET[b.via]}.`);
+  if (b.send) r.push(`تحوّل ${egp(b.send)}${b.full ? '' : ' شحن'} على ${WALLET[b.via]}${b.comm ? `، شامل ${egp(b.comm)} عمولة` : ''}.`);
   const cash = O.pay === 'cash' ? egp(b.goods) : '';
   r.push(O.ship === 'home' ? `الجهاز يوصلك لحد عندك${cash ? `، وتدفع ${cash} للمندوب` : ''}.` : `تستلم من فرع ${O.branch}${cash ? `، وتدفع ${cash} بعد ما تجرّب الجهاز` : ''}.`);
   return r;
@@ -1671,14 +1675,14 @@ function renderCk(top = true) {
   ck.classList.toggle('end', end);
   $('#ckBar').style.display = end ? 'none' : '';
   if (!end) $('#ckSide').innerHTML = `<h4>طلبك</h4>${oItems().map(d => `<div class="ck-it">${pic(d, false)}<div><b>${esc(d.name)}</b><small>${egp(d.price)}</small></div></div>`).join('')}
-    <div class="plines"><div><span>الشحن</span><b>${b.fee ? egp(b.fee) : 'من غير شحن'}</b></div>${b.down ? `<div><span>المقدم</span><b>${egp(b.down)}</b></div>` : ''}<div class="big"><span>الإجمالي</span><b>${egp(b.total)}</b></div></div>
+    <div class="plines"><div><span>الشحن</span><b>${b.fee ? egp(b.fee) : 'من غير شحن'}</b></div>${b.comm ? `<div><span>عمولة فودافون كاش</span><b>${egp(b.comm)}</b></div>` : ''}${b.down ? `<div><span>المقدم</span><b>${egp(b.down)}</b></div>` : ''}<div class="big"><span>الإجمالي</span><b>${egp(b.total)}</b></div></div>
     <div class="ck-lock">${['مش هتدفع حاجة قبل تأكيد يوسف', POLICY.warranty, POLICY.returns].map(x => `<div>${LOGO.tick}${x}</div>`).join('')}</div>`;
   $$('#ckBar span').forEach((s, i) => { s.className = i < O.step - 1 ? 'on past' : i < O.step ? 'on' : ''; if (i === O.step - 1) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
   $('#ckTitle').textContent = end ? 'طلبك' : 'إتمام الطلب';
   body.innerHTML = end ? step4(doneOrder) : [step1, step2, step3][O.step - 1]();
   body.scrollTop = top ? 0 : y;
   $('#ckFoot').innerHTML = end ? '<button type="button" class="btn ghost" style="flex:1" data-ck="close">رجوع للموقع</button>'
-    : `<div class="sum"><small>الإجمالي${b.fee ? ' بالشحن' : ''}</small><b>${b.total.toLocaleString('en')}</b> ج.م</div>${O.step > 1 ? '<button type="button" class="btn txt" data-ck="back">رجوع</button>' : ''}${O.step < 3 ? `<button type="button" class="btn blue" data-ck="next">${O.step === 1 ? 'كمّل للدفع' : 'راجع الطلب'}</button>` : `<a class="btn wa" data-ck="send" target="_blank" rel="noopener" href="${esc(waLink(orderText()))}">أكّد على واتساب</a>`}`;
+    : `<div class="sum"><small>الإجمالي</small><b>${b.total.toLocaleString('en')}</b> ج.م</div>${O.step > 1 ? '<button type="button" class="btn txt" data-ck="back">رجوع</button>' : ''}${O.step < 3 ? `<button type="button" class="btn blue" data-ck="next">${O.step === 1 ? 'كمّل للدفع' : 'راجع الطلب'}</button>` : `<a class="btn wa" data-ck="send" target="_blank" rel="noopener" href="${esc(waLink(orderText()))}">أكّد على واتساب</a>`}`;
 }
 function checkStep() {
   const e = O.err = {};
@@ -1747,10 +1751,10 @@ const CARDS = [['cash', 'كاش', ''], ['ip', 'إنستا باي', 'InstaPay'], 
 $('#wallet').innerHTML = CARDS.map(([k, n, l]) => `<button type="button" class="wcard w-${k}" role="radio" data-w="${k}"><span class="top"><b>${n}</b><span class="brand">${l}</span></span><span class="mid"></span><span class="bot"></span></button>`).join('');
 $('#payDev').innerHTML = LIST.map(d => `<option value="${esc(d.id)}">${esc(d.name)} · ${d.price.toLocaleString('en')} EGP · ${esc(d.cpu)}</option>`).join('');
 function renderPay() {
-  const d = LIST.find(x => x.id === $('#payDev').value) || LIST[0], p = d.price, fee = POLICY.shipFee, inst = wPay === 'app' || wPay === 'bank', move = wPay === 'ip' || wPay === 'vf';
+  const d = LIST.find(x => x.id === $('#payDev').value) || LIST[0], p = d.price, fee = POLICY.shipFee, inst = wPay === 'app' || wPay === 'bank', comm = wPay === 'vf' ? vfComm(p + fee) : 0;
   const sel = CARDS.findIndex(c => c[0] === wPay), small = matchMedia('(max-width:640px)').matches, gap = small ? 172 : 202;
   const face = {
-    cash: ['بتدفع لما تستلم', p, 'توصيل لباب بيتك', 'أو من الفرع'], ip: ['بتحوّل من موبايلك', p + fee, 'شامل الشحن', 'وإنت في بيتك'], vf: ['بتحوّل من موبايلك', p + fee, 'شامل الشحن', 'وإنت في بيتك'],
+    cash: ['بتدفع لما تستلم', p, 'توصيل لباب بيتك', 'أو من الفرع'], ip: ['بتحوّل من موبايلك', p + fee, 'شامل الشحن', 'وإنت في بيتك'], vf: ['بتحوّل من موبايلك', p + fee + vfComm(p + fee), 'شامل الشحن والعمولة', 'وإنت في بيتك'],
     app: ['بتقسّط لحد', p, `<span class="dots">${PAY.apps.slice(0, 5).map(a => ico(a[0])).join('')}</span>`, `مكتب ${PAY.office[0]}`], bank: ['بتقسّط لحد', p, 'من كل البنوك', `مكتب ${PAY.office[0]}`],
   };
   $$('#wallet .wcard').forEach((c, i) => {
@@ -1761,12 +1765,12 @@ function renderPay() {
   $('#payPic').innerHTML = pic(d); $('#payName').textContent = d.name; $('#paySpec').textContent = [d.cpu, d.ram, d.storage].filter(Boolean).join(' · ');
   $('#payApps').style.display = wPay === 'app' ? '' : 'none'; $('#payApps').innerHTML = appBtns(wApp, k => `data-app="${k}"`);
   const row = (a, b, c = '') => `<div class="${c}"><span>${a}</span><b>${b}</b></div>`;
-  $('#payLines').innerHTML = row('الجهاز', egp(p)) + row('الشحن', inst ? 'من غير شحن' : egp(fee)) + (wPay === 'cash' ? row('تحوّل الشحن بس', egp(fee)) + row('وللمندوب', egp(p), 'big') : row('الإجمالي', egp(inst ? p : p + fee), 'big'));
+  $('#payLines').innerHTML = row('الجهاز', egp(p)) + row('الشحن', inst ? 'من غير شحن' : egp(fee)) + (comm ? row('عمولة فودافون كاش', egp(comm)) : '') + (wPay === 'cash' ? row('تحوّل الشحن بس', egp(fee)) + row('وللمندوب', egp(p), 'big') : row('الإجمالي', egp(inst ? p : p + fee + comm), 'big'));
   $('#payWhy').textContent = {
     cash: 'الجهاز يوصلك لأي محافظة وتدفع تمنه للمندوب. ولو هتستلم من الفرع، مفيش شحن.',
     app: `هات موبايلك وعليه حسابك على ${appName(wApp)}، وتعالى المكتب: ${PAY.office.join('، ')}. تجرّب الجهاز وتعرف القسط النهائي قبل ما توافق.`,
     bank: `تعالى بكارتك المكتب: ${PAY.office.join('، ')}. الكارت بيتحط على الماكينة قدامك، ومحدش بيطلب رقمه.`,
-  }[wPay] || `ابعت طلبك، ويوسف يأكدلك إن الجهاز متاح، وبعدها تحوّل من أبلكيشن ${wPay === 'ip' ? 'إنستا باي' : 'المحفظة'} وإنت في بيتك.`;
+  }[wPay] || `ابعت طلبك، ويوسف يأكدلك إن الجهاز متاح، وبعدها تحوّل من أبلكيشن ${wPay === 'ip' ? 'إنستا باي' : 'المحفظة'} وإنت في بيتك.${comm ? ` العمولة ${PAY.vfFee} جنيه على كل 1,000.` : ''}`;
   $('#payGo').textContent = { cash: 'اطلب وادفع عند الاستلام', app: `اطلب بالتقسيط على ${appName(wApp)}`, bank: 'اطلب بفيزا المشتريات' }[wPay] || `اطلب وادفع ${WALLET[wPay]}`;
 }
 $('#wallet').addEventListener('click', e => { const c = e.target.closest('[data-w]'); if (c) { wPay = c.dataset.w; renderPay(); } });
