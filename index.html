@@ -687,6 +687,11 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 #payShip{margin-top:14px}#payShip .seg2{margin-bottom:0}
 .m-body .m-inst{margin-top:10px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.5}.m-inst small{font-size:12.5px;font-weight:600;color:var(--muted)}
 .meth .only{margin:0;padding:13px 16px;font-size:15px;background:#fff3d6;color:#5c4300}
+/* لون التقسيط + تأكيد الحساب */
+.m-body .m-inst{background:#ffb020;border-color:#ffb020;color:#2b1c00}.m-body .m-inst small{color:#4a3300}
+.sure{display:grid;gap:8px}.sure button{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-weight:700;font-size:15px;text-align:start;cursor:pointer;color:var(--ink)}
+.sure svg{width:24px;height:24px;flex:none;fill:none;stroke:#b5b5be;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sure button[aria-pressed=true]{border-color:#1b7f3b;background:#eef8f1}.sure button[aria-pressed=true] svg{stroke:#1b7f3b}
+.ic.ic-other{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue);font:800 24px/1 var(--latin)}
 </style>
 </head>
 <body class="no-js">
@@ -1620,14 +1625,14 @@ const LOGO = {
   split: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>',
 };
 /* أيقونة لكل طريقة: لوجو لو موجود، وإلا اسم الشركة */
-const ico = k => `<span class="ic ic-${k}" aria-hidden="true">${{ cash: LOGO.cash, vf: LOGO.vf, ip: 'Insta Pay', app: LOGO.split, bank: LOGO.visa }[k] || (PAY.apps.find(a => a[0] === k) || [])[2]}</span>`;
-const appBtns = (on, attr) => PAY.apps.map(([k, n]) => `<button type="button" class="papp" ${attr(k)} ${press(on === k)}>${ico(k)}${n}</button>`).join('');
-const appName = k => (PAY.apps.find(a => a[0] === k) || [])[1] || '';
+const ico = k => `<span class="ic ic-${k}" aria-hidden="true">${{ cash: LOGO.cash, vf: LOGO.vf, ip: 'Insta Pay', app: LOGO.split, bank: LOGO.visa, other: '+' }[k] || (PAY.apps.find(a => a[0] === k) || [])[2]}</span>`;
+const appBtns = (on, attr) => [...PAY.apps, ['other', 'أبلكيشن تاني']].map(([k, n]) => `<button type="button" class="papp" ${attr(k)} ${press(on === k)}>${ico(k)}${n}</button>`).join('');
+const appName = k => k === 'other' ? O.appOther.trim() || 'أبلكيشن تاني' : (PAY.apps.find(a => a[0] === k) || [])[1] || '';
 const egp = n => `${n.toLocaleString('en')} ج.م`;
 const digits = v => String(v).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/\D/g, '');
 
 const ck = $('#ck');
-const O = { ids: [], step: 1, ship: 'home', gov, addr: '', branch: 'مدينة نصر', name: '', phone: '', pay: 'cash', via: 'ip', app: '', bank: '', bankName: '', months: 'مش محدد لسه', down: '', code: '', err: {} };
+const O = { ids: [], step: 1, ship: 'home', gov, addr: '', branch: 'مدينة نصر', name: '', phone: '', pay: 'cash', via: 'ip', app: '', bank: '', bankName: '', months: 'مش محدد لسه', down: '', sure: '', appOther: '', code: '', err: {} };
 const oItems = () => O.ids.map(id => LIST.find(d => d.id === id)).filter(Boolean);
 
 /* التقسيط على ماكينة المكتب بس، فالاستلام بيبقى من المكتب */
@@ -1651,11 +1656,11 @@ function orderText() {
     ...oItems().map((d, i) => `${i + 1}. ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}): ${n(d.price)}`),
     '', `الاسم: ${O.name.trim()}`, `الموبايل: ${digits(O.phone)}`,
     shipTo() === 'home' ? `التوصيل: ${O.gov}، ${O.addr.trim()}` : b.inst ? `هاجي فرع ${branchOf()} أعاين وأقسّط وأستلم` : `الاستلام: فرع ${O.branch}`,
-    `الدفع: ${payText()}`,
+    `الدفع: ${payText()}`, ...(b.inst ? [`تأكيد الحساب: ${sureText(O.sure)}`] : []),
     ...(b.inst ? [`المقدم: ${b.down ? n(b.down) : 'من غير مقدم'}`, `المبلغ المطلوب تقسيطه: ${n(b.loan)}`, `المدة: ${O.months}`] : []),
     ...(b.fee ? [`الشحن: ${n(b.fee)}`] : []), ...(b.comm ? [`عمولة فودافون كاش: ${n(b.comm)}`] : []), `الإجمالي: ${n(b.total)}`,
     ...(b.full ? [`حوّلت ${n(b.send)} على ${WALLET[b.via]} من الموقع`] : b.send ? [`هحوّل ${n(b.send)} على ${WALLET[b.via]} بعد تأكيدك`, `صفحة الدفع: ${payUrl({ via: b.via, send: b.send, code: O.code })}`] : []),
-    '', b.full ? 'ممكن تأكدلي إن التحويل وصل وتبعتلي صور الجهاز؟' : b.inst ? 'ممكن تأكدلي إن الجهاز متاح، وأجيلك إمتى، وأجيب معايا إيه؟' : 'ممكن تأكدلي إن الجهاز متاح وتبعتلي صوره الحقيقية؟'].join('\n');
+    '', b.full ? 'ممكن تأكدلي إن التحويل وصل وتبعتلي صور الجهاز؟' : b.inst && O.sure === 'ask' ? `ممكن تأكدلي إن الجهاز متاح، وإن التقسيط على ${instName()} هينفع، وأجيلك إمتى؟` : b.inst ? 'ممكن تأكدلي إن الجهاز متاح، وأجيلك إمتى، وأجيب معايا إيه؟' : 'ممكن تأكدلي إن الجهاز متاح وتبعتلي صوره الحقيقية؟'].join('\n');
 }
 
 const press = on => `aria-pressed="${!!on}"`;
@@ -1668,13 +1673,28 @@ const chips = (key, list) => `<div class="chips">${list.map(([v, t]) => `<button
 const whoFields = () => `<div class="two">${fld('ckName', 'الاسم', inp('ckName', O.name, 'autocomplete="name"'))}${fld('ckPhone', 'رقم الموبايل', inp('ckPhone', O.phone, 'type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"'))}</div>`;
 const whereFields = () => O.ship === 'home' ? fld('ckGov', 'المحافظة', `<select id="ckGov" ${bad('ckGov')}>${govOptions(O.gov)}</select>`) + fld('ckAddr', 'العنوان بالتفصيل', inp('ckAddr', O.addr, 'autocomplete="street-address" placeholder="المنطقة، الشارع، رقم العمارة"'))
   : fld('ckBranch', 'الفرع', `<select id="ckBranch">${['مدينة نصر', 'وسط البلد', '6 أكتوبر', 'الفيوم'].map(b => `<option${b === O.branch ? ' selected' : ''}>${b}</option>`).join('')}</select>`);
+/* التقسيط: بيختار الأبلكيشن أو البنك، ويأكد إن حسابه شغّال أو يسأل يوسف (طلب يوسف 13-12) */
+const instName = () => O.pay === 'app' ? appName(O.app) : bankLabel() && `فيزا ${bankLabel()}`;
+const sureText = v => v === 'yes' ? (O.pay === 'app' ? `حسابي على ${appName(O.app)} شغّال والحد يكفي` : 'الفيزا بتاعتي بتقسّط والحد يكفي') : 'مش متأكد، يوسف يأكدلي';
+const instAsk = () => waLink(`أهلاً يا يوسف، عايز أقسّط ${oItems().map(d => d.name).join(' و ')} (${bill().goods.toLocaleString('en')} جنيه) على ${instName()}. ممكن تأكدلي إنه هينفع قبل ما أجي الفرع؟`);
+function instPick() {
+  const n = instName(), g = bill().goods, other = O.pay === 'app' && O.app === 'other';
+  if (other) O.sure = 'ask'; // أبلكيشن مش في القايمة: لازم يوسف يأكد الأول
+  return `${O.pay === 'app' ? `<div class="papps">${appBtns(O.app, k => `data-set="app:${k}"`)}</div>${errP('app')}`
+    : `${chips('bank', PAY.banks.map(t => [t, t]))}${errP('bank')}${O.bank === 'بنك تاني' ? fld('ckBankName', 'اسم البنك', inp('ckBankName', O.bankName)) : ''}<p class="safe">متبعتش رقم الكارت ولا الرقم السري لأي حد، حتى لينا. الكارت بيتحط على ماكينة الدفع بس.</p>`}
+    ${other ? `${fld('ckAppName', 'اسم الأبلكيشن بتاعك', inp('ckAppName', O.appOther, 'placeholder="اكتب اسمه هنا"'))}<p class="hint" style="margin:10px 0">أكّد مع يوسف إنه متاح عندنا قبل ما تيجي الفرع.</p><a class="btn wa full" id="instWa" target="_blank" rel="noopener" href="${esc(instAsk())}">أكّد مع يوسف على واتساب</a>`
+    : n ? `<h4>اتأكد قبل ما تيجي</h4><p class="hint" style="margin:0 0 10px">${O.pay === 'app' ? `افتح ${esc(n)} وشوف` : 'اسأل البنك وشوف'} الحد المتاح ليك يكفي <b>${egp(g)}</b>.</p>
+    <div class="sure">${['yes', 'ask'].map(v => `<button type="button" data-set="sure:${v}" ${press(O.sure === v)}>${LOGO.tick}<span>${esc(sureText(v))}</span></button>`).join('')}</div>${errP('sure')}
+    ${O.sure === 'ask' ? `<a class="btn wa full" style="margin-top:10px" target="_blank" rel="noopener" href="${esc(instAsk())}">أكّد مع يوسف على واتساب</a>` : ''}` : ''}`;
+}
 function step1() {
   const opt = (v, t, s) => `<button type="button" class="opt" data-set="ship:${v}" ${press(O.ship === v)}><b>${t}</b><small>${s}</small></button>`;
   const where = isInst() ? `<h4>هتقسّط وتستلم من الفرع</h4><div class="note" style="margin:0">${LOGO.pin}<span><b>${PAY.office.join('، ')}</b><br>بتجرّب الجهاز، وتقسّط، وتستلم في نفس الزيارة.</span></div>
       <button type="button" class="linkb" data-set="pay:cash">عايز توصيل؟ ادفع كاش أو حوّل</button>`
     : `<h4>هتستلم إزاي؟</h4><div class="seg">${opt('home', 'توصيل لحد عندك', `${POLICY.shipFee} جنيه لأي محافظة`)}${opt('branch', 'استلام من الفرع', 'من غير شحن، وتجرّبه قبل ما تدفع')}</div>
     ${whereFields()}`;
-  return `${where}
+  const pick = isInst() ? `<h4>هتقسّط بإيه؟</h4>${chips('pay', [['app', 'أبلكيشن تقسيط'], ['bank', 'فيزا المشتريات']])}${instPick()}` : '';
+  return `${pick}${where}
     <h4>بياناتك</h4>${whoFields()}`;
 }
 function step2() {
@@ -1687,8 +1707,8 @@ function step2() {
   const wallet = w => `<div class="more"><p class="hint" style="margin:0">المبلغ <b>${egp(b.send)}</b>${b.comm ? `، شامل <b>${egp(b.comm)}</b> عمولة` : ''}. ${w === 'ip' ? 'الأبلكيشن بيفتح على حساب يوسف، والمبلغ بيتنسخ لوحده.' : 'الأبلكيشن بيفتح، ورقم يوسف بيتنسخ لوحده.'}</p></div>`;
   const extra = {
     cash: `<div class="more">${feeVia}<p class="hint">${home ? `وتدفع <b>${egp(b.goods)}</b> للمندوب لما الجهاز يوصلك.` : `هتشوف الجهاز وتجرّبه في فرع ${esc(O.branch)}، وبعدين تدفع <b>${egp(b.goods)}</b>.`}</p></div>`,
-    app: `<div class="more">${office}<div class="papps">${appBtns(O.app, k => `data-set="app:${k}"`)}</div>${errP('app')}${plan}</div>`,
-    bank: `<div class="more">${office}<h4>فيزا أنهي بنك؟</h4>${chips('bank', PAY.banks.map(t => [t, t]))}${errP('bank')}${O.bank === 'بنك تاني' ? fld('ckBankName', 'اسم البنك', inp('ckBankName', O.bankName)) : ''}${plan}<p class="safe">متبعتش رقم الكارت ولا الرقم السري لأي حد، حتى لينا. الكارت بيتحط على ماكينة الدفع بس.</p></div>`,
+    app: `<div class="more">${office}${instPick()}${plan}</div>`,
+    bank: `<div class="more">${office}${instPick()}${plan}</div>`,
     vf: wallet('vf'), ip: wallet('ip'),
   };
   return `<h4>هتدفع إزاي؟</h4><div class="meth">${[
@@ -1702,7 +1722,7 @@ function step2() {
 function step3() {
   const b = bill(), row = (k, v, c = '') => `<div class="${c}"><span>${k}</span><b class="v">${v}</b></div>`;
   return `<h4>راجع طلبك</h4><div class="bill">${oItems().map(d => `<div><b class="ltr">${esc(d.name)}</b><b>${egp(d.price)}</b></div>`).join('')}
-    ${row('الدفع', esc(payText()))}${b.inst ? row('المقدم', b.down ? egp(b.down) : 'من غير مقدم') + row('هيتقسّط', egp(b.loan)) + row('المدة', O.months) : ''}
+    ${row('الدفع', esc(payText()))}${b.inst ? row('تأكيد الحساب', esc(sureText(O.sure))) : ''}${b.inst ? row('المقدم', b.down ? egp(b.down) : 'من غير مقدم') + row('هيتقسّط', egp(b.loan)) + row('المدة', O.months) : ''}
     ${row('الاستلام', shipTo() === 'home' ? esc(`${O.gov}، ${O.addr}`) : b.inst ? `فرع ${PAY.office[0]}` : `فرع ${esc(O.branch)}`)}${b.fee ? row('الشحن', egp(b.fee)) : ''}${b.comm ? row('عمولة فودافون كاش', egp(b.comm)) : ''}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block;color:inherit">${esc(digits(O.phone))}</span>`)}${row('الإجمالي', egp(b.total))}</div>
     <p class="hint">الزرار هيفتحلك واتساب والطلب مكتوب جاهز. دوس "إرسال" هناك، ويوسف بنفسه هيأكدلك الجهاز ويبعتلك صوره الحقيقية. <b>مفيش فلوس بتتدفع دلوقتي.</b></p>`;
 }
@@ -1749,10 +1769,14 @@ function checkStep(who = O.step === 1) {
     if (O.name.trim().length < 2) e.ckName = 'اكتب اسمك.';
     if (!/^(?:(?:00)?20)?0?1[0125]\d{8}$/.test(digits(O.phone))) e.ckPhone = 'اكتب رقم موبايل مصري من 11 رقم، زي 01012345678.';
   } else if (O.step === 2) {
-    if (O.pay === 'app' && !O.app) e.app = 'اختار أبلكيشن التقسيط بتاعك.';
     if (bill().inst && Number(digits(O.down)) >= bill().goods) e.ckDown = 'المقدم لازم يكون أقل من تمن الجهاز.';
+  }
+  if (isInst()) {
+    if (O.pay === 'app' && !O.app) e.app = 'اختار أبلكيشن التقسيط بتاعك.';
+    if (O.pay === 'app' && O.app === 'other' && O.appOther.trim().length < 2) e.ckAppName = 'اكتب اسم الأبلكيشن.';
     if (O.pay === 'bank' && !O.bank) e.bank = 'اختار البنك بتاعك.';
     if (O.pay === 'bank' && O.bank === 'بنك تاني' && !O.bankName.trim()) e.ckBankName = 'اكتب اسم البنك.';
+    if (instName() && !O.sure) e.sure = 'اختار واحدة من الاتنين.';
   }
   return !Object.keys(e).length;
 }
@@ -1761,7 +1785,7 @@ function openCk(ids, pre = {}) {
   ids = ids.filter(id => LIST.some(d => d.id === id)); if (!ids.length) return;
   if (modal.classList.contains('open')) closeModal();
   if (drawer.classList.contains('open')) closeBag();
-  Object.assign(O, { ids, step: 1, err: {}, gov: gov || O.gov, code: 'YE-' + Math.floor(10000 + Math.random() * 90000) }, pre);
+  Object.assign(O, { ids, step: 1, err: {}, sure: '', gov: gov || O.gov, code: 'YE-' + Math.floor(10000 + Math.random() * 90000) }, pre);
   renderCk(); showCk();
 }
 /* زرار الرجوع في الموبايل بيرجّع خطوة، مش بيخرج العميل من الموقع */
@@ -1778,7 +1802,7 @@ ck.addEventListener('cancel', e => { e.preventDefault(); closeCk(); });
 ck.addEventListener('click', async e => {
   if (e.target === ck) return closeCk();
   const set = e.target.closest('[data-set]'), act = e.target.closest('[data-ck]')?.dataset.ck, cp = e.target.closest('[data-copy]');
-  if (set) { const at = set.dataset.set, i = at.indexOf(':'); O[at.slice(0, i)] = at.slice(i + 1); O.err = {}; renderCk(false); ck.querySelector(`[data-set="${at}"]`)?.focus({ preventScroll: true }); }
+  if (set) { const at = set.dataset.set, i = at.indexOf(':'); const k = at.slice(0, i), v = at.slice(i + 1); if (/^(app|bank|pay)$/.test(k) && O[k] !== v) O.sure = ''; O[k] = v; O.err = {}; renderCk(false); ck.querySelector(`[data-set="${at}"]`)?.focus({ preventScroll: true }); }
   if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); const t = cp.textContent; cp.textContent = 'اتنسخ ✓'; setTimeout(() => { cp.textContent = t; }, 1600); } catch { prompt('انسخ:', cp.dataset.copy); } }
   if (act === 'close') closeCk();
   if (act === 'pay') openPay(doneOrder);
@@ -1800,8 +1824,8 @@ ck.addEventListener('click', async e => {
   }
 });
 ck.addEventListener('input', e => {
-  const k = { ckAddr: 'addr', ckName: 'name', ckPhone: 'phone', ckDown: 'down', ckBankName: 'bankName' }[e.target.id]; if (!k) return;
-  O[k] = e.target.value; if (k === 'down') $('#ckLoan').textContent = egp(bill().loan);
+  const k = { ckAddr: 'addr', ckName: 'name', ckPhone: 'phone', ckDown: 'down', ckBankName: 'bankName', ckAppName: 'appOther' }[e.target.id]; if (!k) return;
+  O[k] = e.target.value; if (k === 'appOther') $('#instWa').href = instAsk(); if (k === 'down') $('#ckLoan').textContent = egp(bill().loan);
 });
 ck.addEventListener('change', e => {
   if (e.target.id === 'ckGov') { O.gov = gov = e.target.value; try { localStorage.setItem('ye_gov', gov); } catch {} }
@@ -1832,7 +1856,7 @@ function renderPay() {
   $('#payLines').innerHTML = row('الجهاز', egp(p)) + row('الشحن', inst || !fee ? 'من غير شحن' : egp(fee)) + (comm ? row('عمولة فودافون كاش', egp(comm)) : '') + (wPay === 'cash' ? row('تحوّل الشحن بس', egp(fee)) + row('وللمندوب', egp(p), 'big') : row('الإجمالي', egp(inst ? p : p + fee + comm), 'big'));
   $('#payWhy').textContent = {
     cash: 'الجهاز يوصلك لأي محافظة وتدفع تمنه للمندوب. ولو هتستلم من الفرع، مفيش شحن.',
-    app: `هات موبايلك وعليه حسابك على ${appName(wApp)}، وتعالى الفرع: ${PAY.office.join('، ')}. تجرّب الجهاز وتعرف القسط النهائي قبل ما توافق.`,
+    app: wApp === 'other' ? 'مش لاقي أبلكيشنك؟ اكتب اسمه في الطلب، وأكّد مع يوسف على واتساب إنه متاح قبل ما تيجي الفرع.' : `هات موبايلك وعليه حسابك على ${appName(wApp)}، وتعالى الفرع: ${PAY.office.join('، ')}. تجرّب الجهاز وتعرف القسط النهائي قبل ما توافق.`,
     bank: `تعالى بكارتك الفرع: ${PAY.office.join('، ')}. الكارت بيتحط على الماكينة قدامك، ومحدش بيطلب رقمه.`,
   }[wPay] || (wPay === 'ip' ? 'الزرار بيفتح إنستا باي على حساب يوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته.' : `الزرار بيفتح أنا فودافون، ورقم يوسف بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته. العمولة ${PAY.vfFee} جنيه على كل 1,000.`);
   $('#paySafe').textContent = now ? 'بتدفع من الأبلكيشن بتاعك، ومفيش بيانات بتتكتب هنا' : 'مش هتدفع حاجة قبل ما يوسف يأكدلك الجهاز';
