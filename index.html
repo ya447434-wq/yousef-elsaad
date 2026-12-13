@@ -675,6 +675,8 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
   #modal .m-pic .cap{position:static;display:block;margin-top:8px}
   #modal .m-body{padding:22px 18px 28px}#modal .m-body h3{font-size:25px;overflow-wrap:anywhere}
 }
+.ps-row b{min-width:0}.ps-row b small{display:block;font:700 14px/1.35 var(--latin);overflow-wrap:anywhere}.ps-row em{flex:none}
+@media(max-width:420px){.ps-row{padding-inline:14px;gap:8px}.ps-row em{min-width:52px}.ps-row b small{font-size:12px}}
 </style>
 </head>
 <body class="no-js">
@@ -1582,7 +1584,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && quiz.classList.cont
    ===================================================================== */
 const PAY = {
   number: '01062647185', // إنستا باي وفودافون كاش
-  ipLink: '', // لينك إنستا باي بتاع يوسف من الأبلكيشن (بيبدأ بـ https://ipn.eg/S/). لما يتحط، الزرار بيفتح على اسمه
+  ipLink: 'https://ipn.eg/C/Q/youssef01062647185/instapay?ISIGN=23052603MEUCIB9U8oBUHvpknDH3naM6OZiLaMV0lbwkbJgggGcrHi5lAiEAiTh1kdYtZ/okcVvbaJ4mXj1hzmbdCrUP4o76/YF5CEw=', // من كود QR بتاع يوسف (13-12). بيفتح إنستا باي على حسابه
+  ipa: 'youssef01062647185@instapay',
   apps: [
     ['aman', 'أمان', 'أمان'], ['contact', 'كونتكت', 'contact'], ['forsa', 'فرصة', 'فرصة'],
     ['halan', 'حالًا', 'halan'], ['khazna', 'خزنة', 'خزنة'], ['seven', 'Seven', '7'],
@@ -1863,11 +1866,11 @@ async function copyText(v) { try { await navigator.clipboard.writeText(v); retur
 function payView(t) {
   const amt = t.send.toLocaleString('en'), w = WALLET[t.via], comm = t.via === 'vf' ? `<p>شامل عمولة فودافون كاش</p>` : '';
   const row = (k, show, v) => `<button type="button" class="ps-row" data-pcopy="${v}"><span>${k}</span><b class="ltr">${show}</b><em>نسخ</em></button>`;
-  const rows = `<div class="ps-rows">${row('الرقم', '0106 264 7185', PAY.number)}${row('المبلغ', amt, t.send)}</div>`;
   const direct = t.via === 'ip' && PAY.ipLink;
-  const how = t.via === 'ip' ? (direct ? 'هيفتحلك إنستا باي على حساب يوسف. اكتب المبلغ وأكّد.' : 'جوه إنستا باي: إرسال فلوس، رقم موبايل، الصق الرقم، واكتب المبلغ.') : 'جوه الأبلكيشن: فودافون كاش، تحويل فلوس، الصق الرقم، واكتب المبلغ.';
+  const rows = `<div class="ps-rows">${t.via === 'ip' ? row('العنوان', `<small>${PAY.ipa}</small>`, PAY.ipa) : ''}${row('الرقم', '0106 264 7185', PAY.number)}${row('المبلغ', amt, t.send)}</div>`;
+  const how = t.via === 'ip' ? (direct ? 'هيفتحلك إنستا باي على حساب يوسف. الصق المبلغ وأكّد.<br>لو مافتحش، حوّل على الرقم ده من الأبلكيشن:' : 'جوه إنستا باي: إرسال فلوس، رقم موبايل، الصق الرقم، واكتب المبلغ.') : 'جوه الأبلكيشن: فودافون كاش، تحويل فلوس، الصق الرقم، واكتب المبلغ.';
   const one = `<label class="ps-ok"><input type="checkbox" id="psOk" ${P.ok ? 'checked' : ''}><span>يوسف أكدلي إن الجهاز متاح</span></label>
-    ${IS_PHONE ? `<a class="btn ps-go" id="psOpen" href="${esc(appUrl(t.via))}" aria-disabled="${!P.ok}">انسخ الرقم وافتح ${APP[t.via]}</a><p class="ps-how">${IS_ANDROID || direct ? '' : '<b>هتظهرلك صفحة الأبلكيشن، دوس "فتح".</b> '}${how}</p>${rows}${t.via === 'vf' ? `<p class="ps-how">مفيش أبلكيشن؟ ${IS_ANDROID ? '<a class="link" href="tel:*9%23">اطلب <span class="ltr" style="display:inline-block">*9#</span></a>' : 'اطلب <span class="ltr" style="display:inline-block">*9#</span> من التليفون'} من خط فودافون واختار التحويل.</p>` : ''}`
+    ${IS_PHONE ? `<a class="btn ps-go" id="psOpen" href="${esc(appUrl(t.via))}" aria-disabled="${!P.ok}">${direct ? 'انسخ المبلغ وافتح' : 'انسخ الرقم وافتح'} ${APP[t.via]}</a><p class="ps-how">${IS_ANDROID || direct ? '' : '<b>هتظهرلك صفحة الأبلكيشن، دوس "فتح".</b> '}${how}</p>${rows}${t.via === 'vf' ? `<p class="ps-how">مفيش أبلكيشن؟ ${IS_ANDROID ? '<a class="link" href="tel:*9%23">اطلب <span class="ltr" style="display:inline-block">*9#</span></a>' : 'اطلب <span class="ltr" style="display:inline-block">*9#</span> من التليفون'} من خط فودافون واختار التحويل.</p>` : ''}`
       : `<div class="ps-qr"><div>${qrSvg(payUrl(t))}</div><p><b>كمّل من موبايلك</b>صوّر الكود بكاميرا الموبايل، وهتفتحلك الشاشة دي بنفس المبلغ ومنها للأبلكيشن.</p></div>${rows}`}
     <button type="button" class="btn ghost full" data-ps="2" ${P.ok ? '' : 'disabled'}>حوّلت خلاص</button>`;
   const two = P.left && !P.file ? '<p class="ps-back">رجعت؟ لو التحويل تم، ارفع صورة الإيصال.</p>' : '';
@@ -1892,7 +1895,7 @@ ck.addEventListener('click', async e => {
   if (c) { if (await copyText(c.dataset.pcopy)) { c.classList.add('did'); c.querySelector('em').textContent = 'اتنسخ ✓'; setTimeout(() => { c.classList.remove('did'); c.querySelector('em').textContent = 'نسخ'; }, 1800); } else prompt('انسخ:', c.dataset.pcopy); }
   if (open) {
     if (!P.ok) { e.preventDefault(); const l = $('.ps-ok'); l.classList.remove('shake'); void l.offsetWidth; l.classList.add('shake'); return; }
-    P.left = true; copyText(PAY.number);
+    P.left = true; copyText(doneOrder.via === 'ip' && PAY.ipLink ? String(doneOrder.send) : PAY.number);
   }
   if (p === '1' || p === '2') goPs(+p);
   if (p === '3') setTimeout(() => goPs(3), 400);
