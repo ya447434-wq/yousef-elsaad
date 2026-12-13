@@ -1858,7 +1858,7 @@ function renderPay() {
     cash: 'الجهاز يوصلك لأي محافظة وتدفع تمنه للمندوب. ولو هتستلم من الفرع، مفيش شحن.',
     app: wApp === 'other' ? 'مش لاقي أبلكيشنك؟ اكتب اسمه في الطلب، وأكّد مع يوسف على واتساب إنه متاح قبل ما تيجي الفرع.' : `هات موبايلك وعليه حسابك على ${appName(wApp)}، وتعالى الفرع: ${PAY.office.join('، ')}. تجرّب الجهاز وتعرف القسط النهائي قبل ما توافق.`,
     bank: `تعالى بكارتك الفرع: ${PAY.office.join('، ')}. الكارت بيتحط على الماكينة قدامك، ومحدش بيطلب رقمه.`,
-  }[wPay] || (wPay === 'ip' ? 'الزرار بيفتح إنستا باي على حساب يوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته.' : `الزرار بيفتح أنا فودافون، ورقم يوسف بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته. العمولة ${PAY.vfFee} جنيه على كل 1,000.`);
+  }[wPay] || (wPay === 'ip' ? 'الزرار بيفتح إنستا باي على حساب يوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته.' : `${VF_IOS ? "الزرار بيوديك لصفحة أنا فودافون، دوس «فتح»" : "الزرار بيفتح أنا فودافون"}، ورقم يوسف بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته. العمولة ${PAY.vfFee} جنيه على كل 1,000.`);
   $('#paySafe').textContent = now ? 'بتدفع من الأبلكيشن بتاعك، ومفيش بيانات بتتكتب هنا' : 'مش هتدفع حاجة قبل ما يوسف يأكدلك الجهاز';
   $('#payGo').textContent = { cash: 'اطلب وادفع عند الاستلام', app: `احجز ميعاد التقسيط في الفرع`, bank: 'احجز ميعاد التقسيط في الفرع' }[wPay] || `${IS_PHONE ? 'افتح' : 'ادفع'} ${IS_PHONE ? APP[wPay] : WALLET[wPay]}${IS_PHONE ? ' وادفع' : ''}`;
   $('#payGo').href = now && IS_PHONE ? appUrl(wPay) : '#pay';
@@ -1894,7 +1894,8 @@ const VF_STORE = { ios: 'https://apps.apple.com/eg/app/ana-vodafone/id437564823'
 /* اللينكات دي مربوطة رسمي بالأبلكيشنات (ملفات apple-app-site-association و assetlinks، اتراجعت 13-12-2026) */
 const appUrl = via => via === 'ip' ? PAY.ipLink
   : IS_ANDROID ? `intent://eshop.vodafone.com.eg/#Intent;scheme=https;package=com.emeint.android.myservices;S.browser_fallback_url=${encodeURIComponent(VF_STORE.android)};end`
-  : 'https://mobile.vodafone.com.eg/anavodafone';
+  : VF_STORE.ios; // لينك mobile.vodafone.com.eg/anavodafone مافتحش على آيفون يوسف وبيطلع صفحة خطأ (13-12)
+const VF_IOS = IS_PHONE && !IS_ANDROID ? 'هتظهرلك صفحة أنا فودافون، دوس «فتح». ' : '';
 const P = { at: 1, left: false, form: false };
 async function copyText(v) { try { await navigator.clipboard.writeText(v); return true; } catch { return false; } }
 const shipChips = (on, attr) => `<div class="seg2">${[['home', `توصيل (+${POLICY.shipFee})`], ['branch', 'استلام من الفرع']].map(([v, t]) => `<button type="button" ${attr}="${v}" ${press(on === v)}>${t}</button>`).join('')}</div>`;
@@ -1924,7 +1925,7 @@ function payView(t) {
   const amt = t.send.toLocaleString('en'), ip = t.via === 'ip', items = t.full ? oItems() : [];
   const row = (k, show, v) => `<button type="button" class="ps-row" data-pcopy="${v}"><span>${k}</span><b class="ltr">${show}</b><em>نسخ</em></button>`;
   const rows = `<div class="ps-rows">${ip ? row('العنوان', `<small>${PAY.ipa}</small>`, PAY.ipa) : ''}${row('الرقم', '0106 264 7185', PAY.number)}${row('المبلغ', amt, t.send)}</div>`;
-  const how = ip ? 'هيفتح على حساب يوسف. الصق المبلغ وأكّد.' : 'اختار فودافون كاش، وتحويل فلوس. الصق الرقم واكتب المبلغ.';
+  const how = ip ? 'هيفتح على حساب يوسف. الصق المبلغ وأكّد.' : VF_IOS + 'اختار فودافون كاش، وتحويل فلوس. الصق الرقم واكتب المبلغ.';
   const ask = items.length ? `<a class="linkb ps-ask" target="_blank" rel="noopener" href="${esc(waLink(`أهلاً يا يوسف، ${items.map(d => d.name).join(' و ')} متاح؟ عايز أدفع ${WALLET[t.via]}.`))}">عايز تتأكد إن الجهاز متاح الأول؟ اسأل يوسف</a>` : '';
   const one = `${items.length ? shipChips(O.ship, 'data-pship') : ''}
     ${IS_PHONE ? `${walletBtn('id="psOpen"', t.via, 'btn ps-go')}<p class="ps-how">${how}</p>
