@@ -1,7 +1,7 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
-   آخر تحديث: 13-12-2026 */
-window.DEVICES_UPDATED = '13 ديسمبر 2026، الساعة 4:05 ص';
+   آخر تحديث: 19-12-2026 */
+window.DEVICES_UPDATED = '19 ديسمبر 2026، الساعة 3:42 م';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
@@ -35,9 +35,9 @@ window.DEVICES = [
     desc:'ZBook Fury بكارت T1200 وشاشة تاتش.' },
   { id:'mbp2018', brand:'Apple', name:'MacBook Pro 15" 2018', cpu:'Core i9 (Gen 8)', ram:'32GB', storage:'512GB SSD', gpu:'Radeon Pro 4GB', screen:'15.4" Retina', touch:false, price:33000, use:['mac','design'], tag:'ماك',
     desc:'MacBook Pro موديل A1990 بمعالج i9 و32GB رام. مناسب للمونتاج والتصميم على الماك. ملحوظة: برامج زي Revit وSolidWorks مابتشتغلش على الماك.' },
-  { id:'surface4', brand:'Microsoft', name:'Surface Laptop 4', cpu:'Core i5-1145G7', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'13.5" Touch', touch:true, price:15500, use:['work'], tag:'أسود · تاتش',
+  { id:'surface4', brand:'Microsoft', name:'Surface Laptop 4', cpu:'Core i5-1145G7', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'13.5" Touch', touch:true, price:16500, use:['work'], tag:'أسود · تاتش',
     desc:'لون أسود. شاشة تاتش بجودة عالية وتصميم أنيق وخفيف. الرامات مش بتتزود.' },
-  { id:'surface3', brand:'Microsoft', name:'Surface Laptop 3', cpu:'Core i7-1065G7', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Plus', screen:'13.5" Touch', touch:true, price:19500, use:['work','dev'], tag:'أسود · تاتش',
+  { id:'surface3', brand:'Microsoft', name:'Surface Laptop 3', cpu:'Core i7-1065G7', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Plus', screen:'13.5" Touch', touch:true, price:21500, use:['work','dev'], tag:'أسود · تاتش',
     desc:'لون أسود. i7 و16GB رام بشاشة تاتش. خفيف وأنيق.' },
   { id:'surface3i5', brand:'Microsoft', name:'Surface Laptop 3', cpu:'Core i5-1035G7', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Plus', screen:'13.5" Touch', touch:true, price:14000, use:['work'], tag:'تاتش',
     desc:'شاشة تاتش بجودة عالية وتصميم أنيق وخفيف، مناسب للشغل والدراسة. الرامات ثابتة ومش بتتزود.' },
@@ -45,9 +45,21 @@ window.DEVICES = [
     desc:'جهاز بيزنس من Dell بسعر كويس للشغل والدراسة. الرامات Onboard ومش بتتزود.' },
   { id:'lat7430', brand:'Dell', name:'Dell Latitude 7430', cpu:'Core i7-1265U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" FHD', touch:false, price:19800, use:['work','dev'], tag:'الجيل 12',
     desc:'معالج Intel الجيل الثاني عشر و16GB رام.' },
-  { id:'lat5511', brand:'Dell', name:'Dell Latitude 5511', cpu:'Core i7-10850H', ram:'16GB DDR4', storage:'256GB SSD', gpu:'Intel', screen:'15" Touch', touch:true, price:21500, use:['work','dev'], tag:'شاشة كبيرة تاتش',
+  { id:'lat5511', brand:'Dell', name:'Dell Latitude 5511', cpu:'Core i7-10850H', ram:'16GB DDR4', storage:'256GB SSD', gpu:'NVIDIA MX250 2GB', screen:'15" Touch', touch:true, price:23000, use:['work','dev'], tag:'شاشة كبيرة تاتش',
     desc:'شاشة تاتش كبيرة 15 بوصة، ومعالج i7-10850H، و16GB رام. مناسب للشغل والبرمجة.' },
   { id:'x1c6', brand:'Lenovo', name:'Lenovo ThinkPad X1 Carbon Gen 6', cpu:'Core i7-8650U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel', screen:'14"', touch:false, price:14900, use:['work','dev'], tag:'16GB رام',
     desc:'لابتوب بيزنس 14 بوصة بمعالج i7 و16GB رام. الرامات ثابتة ومش بتتزود.' },
+  { id:'eb840g9', brand:'HP', name:'HP EliteBook 840 G9', cpu:'Core i5-1245U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14"', touch:false, price:22000, use:['work'], tag:'الجيل 12', photo:false,
+    desc:'جهاز بيزنس 14 بوصة بمعالج Intel الجيل الثاني عشر ورامات DDR5. مناسب للشغل والدراسة.' },
+  { id:'eb840g9t', brand:'HP', name:'HP EliteBook 840 G9 Touch', cpu:'Core i5-1245U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" Touch', touch:true, price:24000, use:['work'], tag:'تاتش', photo:false,
+    desc:'نفس الـ 840 G9 بمعالج i5، بشاشة تاتش.' },
+  { id:'eb840g9i7', brand:'HP', name:'HP EliteBook 840 G9', cpu:'Core i7-1265U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14"', touch:false, price:24500, use:['work','dev'], tag:'الجيل 12', photo:false,
+    desc:'الـ 840 G9 بمعالج i7 الجيل الثاني عشر ورامات DDR5. مناسب للشغل والبرمجة.' },
+  { id:'pb435g8', brand:'HP', name:'HP ProBook 435 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'13"', touch:false, price:18500, use:['work','dev'], tag:'Ryzen 7', photo:false,
+    desc:'معالج Ryzen 7 في جهاز صغير 13 بوصة. سهل في الشيل، ومناسب للشغل والدراسة والبرمجة.' },
+  { id:'pb445g9', brand:'HP', name:'HP ProBook 445 G9', cpu:'Ryzen 5', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'', touch:false, price:15500, use:['work'], tag:'شغل ودراسة', photo:false,
+    desc:'جهاز عملي بمعالج Ryzen 5 للشغل المكتبي والدراسة.' },
+  { id:'cb3380', brand:'Dell', name:'Dell Chromebook 13 3380', cpu:'Celeron 3855U', ram:'', storage:'', gpu:'Intel', screen:'13"', touch:false, price:2500, use:['work'], tag:'Chromebook', photo:false,
+    desc:'Chromebook للتصفح والاستخدام الخفيف جدًا. بيشتغل بنظام ChromeOS مش ويندوز، فبرامج الويندوز مش بتشتغل عليه. اسأل يوسف عن الرامات والتخزين قبل الشراء.' },
 ];
 
