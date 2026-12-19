@@ -10,12 +10,15 @@
 <meta property="og:description" content="لاب توب استيراد ألماني فرز أول بضمان مكتوب. اختار جهازك على قد شغلك وميزانيتك.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:image" content="https://elsaad.pages.dev/images/yousef.png">
+<meta property="og:image" content="https://elsaad.pages.dev/images/yousef-share.jpg">
 <meta property="og:url" content="https://elsaad.pages.dev/">
 <meta property="og:site_name" content="YOUSEF ELSAAD | يوسف السعد">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow">
 <meta name="keywords" content="يوسف السعد, السعد للابتوبات, لاب توب استيراد, لاب توب مستورد, لابتوب ألماني, HP EliteBook, ZBook, MacBook Pro, Surface, Dell Latitude, مدينة نصر, لاب توب بضمان">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="images/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="canonical" href="https://elsaad.pages.dev/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -720,13 +723,6 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 .pk-t small{font-size:13px;line-height:1.7;color:var(--ink2);overflow-wrap:anywhere}.pk-t small.w{color:#8a5a00}
 @media(max-width:480px){.pk{gap:10px;padding:10px;align-items:flex-start}.pk img,.pk .ph{width:84px;height:64px}}
 #quiz .modal-box{display:block}
-#mVid{margin:14px 0}#mVid[hidden]{display:none}
-.vid-b{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font:inherit;color:inherit;text-align:start;cursor:pointer}
-.vid-b:hover{border-color:var(--blue)}
-.vid-b i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:14px}
-.vid-b span{display:grid;gap:1px}.vid-b b{font-size:15px}.vid-b small,.vid-n{font-size:12.5px;color:var(--ink2)}
-#mVid iframe{display:block;width:300px;max-width:100%;height:533px;margin:0 auto 8px;border:0;border-radius:16px;background:#000}
-.vid-n{display:block;text-align:center;line-height:1.7}.vid-n a{color:var(--blue)}
 .m-addr{margin:0 0 12px;font-size:14.5px;line-height:1.8;color:var(--ink2)}.m-go{display:flex;gap:8px;flex-wrap:wrap}.b-main span{display:block;line-height:1.9}.b-main .btn{margin-top:14px}
 </style>
 </head>
@@ -883,7 +879,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 <section class="about" id="about">
   <div class="wrap">
     <div class="about-card reveal">
-      <div class="about-pic"><img src="images/yousef.png" alt="يوسف السعد" width="900" height="900" loading="lazy"><div class="tag"><b class="latin">YOUSEF ELSAAD</b><span>صاحب الشركة</span></div></div>
+      <div class="about-pic"><img src="images/yousef.webp" alt="يوسف السعد" width="900" height="900" loading="lazy"><div class="tag"><b class="latin">YOUSEF ELSAAD</b><span>صاحب الشركة</span></div></div>
       <div class="about-copy">
         <div class="kicker">مين يوسف السعد؟</div>
         <h2>أنا اللي هرد عليك.<br>مش بوت.</h2>
@@ -973,7 +969,6 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
       <h3 id="mName"></h3>
       <div class="price" id="mPrice"></div>
       <p id="mDesc"></p>
-      <div id="mVid" hidden></div>
       <div class="m-specs" id="mSpecs"></div>
       <div class="m-box"><h4>🚚 يوصلك لحد فين؟</h4><select id="mGov" aria-label="المحافظة"></select><p class="out" id="mShip"></p></div>
       <div class="m-box"><h4>📍 عاين الجهاز في مدينة نصر قبل ما تدفع</h4><p class="m-addr">82 شارع مصطفى النحاس، المنطقة السادسة، مدينة نصر، القاهرة</p><div class="m-go"><a class="btn blue sm" id="mBook" target="_blank" rel="noopener">احجز معاينة</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=82+%D8%B4%D8%A7%D8%B1%D8%B9+%D9%85%D8%B5%D8%B7%D9%81%D9%89+%D8%A7%D9%84%D9%86%D8%AD%D8%A7%D8%B3+%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D9%86%D8%B5%D8%B1+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">افتح الخريطة</a></div></div>
@@ -1117,20 +1112,6 @@ $('#brandChips').innerHTML = ['all', ...new Set(LIST.map(d => d.brand))].map(b =
 $$('.chip').forEach(b => b.addEventListener('click', () => { brand = b.dataset.b; $$('.chip').forEach(x => x.classList.toggle('active', x === b)); render(); }));
 
 /* البحث (19-12): بيفهم العربي، والأخطاء الصغيرة، والرامات، والجيل، والميزانية، والاستخدام */
-/* فيديو يوسف للجهاز (19-12): من ريلز بروفايل الفيس alsaad.laptops (8 آلاف متابع) بس، بطلب يوسف. بيتحمّل بعد الضغطة بس.
-   علشان تضيف فيديو جديد: id الجهاز من devices.js : 'رقم الريل'. حط بس فيديو مواصفاته زي اللي في الموقع. */
-const VIDEOS = {
-  eb845g9r5: '2184174735802825',
-  eb645g10: '1839296423945224',
-  eb850g8: '1181743161030776',
-  eb840g8: '1675156231320981',
-  zb14u: '1703916494850089',
-  zbfirefly1tb: '4162568050544913',
-  zbfury: '1361071396052971',
-  surface4: '1904487894075484',
-  surface3: '1568801208757852',
-  pb435g8: '2381825795907853',
-};
 const FIND = (() => {
   const norm = s => String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ڤ/g, 'ف').replace(/پ/g, 'ب')
     .replace(/(\d)[,،٬](?=\d{3}(?!\d))/g, '$1').replace(/["”″]|\binch(es)?\b/g, ' بوصه ').replace(/(\d)\.(\d)/g, '$1·$2').replace(/[^a-z0-9\u0621-\u064a·]+/g, ' ').replace(/·/g, '.').replace(/(\d)([\u0621-\u064a])/g, '$1 $2').replace(/([\u0621-\u064a])(\d)/g, '$1 $2').trim();
@@ -1239,7 +1220,7 @@ function render() {
       <div class="body">
         <h3>${esc(d.name)}</h3>
         <p class="for">${esc(d.use.map(u => USE[u]).join(' · '))}</p>
-        <div class="perks"><span>🚚 توصيل لكل مصر</span><span>💵 الدفع عند الاستلام</span><span>💳 تقسيط من الفرع</span>${VIDEOS[d.id] ? '<span>🎬 فيديو للجهاز</span>' : ''}</div>
+        <div class="perks"><span>🚚 توصيل لكل مصر</span><span>💵 الدفع عند الاستلام</span><span>💳 تقسيط من الفرع</span></div>
         <ul class="spec-list">${specs(d).slice(0, 4).map(([k, v]) => `<li><span>${k}</span><span>${esc(v)}</span></li>`).join('')}</ul>
         <div class="foot"><span class="price">${money(d.price)}</span><span class="acts"><button type="button" class="btn line sm${bag.includes(d.id) ? ' in' : ''}" data-bag="${esc(d.id)}">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button><span class="btn blue sm">التفاصيل</span></span></div>
       </div>
@@ -1715,7 +1696,6 @@ modal.addEventListener('click', e => { if (e.target === modal) clearD(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') clearD(); });
 
 function updateExtras(d) {
-  if ($('#mVid').dataset.id !== d.id || !$('#mVid').innerHTML) { $('#mVid').dataset.id = d.id; showVid(d); }
   $('#mBook').href = waLink(`أهلاً يا يوسف، عايز أحجز معاينة لجهاز ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) في فرع مدينة نصر. إمتى ينفع آجي؟`);
   $('#mAlert').href = waLink(`أهلاً، بلّغني لو سعر ${d.name} (${d.price.toLocaleString('en')} جنيه) نزل أو جه منه عرض.`);
   const sim = LIST.filter(x => x.id !== d.id && x.use.some(u => d.use.includes(u)) && Math.abs(x.price - d.price) <= d.price * 0.3)
@@ -1740,19 +1720,6 @@ function renderRecent() {
   $$('#recentRow [data-go]').forEach(b => b.addEventListener('click', () => openProduct(b.dataset.go)));
 }
 renderRecent();
-
-function showVid(d) {
-  const box = $('#mVid'), v = VIDEOS[d.id];
-  box.hidden = !v; box.innerHTML = '';
-  if (!v) return;
-  const url = `https://www.facebook.com/reel/${v}`;
-  box.innerHTML = `<button type="button" class="vid-b"><i aria-hidden="true">▶</i><span><b>شوف فيديو يوسف للجهاز</b><small>من صفحتنا على فيسبوك</small></span></button>`;
-  box.firstChild.addEventListener('click', () => {
-    box.innerHTML = `<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=300&height=533&autoplay=true" title="فيديو ${esc(d.name)}" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe><small class="vid-n">الفيديو لنفس الموديل، والسعر والمواصفات زي المكتوب هنا.<br><a href="${url}" target="_blank" rel="noopener">الفيديو مااشتغلش؟ افتحه على فيسبوك</a></small>`;
-  });
-}
-/* قفل الجهاز بأي طريقة بيوقف الفيديو */
-new MutationObserver(() => { if (!modal.classList.contains('open')) $('#mVid').innerHTML = ''; }).observe(modal, { attributes: true, attributeFilter: ['class'] });
 
 /* عدّاد ضغطات واتساب والاتصال: اليوم والجهاز ومكان الزرار بس، من غير اسم ولا رقم ولا نص الرسالة */
 const specOf = d => `${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')})`;
