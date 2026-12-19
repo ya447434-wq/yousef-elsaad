@@ -725,7 +725,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 .vid-b:hover{border-color:var(--blue)}
 .vid-b i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:14px}
 .vid-b span{display:grid;gap:1px}.vid-b b{font-size:15px}.vid-b small,.vid-n{font-size:12.5px;color:var(--ink2)}
-#mVid iframe{display:block;width:100%;max-width:300px;aspect-ratio:9/16;max-height:72vh;margin:0 auto 8px;border:0;border-radius:16px;background:#000}
+#mVid iframe{display:block;width:300px;max-width:100%;height:533px;margin:0 auto 8px;border:0;border-radius:16px;background:#000}
 .vid-n{display:block;text-align:center;line-height:1.7}.vid-n a{color:var(--blue)}
 </style>
 </head>
@@ -1116,17 +1116,13 @@ $('#brandChips').innerHTML = ['all', ...new Set(LIST.map(d => d.brand))].map(b =
 $$('.chip').forEach(b => b.addEventListener('click', () => { brand = b.dataset.b; $$('.chip').forEach(x => x.classList.toggle('active', x === b)); render(); }));
 
 /* البحث (19-12): بيفهم العربي، والأخطاء الصغيرة، والرامات، والجيل، والميزانية، والاستخدام */
-/* فيديو يوسف للجهاز (19-12): من قناة يوتيوب بتاعته. بيتحمّل بعد الضغطة بس.
-   علشان تضيف فيديو جديد: id الجهاز من devices.js : [كود الفيديو, المدة بالثانية]. حط بس فيديو مواصفاته زي اللي في الموقع. */
+/* فيديو يوسف للجهاز (19-12): من ريلز بروفايل الفيس alsaad.laptops (8 آلاف متابع) بس، بطلب يوسف. بيتحمّل بعد الضغطة بس.
+   علشان تضيف فيديو جديد: id الجهاز من devices.js : 'رقم الريل'. حط بس فيديو مواصفاته زي اللي في الموقع. */
 const VIDEOS = {
-  eb845g9r5: ['mjjzuoYW_cI', 58],
-  eb645g10: ['Nzn4zqvri_Y', 58],
-  eb850g8: ['_W5NF9bX1Ow', 28],
-  eb840g8: ['e-PgmRidiBA', 26],
-  zb14u: ['Nkomip0WwjI', 77],
-  zbfirefly1tb: ['9sAB9ytiYbs', 44],
-  zbfury: ['5plDYDXWCBA', 45],
-  surface4: ['KUl8I5cGePs', 45],
+  eb845g9r5: '1922981545779958',
+  zbfirefly1tb: '4162568050544913',
+  zbfury: '1361071396052971',
+  surface4: '1904487894075484',
 };
 const FIND = (() => {
   const norm = s => String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ڤ/g, 'ف').replace(/پ/g, 'ب')
@@ -1744,10 +1740,10 @@ function showVid(d) {
   const box = $('#mVid'), v = VIDEOS[d.id];
   box.hidden = !v; box.innerHTML = '';
   if (!v) return;
-  const len = v[1] < 60 ? `${v[1]} ثانية` : `${Math.floor(v[1] / 60)}:${String(v[1] % 60).padStart(2, '0')} دقيقة`;
-  box.innerHTML = `<button type="button" class="vid-b"><i aria-hidden="true">▶</i><span><b>شوف فيديو يوسف للجهاز</b><small>${len}</small></span></button>`;
+  const url = `https://www.facebook.com/reel/${v}`;
+  box.innerHTML = `<button type="button" class="vid-b"><i aria-hidden="true">▶</i><span><b>شوف فيديو يوسف للجهاز</b><small>من صفحتنا على فيسبوك</small></span></button>`;
   box.firstChild.addEventListener('click', () => {
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1&playsinline=1&rel=0&hl=ar" title="فيديو ${esc(d.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><small class="vid-n">الفيديو لنفس الموديل، والسعر والمواصفات زي المكتوب هنا. <a href="https://www.youtube.com/shorts/${v[0]}" target="_blank" rel="noopener">افتحه على يوتيوب</a></small>`;
+    box.innerHTML = `<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=300&height=533&autoplay=true" title="فيديو ${esc(d.name)}" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe><small class="vid-n">الفيديو لنفس الموديل، والسعر والمواصفات زي المكتوب هنا.<br><a href="${url}" target="_blank" rel="noopener">الفيديو مااشتغلش؟ افتحه على فيسبوك</a></small>`;
   });
 }
 /* قفل الجهاز بأي طريقة بيوقف الفيديو */
