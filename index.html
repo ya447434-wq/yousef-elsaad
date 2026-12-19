@@ -1173,6 +1173,33 @@ $('#mClose').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
+/* زرار الرجوع: أي شباك مفتوح بياخد خطوة واحدة في تاريخ المتصفح، والرجوع يقفله بدل ما يخرج من الموقع */
+let laid = !!history.state?.lay, leaving = false;
+const isOpen = s => !!$(s)?.classList.contains('open');
+const anyOpen = () => isOpen('#modal') || isOpen('#drawer') || isOpen('#quiz') || !!picked;
+function layOpen() {
+  if (laid || leaving) return;
+  history.scrollRestoration = 'manual'; history.pushState({ lay: 1 }, ''); laid = true;
+}
+/* اتفتح أو اتقفل من أي زرار في الصفحة */
+function laySync() {
+  if (anyOpen()) layOpen();
+  else if (laid && !leaving) { leaving = true; history.back(); }
+}
+function layPop(e) {
+  if (leaving || laid) {
+    const mine = leaving; leaving = laid = false; history.scrollRestoration = 'auto';
+    if (!mine) { if (isOpen('#drawer')) closeBag(); else if (isOpen('#quiz')) closeQuiz(); else if (isOpen('#modal')) closeModal(); else closePick(); }
+    clearD(); if (anyOpen()) layOpen();
+  } else if (e.state?.lay) { /* زرار "للأمام": يفتح نفس الجهاز تاني */
+    laid = true; const id = new URLSearchParams(location.search).get('d'); if (id) openProduct(id);
+  }
+}
+addEventListener('DOMContentLoaded', () => {
+  const mo = new MutationObserver(laySync);
+  ['#modal', '#drawer', '#quiz', '#railWrap'].forEach(s => { const el = $(s); if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+});
+
 function turntable(stage, frames, { auto = true } = {}) {
   stage.innerHTML = frames.map(src => `<img src="${esc(src)}" alt="" draggable="false">`).join('') + (auto ? '<div class="spin-hint">⟷ اسحب علشان تلف الجهاز</div>' : '');
   const imgs = [...stage.querySelectorAll('img')]; let i = 0, timer = null, single = null;
@@ -1526,15 +1553,15 @@ const _open = openProduct;
 openProduct = function (id) {
   _open(id);
   const d = LIST.find(x => x.id === id); if (!d) return;
-  try { const u = new URL(location.href); u.searchParams.set('d', id); history.replaceState(null, '', u); } catch {}
+  layOpen(); try { const u = new URL(location.href); u.searchParams.set('d', id); history.replaceState(history.state, '', u); } catch {}
   /* شفتهم قريب */
   recent = [id, ...recent.filter(x => x !== id)].slice(0, 8); store.set('ye_recent', recent); renderRecent();
   /* معاينة + تنبيه السعر + أجهزة شبهه */
   updateExtras(d);
 };
 const _close = closeModal;
-closeModal = function () { _close(); try { const u = new URL(location.href); u.searchParams.delete('d'); history.replaceState(null, '', u); } catch {} };
-const clearD = () => { try { const u = new URL(location.href); u.searchParams.delete('d'); history.replaceState(null, '', u); } catch {} };
+closeModal = function () { _close(); try { const u = new URL(location.href); u.searchParams.delete('d'); history.replaceState(history.state, '', u); } catch {} };
+const clearD = () => { try { const u = new URL(location.href); u.searchParams.delete('d'); history.replaceState(history.state, '', u); } catch {} };
 $('#mClose').addEventListener('click', clearD);
 modal.addEventListener('click', e => { if (e.target === modal) clearD(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') clearD(); });
@@ -1785,7 +1812,7 @@ function checkStep(who = O.step === 1) {
   }
   return !Object.keys(e).length;
 }
-function showCk() { if (ck.open) return; ck.showModal(); document.body.style.overflow = 'hidden'; history.pushState({ ck: 1 }, ''); $('#ckBody').focus(); }
+function showCk() { if (ck.open) return; ck.showModal(); document.body.style.overflow = 'hidden'; history[laid ? 'replaceState' : 'pushState']({ ck: 1 }, ''); laid = false; $('#ckBody').focus(); }
 function openCk(ids, pre = {}) {
   ids = ids.filter(id => LIST.some(d => d.id === id)); if (!ids.length) return;
   if (modal.classList.contains('open')) closeModal();
@@ -1796,11 +1823,11 @@ function openCk(ids, pre = {}) {
 /* زرار الرجوع في الموبايل بيرجّع خطوة، مش بيخرج العميل من الموقع */
 let quitting = false;
 const closeCk = () => { if (ck.open) { quitting = true; history.back(); } };
-addEventListener('popstate', () => {
-  if (!ck.open) return;
+addEventListener('popstate', e => {
+  if (!ck.open) return layPop(e);
   if (!quitting && (O.step === 2 || O.step === 3)) { O.step--; O.err = {}; renderCk(); history.pushState({ ck: 1 }, ''); return; }
   if (!quitting && O.step === 5 && (P.at > 1 || doneOrder.from)) { if (P.at > 1) { P.at--; P.left = false; } else O.step = doneOrder.from; renderCk(); history.pushState({ ck: 1 }, ''); return; }
-  quitting = false; ck.close();
+  quitting = false; ck.close(); clearD(); history.scrollRestoration = 'auto';
 });
 ck.addEventListener('close', () => { document.body.style.overflow = ''; });
 ck.addEventListener('cancel', e => { e.preventDefault(); closeCk(); });
