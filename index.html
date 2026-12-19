@@ -709,6 +709,17 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
   #modal .m-pic .cap{position:static;flex:none}
 }
 .fnote{margin:0 0 16px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-size:14px;line-height:1.8}.fnote[hidden]{display:none}
+#qTitle{padding-inline-end:44px}
+.picks{display:grid;gap:10px}
+.pk{display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s}
+.pk:hover,.pk.best{border-color:var(--blue)}
+.pk img,.pk .ph{width:112px;height:84px;object-fit:contain;flex:none}
+.pk-t{display:grid;gap:3px;min-width:0;flex:1}
+.pk-t em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--blue)}
+.pk-t b{font-size:15px;line-height:1.4}.pk-t strong{font-size:15px}
+.pk-t small{font-size:13px;line-height:1.7;color:var(--ink2);overflow-wrap:anywhere}.pk-t small.w{color:#8a5a00}
+@media(max-width:480px){.pk{gap:10px;padding:10px;align-items:flex-start}.pk img,.pk .ph{width:84px;height:64px}}
+#quiz .modal-box{display:block}
 </style>
 </head>
 <body class="no-js">
@@ -787,7 +798,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 <section class="shop" id="shop">
   <div class="wrap">
     <div class="sec-head reveal"><h2>الأجهزة المتاحة.</h2><p>كل الأسعار بالجنيه المصري ومحدّثة يوم <b id="priceDate"></b>. كل الأجهزة دي متاحة. كلمنا على واتساب قبل ما تيجي الفرع.</p></div>
-    <div class="finder-cta reveal"><div><b>مش عارف تختار؟</b><small>جاوب على سؤالين، ونرشّحلك أنسب 3 أجهزة لاستخدامك وميزانيتك.</small></div><button type="button" class="btn" id="finderOpen">ساعدني أختار ←</button></div>
+    <div class="finder-cta reveal"><div><b>مش عارف تختار؟</b><small>جاوب على سؤالين، ونرشّحلك الأوفر والأنسب والأقوى لاستخدامك وميزانيتك.</small></div><button type="button" class="btn" id="finderOpen">ساعدني أختار ←</button></div>
     <div class="recent" id="recent" hidden><h4>شفتهم قريب</h4><div class="rrow" id="recentRow"></div></div>
     <div class="toolbar">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على جهاز: EliteBook، i7، 16GB، تاتش..." aria-label="دوّر على جهاز"></label>
@@ -1721,12 +1732,53 @@ function quizStep2() {
   $('#qBox').innerHTML = `<div class="qstep">سؤال 2 من 2</div><h3 id="qTitle">ميزانيتك قد إيه؟</h3><p>بالجنيه المصري.</p><div class="qopts">${Q_BUD.map(([v, t]) => `<button type="button" class="qopt" data-b="${v}">${t}</button>`).join('')}</div>`;
   $$('#qBox [data-b]').forEach(b => b.addEventListener('click', () => quizResult(Number(b.dataset.b), b.textContent)));
 }
+/* ترشيح "ساعدني أختار" (19-12): الأوفر والأنسب والأقوى، والسبب من مواصفات الجهاز نفسه */
+const ADVISE = (() => {
+  const ram = d => parseInt(d.ram) || 0, ssd = d => (parseInt(d.storage) || 0) * (/tb/i.test(d.storage) ? 1024 : 1), n = x => x.toLocaleString('en');
+  const cpu = d => { // ترتيب تقريبي: الفئة + الجيل + نوع المعالج
+    const c = d.cpu, tier = /i9/.test(c) ? 3.5 : /(i7|Ryzen 7)/.test(c) ? 3 : /(i5|Ryzen 5)/.test(c) ? 2 : /(i3|Ryzen 3)/.test(c) ? 1 : 0; let g = 0;
+    const a = /i\d-(\d{4,5})/.exec(c), b = /gen (\d+)/i.exec(c), z = /Ryzen.*?(\d)\d{3}/.exec(c);
+    if (z) g = { 4: 2, 5: 3, 6: 3.5, 7: 3 }[z[1]] || 2; else if (/Ryzen/.test(c)) g = 2;
+    else { const k = b ? +b[1] : a ? +(a[1].length === 5 || a[1][0] === '1' ? a[1].slice(0, 2) : a[1][0]) : 0; g = k >= 12 ? 3 : k === 11 ? 2 : k === 10 ? 1 : k === 8 ? .5 : 0; }
+    return tier ? tier + g + (/\d{4,5}H/.test(c) ? 1 : 0) - (/12\d0U/.test(c) ? 1 : 0) : 0;
+  };
+  const gpu = d => /A2000/.test(d.gpu) ? 6 : /T1200/.test(d.gpu) ? 4.5 : /T500/.test(d.gpu) ? 3 : /Pro 4GB/.test(d.gpu) ? 2 : /MX250/.test(d.gpu) ? 1.5 : /6[68]0M/.test(d.gpu) ? 1 : 0;
+  const own = d => /nvidia|pro 4gb/i.test(d.gpu), mac = d => d.brand === 'Apple', chrome = d => /chromebook/i.test(d.name);
+  const power = (d, use) => cpu(d) + ({ 8: 0, 16: 2.5, 32: 3.5 }[ram(d)] || 0) + (ssd(d) >= 1024 ? 1.5 : ssd(d) >= 512 ? 1 : ssd(d) >= 256 ? 0 : -1.5) + gpu(d) * (use === 'design' ? 1.5 : .3);
+  const gain = (d, b) => { // اللي بيزيد في d عن b
+    const o = [];
+    if (cpu(d) > cpu(b) && !(/gen/i.test(d.cpu + b.cpu) && cpu(d) - cpu(b) <= 1)) o.push(`معالج ${d.cpu} بدل ${b.cpu}`);
+    if (ram(d) > ram(b)) o.push(`رام ${ram(d)}GB بدل ${ram(b)}GB`);
+    if (ssd(d) > ssd(b)) o.push(`تخزين ${d.storage.replace(' SSD', '')} بدل ${b.storage.replace(' SSD', '')}`);
+    if (own(d) && gpu(d) > gpu(b)) o.push(own(b) ? `كارت ${d.gpu} بدل ${b.gpu}` : `كارت شاشة منفصل ${d.gpu}`);
+    else if (gpu(d) === 1 && !gpu(b)) o.push(`كارت ${d.gpu} أقوى من المدمج العادي`);
+    if (d.touch && !b.touch) o.push('شاشة تاتش');
+    return o.slice(0, 3);
+  };
+  const warn = (d, use) => [mac(d) ? (use === 'design' ? 'نظامه ماك، فبرامج زي Revit وSolidWorks مش بتشتغل عليه' : 'نظامه ماك مش ويندوز') : '', /ثابت/.test(d.ram) ? 'الرامات مش بتتزود' : '', ssd(d) && ssd(d) < 256 ? `التخزين ${d.storage.replace(' SSD', '')} بس` : '', parseFloat(d.screen) < 12.5 ? `الشاشة صغيرة ${parseFloat(d.screen)} بوصة` : ''].filter(Boolean).join('، و');
+  const sum = d => [d.cpu, ram(d) ? `${ram(d)}GB رام` : '', d.storage, own(d) ? d.gpu : ''].filter(Boolean).join('، ');
+  return (use, bud) => {
+    const ok = LIST.filter(d => !chrome(d) && (use === 'any' || d.use.includes(use))), by = [...ok].sort((a, b) => a.price - b.price || power(b, use) - power(a, use));
+    const pool = by.filter(d => d.price <= bud && (bud < 45000 || d.price > 27000)), out = [], add = (d, tag, why) => out.push({ d, tag, why, warn: warn(d, use) });
+    if (!pool.length) { by.slice(0, 3).forEach(d => add(d, bud < d.price ? `أعلى بـ ${n(d.price - bud)} ج.م` : 'الأقرب', sum(d))); return { over: true, out }; }
+    const low = pool[0], rest = pool.slice(1), top = [...rest].sort((a, b) => power(b, use) - power(a, use) || a.price - b.price)[0], best = top && power(top, use) > power(low, use) ? top : null;
+    add(low, pool.length > 1 ? 'الأوفر' : 'المناسب لميزانيتك', (pool.length > 1 ? 'أقل سعر من الأجهزة اللي تناسبك: ' : 'الجهاز اللي يناسب استخدامك في الميزانية دي: ') + sum(low));
+    if (best) {
+      const pl = power(low, use), span = power(best, use) - pl, money = Math.max(1, best.price - low.price);
+      const mid = rest.filter(d => d !== best && d.price < best.price && gain(d, low).length).map(d => [d, (power(d, use) - pl) / span - .8 * (d.price - low.price) / money]).sort((a, b) => b[1] - a[1] || a[0].price - b[0].price)[0];
+      if (mid) add(mid[0], 'الأنسب', `بزيادة ${n(mid[0].price - low.price)} ج.م عن الأوفر: ${gain(mid[0], low).join('، و')}`);
+      const from = mid ? mid[0] : low, g = gain(best, from);
+      add(best, 'الأقوى', g.length ? `بزيادة ${n(best.price - from.price)} ج.م عن ${mid ? 'الأنسب' : 'الأوفر'}: ${g.join('، و')}` : 'أعلى مواصفات في ميزانيتك: ' + sum(best));
+    }
+    if (out.length < 2) { const up = by.find(d => d.price > bud && power(d, use) > power(low, use)); if (up) add(up, 'لو تقدر تزوّد', `أعلى من ميزانيتك بـ ${n(up.price - bud)} ج.م: ${gain(up, low).join('، و')}`); }
+    return { over: false, out };
+  };
+})();
+const bidi = t => esc(t).replace(/[A-Za-z0-9](?:[A-Za-z0-9 ().,+-]*[A-Za-z0-9)])?/g, m => `<bdi dir="ltr">${m}</bdi>`);
 function quizResult(bud, budText) {
-  const useOk = d => qUse === 'any' || d.use.includes(qUse);
-  let res = LIST.filter(d => useOk(d) && d.price <= bud && (bud < 45000 || d.price > 27000)).sort((a, b) => b.price - a.price).slice(0, 3);
-  const over = !res.length; if (over) res = LIST.filter(useOk).sort((a, b) => a.price - b.price).slice(0, 3);
-  const useText = (Q_USE.find(x => x[0] === qUse) || [])[2];
-  $('#qBox').innerHTML = `<h3 id="qTitle">${over ? 'مفيش جهاز في الميزانية دي، ودول الأقرب' : 'أنسب أجهزة ليك'}</h3><p>${esc(useText)} · ${esc(budText)}. دوس على أي جهاز تشوف تفاصيله.</p><div class="qres"><div class="rrow">${res.map(miniCard).join('')}</div></div>
+  const { over, out } = ADVISE(qUse, bud), useText = (Q_USE.find(x => x[0] === qUse) || [])[2];
+  $('#qBox').innerHTML = `<h3 id="qTitle">${over ? 'مفيش جهاز في الميزانية دي، ودول الأقرب' : out.length > 2 ? 'الأوفر والأنسب والأقوى ليك' : 'ترشيحنا ليك'}</h3><p>${esc(useText)} · ${esc(budText)}. دوس على أي جهاز تشوف تفاصيله.</p>
+    <div class="picks">${out.map(({ d, tag, why, warn }) => `<button type="button" class="pk${tag === 'الأنسب' ? ' best' : ''}" data-go="${esc(d.id)}">${pic(d)}<span class="pk-t"><em>${bidi(tag)}</em><b>${esc(d.name)}</b><strong>${d.price.toLocaleString('en')} ج.م</strong><small>${bidi(why)}.</small>${warn ? `<small class="w">خد بالك: ${bidi(warn)}.</small>` : ''}</span></button>`).join('')}</div>
     <div class="ctas" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`أهلاً يا يوسف، عايز ترشيح لاب توب. استخدامي: ${useText}، وميزانيتي: ${budText}.`)}">اسأل يوسف على واتساب</a><button type="button" class="btn line" id="qAgain">ابدأ من الأول</button></div>`;
   $$('#qBox [data-go]').forEach(b => b.addEventListener('click', () => { closeQuiz(); openProduct(b.dataset.go); }));
   $('#qAgain').addEventListener('click', quizStep1);
