@@ -708,6 +708,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
   #modal .m-pic img{flex:0 1 auto;min-height:0;width:100%;height:auto;object-fit:contain}
   #modal .m-pic .cap{position:static;flex:none}
 }
+.fnote{margin:0 0 16px;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink2);font-size:14px;line-height:1.8}.fnote[hidden]{display:none}
 </style>
 </head>
 <body class="no-js">
@@ -797,6 +798,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
         <span class="count" id="count"></span>
       </div>
     </div>
+    <p class="fnote" id="findNote" role="status" hidden></p>
     <div class="grid" id="grid"></div>
     <p class="note">الصور توضيحية للموديل من الشركات المصنّعة (HP وDell وLenovo وApple وMicrosoft). الجهاز اللي هتستلمه ممكن يختلف في اللون أو الحالة، وبنبعتلك صوره الحقيقية على واتساب قبل الشراء.</p>
   </div>
@@ -1094,13 +1096,108 @@ $$('.cat').forEach(b => b.addEventListener('click', () => { cat = b.dataset.cat;
 $('#brandChips').innerHTML = ['all', ...new Set(LIST.map(d => d.brand))].map(b => `<button type="button" class="chip${b === 'all' ? ' active' : ''}" data-b="${b}">${b === 'all' ? 'كل الماركات' : b === 'Microsoft' ? 'Surface' : b}</button>`).join('');
 $$('.chip').forEach(b => b.addEventListener('click', () => { brand = b.dataset.b; $$('.chip').forEach(x => x.classList.toggle('active', x === b)); render(); }));
 
+/* البحث (19-12): بيفهم العربي، والأخطاء الصغيرة، والرامات، والجيل، والميزانية، والاستخدام */
+const FIND = (() => {
+  const norm = s => String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ڤ/g, 'ف').replace(/پ/g, 'ب')
+    .replace(/(\d)[,،٬](?=\d{3}(?!\d))/g, '$1').replace(/["”″]|\binch(es)?\b/g, ' بوصه ').replace(/(\d)\.(\d)/g, '$1·$2').replace(/[^a-z0-9\u0621-\u064a·]+/g, ' ').replace(/·/g, '.').replace(/(\d)([\u0621-\u064a])/g, '$1 $2').replace(/([\u0621-\u064a])(\d)/g, '$1 $2').trim();
+  const ext = d => /pro 4gb|nvidia/i.test(d.gpu), inch = d => parseFloat(d.screen) || 0;
+  const gen = d => { const a = /gen (\d+)/i.exec(d.cpu); if (a) return +a[1]; const m = /i\d-(\d{4,5})/.exec(d.cpu); return m ? +(m[1].length === 5 || m[1][0] === '1' ? m[1].slice(0, 2) : m[1][0]) : 0; };
+  const flip = d => /360/.test(d.name + d.tag), win = d => d.brand !== 'Apple' && !/chromebook/i.test(d.name);
+  /* كلام من أكتر من كلمة ← كلمة واحدة */
+  const PH = [['لاب توب|لاب توبات|lap top', 'لابتوب'], ['اتش بي|اتش بى|ايتش بي', 'hp'], ['(ايليت|اليت|ايلت|الايت) ?بوك|elite book', 'elitebook'], ['برو ?بوك|pro book', 'probook'], ['(زد|زي|زيد) ?بوك|z book', 'zbook'], ['ماك ?بوك|mac book', 'macbook'], ['كروم ?بوك|chrome book', 'chromebook'], ['(ثينك|سينك|تنك) ?باد|think pad', 'thinkpad'], ['فاير ?فلاي|fire fly', 'firefly'], ['(اكس|x) ?(?:وان|1)(?= |$)', 'x1'], ['اكس ?360|x 360', 'x360'], ['(ايه|اي) ?ام ?دي', 'amd'], ['ان ?فيديا', 'nvidia'],
+    ['(?:كارت|كرت) (?:ال)?(?:شاشه|جرافيك|منفصل|خارجي|نفيديا)(?: (?:منفصل|خارجي))?|فيجا', 'كارتمنفصل'], ['(?:شاشه|شاشته) (?:كبيره|كبير)', 'شاشهكبيره'], ['(?:شاشه|شاشته) (?:صغيره|صغير)', 'شاشهصغيره'], ['2 في 1|2 in 1', 'x360'], ['اوتو ?كاد|auto cad', 'autocad'], ['سوليد ?ورك(?:س)?|solid works?', 'solidworks'], ['3 ?دي|3d(?: ?max)?|3 د', 'ثريدي'], ['فوتو ?شوب|photo shop', 'photoshop'], ['(?:ال)?حادي عشر', '11'], ['(?:ال)?ثاني عشر|(?:ال)?تاني عشر', '12'], ['(?:ال)?عاشر', '10'], ['(?:ال)?ثامن|(?:ال)?تامن', '8'], ['جي (\\d+)', 'g$1'], ['\\bg (\\d+)', 'g$1']]
+    .map(([a, b]) => [new RegExp('(^| )(?:ال|لل|ب|و)?(?:' + a + ')(?= |$)', 'g'), b]);
+  const NAME = { hp:'hp', ديل:'dell', لينوفو:'lenovo', كاربون:'carbon', فيوري:'fury', فوري:'fury', لاتيتيود:'latitude', لاتيتود:'latitude', لاتتيود:'latitude', سيرفس:'surface', سيرفيس:'surface', سرفس:'surface', ابل:'apple', ماك:'macbook', mac:'macbook', مايكروسوفت:'microsoft', كروم:'chromebook', فورتس:'fortis', برو:'pro', ايليت:'elitebook', اليت:'elitebook', زد:'zbook', ثينك:'thinkpad', اتش:'hp' };
+  const work = d => d.use.includes('work'), dev = d => d.use.includes('dev'), design = d => d.use.includes('design');
+  const GAME = 'مفيش عندنا أجهزة جيمنج مخصوص. دي الأجهزة اللي بكارت شاشة منفصل، واسأل يوسف على اللعبة بتاعتك.';
+  const IDEA = [
+    ['طالب طالبه طلبه طلاب دراسه مذاكره جامعه كليه مدرسه مكتب مكتبي شغل اوفيس office وورد word اكسل excel محاسب محاسبه student', work],
+    ['برمجه مبرمج كود code coding dev developer programming ويب', dev],
+    ['هندسه مهندس مهندسين تصميم مصمم جرافيك جرافيكس رندر ريندر مونتاج autocad photoshop بريمير premiere فوتوشوب design workstation ورك_ستيشن', design],
+    ['revit ريفيت ريفت solidworks سوليد ثريدي ماكس', d => design(d) && win(d)],
+    ['جيمنج جيمينج العاب لعب جيمز جيمر gaming games gamer', d => ext(d) && win(d), GAME],
+    ['كارتمنفصل', ext], ['تاتش تتش لمس touch touchscreen', d => d.touch], ['x360 بيتقلب بيلف تابلت tablet يتقلب', flip],
+    ['شاشهكبيره', d => inch(d) >= 15], ['شاشهصغيره صغير صغنن', d => inch(d) > 0 && inch(d) < 13.9],
+    ['رخيص ارخص اوفر اقتصادي رخيصه', d => d.price < 16000],
+    ['رايزن ريزن ryzen', d => /ryzen/i.test(d.cpu)], ['amd', d => /ryzen/i.test(d.cpu)], ['انتل intel', d => /core|celeron/i.test(d.cpu)], ['نفيديا nvidia', d => /nvidia/i.test(d.gpu)],
+    ['ويندوز windows', win],
+  ].flatMap(([w, f, hint]) => w.split(' ').map(k => [k, { f, hint }]));
+  const IDEAS = new Map(IDEA);
+  const SKIP = new Set('لابتوب لابتوبات لاب laptop laptops notebook نوتبوك جهاز اجهزه كمبيوتر عايز عاوز عايزه محتاج بدور على علي في من مع عن الي اللي او و يكون حاجه كويس كويسه حلو سعر سعره بسعر اسعار بكام كام متاح موجود استيراد مستعمل معالج بروسيسور processor cpu core كور شاشه screen رام رامات ram هارد تخزين ssd جيجا gb كارت كرت الف زي بي باد بوك لحد حدود ميزانيه ميزانيتي معايا جنيه جنيها جم ج بوصه جيل gen موديل the for and'.split(' '));
+  const near = (a, b, m) => { // فرق حروف بسيط
+    if (Math.abs(a.length - b.length) > m) return false; let p = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; } return p[b.length] <= m;
+  };
+  const DOC = new Map(LIST.map(d => { const n = norm(d.name + ' ' + d.brand).split(' '); return [d, { n, flat: norm(d.name).replace(/ /g, ''), all: [...n, ...norm([d.cpu, d.ram, d.storage, d.gpu, d.screen, d.tag].join(' ')).split(' ')] }]; }));
+  const DOCS = [...DOC.values()], VOC = [...new Set(DOCS.flatMap(x => x.n))].filter(w => w.length > 3 && !/\d/.test(w));
+  const ramOf = (d, n) => parseInt(d.ram) === n, ssdOf = (d, n) => parseInt(d.storage) * (/tb/i.test(d.storage) ? 1024 : 1) === n;
+  const inName = t => d => { const x = DOC.get(d); return x.n.some(w => w.startsWith(t)) || (t.length > 2 && x.flat.includes(t)); };
+
+  function word(t) {
+    if (IDEAS.has(t)) return IDEAS.get(t);
+    if (NAME[t]) return { f: inName(NAME[t]) };
+    if (SKIP.has(t)) return { skip: 1 };
+    if (/^\d+(\.\d)?$/.test(t)) {
+      const n = +t, same = d => DOC.get(d).n.includes(t);
+      if (n < 10 && LIST.some(same)) return { f: same };
+      if ([4, 8, 16, 32, 64].includes(n)) return { f: d => ramOf(d, n) };
+      if ([128, 256, 512, 1024].includes(n)) return { f: d => ssdOf(d, n) };
+      if (n >= 11 && n < 18) return { f: d => Math.floor(inch(d)) === Math.floor(n) };
+      if (t.length > 1 && LIST.some(inName(t))) return { f: inName(t) };
+      if (n >= 2000) return { f: d => d.price <= n };
+    }
+    if (t.length > 1 && /[a-z]/.test(t)) {
+      if (LIST.some(inName(t))) return { f: inName(t) };
+      const f = d => DOC.get(d).all.some(w => w.startsWith(t)); if (!/^g\d*$/.test(t) && LIST.some(f)) return { f };
+    }
+    if (/[\u0621-\u064a]/.test(t)) {
+      const f = d => DOC.get(d).all.includes(t); if (LIST.some(f)) return { f };
+      for (const p of ['وال', 'بال', 'لل', 'ال', 'ل', 'ب', 'و']) if (t.startsWith(p) && t.length - p.length > 1) { const r = word(t.slice(p.length)); if (r) return r; }
+    }
+    return null;
+  }
+  function guess(t) { // لسه بيكتب الكلمة، أو غلطة حرف
+    if (t.length < 2) return { skip: 1 };
+    if ([...SKIP].some(k => k.startsWith(t))) return { skip: 1 };
+    const keys = [...Object.keys(NAME), ...IDEAS.keys(), ...VOC, ...SKIP], p = keys.find(k => k.startsWith(t)); if (p) return word(p);
+    if (t.length < 4 || /\d/.test(t)) return null;
+    const k = keys.find(k => k.length > 3 && near(t, k, 1)) || (t.length > 6 && keys.find(k => k.length > 6 && near(t, k, 2))); return k ? word(k) : null;
+  }
+  return text => {
+    let s = norm(text); const T = [], add = (f, w) => { T.push({ f, w }); return ' '; };
+    PH.forEach(([re, to]) => { s = s.replace(re, (m, sp, ...g) => sp + to.replace('$1', typeof g[0] === 'string' ? g[0] : '')); });
+    const eat = (re, fn) => { s = (' ' + s + ' ').replace(/ /g, '  ').replace(re, fn).replace(/ +/g, ' ').trim(); }, K = v => +v < 1000 ? +v * 1000 : +v;
+    const _ = ' *', TH = '(?:الف|الاف|تلاف|k)';
+    eat(new RegExp(` (?:من|بين)?${_}(\\d+)${_}${TH}?${_}(?:الي|ل|لحد|و|to)${_}(\\d+)${_}${TH} `, 'g'), (m, a, b) => add(d => d.price >= K(a) && d.price <= K(b), m));
+    eat(new RegExp(` (?:فوق|اكتر${_}من|اكثر${_}من|اعلي${_}من)${_}(\\d+)${_}(${TH}?) `, 'g'), (m, a, k) => k || +a >= 1000 ? add(d => d.price >= K(a), m) : m);
+    eat(new RegExp(` (?:تحت|اقل${_}من|لحد|حدود|في${_}حدود|ميزانيه|ميزانيتي|معايا|ب|under)${_}(\\d+)${_}(${TH}?) `, 'g'), (m, a, k) => k || +a >= 1000 ? add(d => d.price <= K(a), m) : m);
+    eat(new RegExp(` (\\d+)${_}${TH} `, 'g'), (m, a) => add(d => d.price <= K(a), m));
+    eat(/ (\d) *(?:تيرا|تيرابايت|tb|tera) /g, (m, a) => add(d => ssdOf(d, a * 1024), m));
+    eat(/ تيرا /g, m => add(d => ssdOf(d, 1024), m));
+    eat(/ (?:رام|رامات|ram) *(\d+) *(?:جيجا|gb|g|جيجابايت)? /g, (m, a) => add(d => ramOf(d, +a), m));
+    eat(/ (\d+) *(?:جيجا|جيجه|جيجابايت|جيجات|gb|giga|g|ج)? *(?:رام|رامات|ram) /g, (m, a) => add(d => ramOf(d, +a), m));
+    eat(/ (\d+) *(?:جيجا|جيجه|جيجابايت|جيجات|gb|giga|g) /g, (m, a) => add(d => +a > 64 ? ssdOf(d, +a) : ramOf(d, +a), m));
+    eat(/ (?:جيل|الجيل|gen|generation) *(?:ال)? *(\d+)(?:th)? | (\d+)th *(?:gen)? /g, (m, a, b) => add(d => gen(d) === +(a || b) || DOC.get(d).flat.includes('gen' + (a || b)), m));
+    eat(/ (?:(?:core|كور) *)?(?:i|اي) *([3579]) | (?:core|كور) *([3579]) /g, (m, a, b) => add(d => d.cpu.includes('i' + (a || b)), m));
+    eat(/ (?:ryzen|رايزن|ريزن|r) *([3579]) /g, (m, a) => add(d => d.cpu.includes('Ryzen ' + a), m));
+    eat(/ (\d\d(?:\.\d)?) *(?:بوصه|انش|بوصات) /g, (m, a) => add(d => /\.\d/.test(a) ? inch(d) === +a : Math.floor(inch(d)) === +a, m));
+    let hint = ''; const miss = [];
+    if (/ryzen|رايزن|ريزن/.test(norm(text))) s = s.replace(/(^| )(pro|برو)(?= |$)/g, ' ');
+    s.split(' ').filter(Boolean).forEach(t => { const r = word(t) || guess(t); if (!r) { T.push({ f: () => false, w: t }); miss.push(t); } else if (!r.skip) { T.push({ f: r.f, w: t }); hint = r.hint || hint; } });
+    return { all: d => T.every(x => x.f(d)), score: d => T.filter(x => x.f(d)).length, n: T.length, hint, miss };
+  };
+})();
 function render() {
   const budget = Number($('#fBudget').value), sort = $('#fSort').value, cf = CATS.find(c => c.k === cat).f;
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const AR = { HP:'اتش بي إتش بي ايليت بوك زد بوك', Dell:'ديل لاتيتيود', Lenovo:'لينوفو ثينك باد', Microsoft:'مايكروسوفت سيرفس سيرفيس', Apple:'ابل أبل ماك ماك بوك' };
-  const hay = d => [d.name, AR[d.brand], d.brand, d.cpu, d.ram, d.storage, d.gpu, d.screen, d.tag, d.touch ? 'تاتش touch' : '', ...d.use.map(u => USE[u])].join(' ').toLowerCase();
-  const list = LIST.filter(d => cf(d) && (brand === 'all' || d.brand === brand) && (!budget || d.price <= budget) && (!onlyFav || favs.includes(d.id)) && words.every(w => /[\u0600-\u06ff]/.test(w) ? (' ' + hay(d)).includes(' ' + w) : hay(d).includes(w)))
-    .sort((a, b) => sort === 'price-desc' ? b.price - a.price : a.price - b.price);
+  const fq = q ? FIND(q) : null, base = LIST.filter(d => cf(d) && (brand === 'all' || d.brand === brand) && (!budget || d.price <= budget) && (!onlyFav || favs.includes(d.id)));
+  let list = fq ? base.filter(fq.all) : base, note = fq && list.length ? fq.hint : '';
+  const hidden = !!fq && !list.length && LIST.some(fq.all); // موجود، بس فلتر تاني مخبيه
+  if (fq && !list.length && !hidden && fq.n > 1) {
+    const top = Math.max(0, ...base.map(fq.score));
+    if (top) { list = base.filter(d => fq.score(d) === top); note = `مفيش جهاز فيه كل اللي كتبته: "${q}". دي أقرب أجهزة ليه.`; }
+  }
+  $('#findNote').textContent = note; $('#findNote').hidden = !note;
+  list.sort((a, b) => sort === 'price-desc' ? b.price - a.price : a.price - b.price);
   $('#count').textContent = `${list.length} موديل` + (onlyFav ? ' في المفضلة' : '');
   $('#grid').innerHTML = list.length ? list.map(d => `
     <article class="card" data-id="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.name)}">
@@ -1113,7 +1210,8 @@ function render() {
         <div class="foot"><span class="price">${money(d.price)}</span><span class="acts"><button type="button" class="btn line sm${bag.includes(d.id) ? ' in' : ''}" data-bag="${esc(d.id)}">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button><span class="btn blue sm">التفاصيل</span></span></div>
       </div>
     </article>`).join('')
-    : `<div class="empty">${onlyFav && !favs.length ? 'لسه ماضفتش أجهزة للمفضلة. دوس على ♡ في أي جهاز.' : 'مفيش جهاز بالشروط دي دلوقتي.'}<br><br><a class="btn wa" href="${waLink('أهلاً، بدور على لاب توب ومش لاقي اللي يناسبني في الموقع')}" target="_blank" rel="noopener">قولنا انت عايز إيه</a></div>`;
+    : `<div class="empty">${onlyFav && !favs.length ? 'لسه ماضفتش أجهزة للمفضلة. دوس على ♡ في أي جهاز.' : hidden ? 'الجهاز موجود، بس الفلاتر اللي مختارها مخبياه.<br><br><button type="button" class="btn blue" id="clrF">شيل الفلاتر</button>' : 'مفيش جهاز بالشروط دي دلوقتي.'}<br><br><a class="btn wa" href="${esc(waLink(q ? `أهلاً، بدور على "${q}" ومش لاقيه في الموقع` : 'أهلاً، بدور على لاب توب ومش لاقي اللي يناسبني في الموقع'))}" target="_blank" rel="noopener">قولنا انت عايز إيه</a></div>`;
+  $('#clrF')?.addEventListener('click', () => { cat = brand = 'all'; onlyFav = false; $('#fBudget').value = '0'; $('#favBtn').setAttribute('aria-pressed', false); $$('.cat').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all')); $$('.chip').forEach(x => x.classList.toggle('active', x.dataset.b === 'all')); render(); });
   $$('#grid .card').forEach(c => { c.addEventListener('click', () => openProduct(c.dataset.id)); c.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === c) openProduct(c.dataset.id); }); });
   $$('#grid [data-fav]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFav(b.dataset.fav); b.classList.toggle('on', favs.includes(b.dataset.fav)); if (onlyFav) render(); }));
   $$('#grid [data-bag]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleBag(b.dataset.bag); render(); }));
@@ -1453,7 +1551,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && picked && !modal.cl
   bar.addEventListener('submit', e => {
     e.preventDefault(); const t = inp.value.trim(); if (!t) { inp.focus(); return; }
     const hit = MAP.find(([re, k]) => re.test(t) && STORY.some(s => s.k === k));
-    if (hit) { go(hit[1]); toast(`طلعتلك أجهزة ${STORY.find(s => s.k === hit[1]).t}`); }
+    if (hit && t.split(/\s+/).length < 3) { go(hit[1]); toast(`طلعتلك أجهزة ${STORY.find(s => s.k === hit[1]).t}`); }
     else { q = t; $('#q').value = t; render(); inp.blur(); $('#shop').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }); }
     inp.value = '';
   });
