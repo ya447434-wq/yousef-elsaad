@@ -1,7 +1,7 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
    آخر تحديث: 19-12-2026 */
-window.DEVICES_UPDATED = '19 ديسمبر 2026، الساعة 3:42 م';
+window.DEVICES_UPDATED = '19 ديسمبر 2026، الساعة 3:54 م';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
@@ -29,8 +29,6 @@ window.DEVICES = [
     desc:'Workstation خفيف بكارت NVIDIA T500، و16GB رام، و1TB تخزين. مناسب لأوتوكاد والتصميم.' },
   { id:'zbfury', brand:'HP', name:'HP ZBook Fury 15 G8', cpu:'Core i7-11850H', ram:'16GB DDR4', storage:'512GB SSD', gpu:'NVIDIA RTX A2000', screen:'15.6" FHD', touch:false, price:39500, use:['design','dev'], tag:'الأقوى',
     desc:'Workstation قوي بكارت RTX A2000. مناسب للبرامج الهندسية التقيلة، والريندر، والـ 3D.' },
-  { id:'zbfuryt', brand:'HP', name:'HP ZBook Fury 15 G8 Touch', cpu:'Core i7 (Gen 11)', ram:'16GB DDR4', storage:'512GB SSD', gpu:'NVIDIA RTX A2000', screen:'15.6" Touch', touch:true, price:41500, use:['design','dev'], tag:'Workstation تاتش',
-    desc:'نفس قوة الـ Fury مع RTX A2000، بشاشة تاتش.' },
   { id:'zbfuryt1200', brand:'HP', name:'HP ZBook Fury 15 G8 Touch', cpu:'Core i7 (Gen 11)', ram:'16GB DDR4', storage:'512GB SSD', gpu:'NVIDIA T1200', screen:'15.6" Touch', touch:true, price:37500, use:['design','dev'], tag:'Workstation تاتش',
     desc:'ZBook Fury بكارت T1200 وشاشة تاتش.' },
   { id:'mbp2018', brand:'Apple', name:'MacBook Pro 15" 2018', cpu:'Core i9 (Gen 8)', ram:'32GB', storage:'512GB SSD', gpu:'Radeon Pro 4GB', screen:'15.4" Retina', touch:false, price:33000, use:['mac','design'], tag:'ماك',
@@ -39,8 +37,6 @@ window.DEVICES = [
     desc:'لون أسود. شاشة تاتش بجودة عالية وتصميم أنيق وخفيف. الرامات مش بتتزود.' },
   { id:'surface3', brand:'Microsoft', name:'Surface Laptop 3', cpu:'Core i7-1065G7', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Plus', screen:'13.5" Touch', touch:true, price:21500, use:['work','dev'], tag:'أسود · تاتش',
     desc:'لون أسود. i7 و16GB رام بشاشة تاتش. خفيف وأنيق.' },
-  { id:'surface3i5', brand:'Microsoft', name:'Surface Laptop 3', cpu:'Core i5-1035G7', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Plus', screen:'13.5" Touch', touch:true, price:14000, use:['work'], tag:'تاتش',
-    desc:'شاشة تاتش بجودة عالية وتصميم أنيق وخفيف، مناسب للشغل والدراسة. الرامات ثابتة ومش بتتزود.' },
   { id:'lat7420', brand:'Dell', name:'Dell Latitude 7420', cpu:'Core i5 (Gen 11)', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" FHD', touch:false, price:14000, use:['work'], tag:'أوفر اختيار',
     desc:'جهاز بيزنس من Dell بسعر كويس للشغل والدراسة. الرامات Onboard ومش بتتزود.' },
   { id:'lat7430', brand:'Dell', name:'Dell Latitude 7430', cpu:'Core i7-1265U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" FHD', touch:false, price:19800, use:['work','dev'], tag:'الجيل 12',
