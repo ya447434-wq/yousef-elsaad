@@ -779,7 +779,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 
 <section class="shop" id="shop">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>الأجهزة المتاحة.</h2><p>كل الأسعار بالجنيه المصري ومحدّثة يوم <b id="priceDate"></b>. أكّد السعر والتوافر على واتساب قبل ما تيجي.</p></div>
+    <div class="sec-head reveal"><h2>الأجهزة المتاحة.</h2><p>كل الأسعار بالجنيه المصري ومحدّثة يوم <b id="priceDate"></b>. كل الأجهزة دي متاحة. كلمنا على واتساب قبل ما تيجي الفرع.</p></div>
     <div class="finder-cta reveal"><div><b>مش عارف تختار؟</b><small>جاوب على سؤالين، ونرشّحلك أنسب 3 أجهزة لاستخدامك وميزانيتك.</small></div><button type="button" class="btn" id="finderOpen">ساعدني أختار ←</button></div>
     <div class="recent" id="recent" hidden><h4>شفتهم قريب</h4><div class="rrow" id="recentRow"></div></div>
     <div class="toolbar">
@@ -834,7 +834,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
         <div class="papps" id="payApps"></div><div id="payShip"></div>
         <div aria-live="polite"><div class="plines" id="payLines"></div><p class="pwhy" id="payWhy"></p></div>
         <a class="btn blue" id="payGo" href="#pay">اطلب الجهاز</a>
-        <p class="psafe"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="paySafe">مش هتدفع حاجة قبل ما يوسف يأكدلك الجهاز</span></p>
+        <p class="psafe"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="paySafe">الجهاز متاح، ومفيش فلوس بتتدفع دلوقتي</span></p>
         <div class="resume" id="payResume" hidden></div>
       </div>
     </div>
@@ -1168,7 +1168,7 @@ function renderBag() {
   $('#dTotal').textContent = `${total.toLocaleString('en')} ج.م`;
   $('#dGov').innerHTML = govOptions(gov);
   $('#dNote').innerHTML = shipText(gov) + `<br>${POLICY.warranty} · ${POLICY.returns}. والأسعار بتتأكد على واتساب.`;
-  $('#dWa').href = waLink(`أهلاً يا يوسف، عايز أطلب:\n${items.map((d, i) => `${i + 1}. ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) بـ ${d.price.toLocaleString('en')} جنيه`).join('\n')}\nالإجمالي: ${total.toLocaleString('en')} جنيه${gov ? `\nالمحافظة: ${gov}` : ''}\nممكن صور الأجهزة الحقيقية وتأكيد التوافر؟`);
+  $('#dWa').href = waLink(`أهلاً يا يوسف، عايز أطلب:\n${items.map((d, i) => `${i + 1}. ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) بـ ${d.price.toLocaleString('en')} جنيه`).join('\n')}\nالإجمالي: ${total.toLocaleString('en')} جنيه${gov ? `\nالمحافظة: ${gov}` : ''}\nممكن صور الأجهزة الحقيقية؟`);
   $$('#dBody [data-rm]').forEach(b => b.addEventListener('click', () => { toggleBag(b.dataset.rm); renderBag(); render(); }));
 }
 function openBag() { renderBag(); drawer.classList.add('open'); document.body.style.overflow = 'hidden'; $('#dClose').focus(); }
@@ -1637,7 +1637,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && quiz.classList.cont
 /* =====================================================================
    الدفع والتقسيط (13-12-2026): محفظة كروت الدفع + إتمام الطلب خطوة بخطوة.
    مفيش فلوس بتتسحب من الموقع، ومفيش بيانات كارت بتتكتب فيه:
-   الطلب بيتجهّز ويتبعت على واتساب، ويوسف بيأكده قبل أي تحويل.
+   الطلب بيتجهّز ويتبعت على واتساب، واللي على الموقع متاح (قاعدة يوسف 19-12).
    غيّر الرقم أو الأبلكيشنات من هنا بس.
    ===================================================================== */
 const PAY = {
@@ -1701,8 +1701,8 @@ function orderText() {
     `الدفع: ${payText()}`, ...(b.inst ? [`تأكيد الحساب: ${sureText(O.sure)}`] : []),
     ...(b.inst ? [`المقدم: ${b.down ? n(b.down) : 'من غير مقدم'}`, `المبلغ المطلوب تقسيطه: ${n(b.loan)}`, `المدة: ${O.months}`] : []),
     ...(b.fee ? [`الشحن: ${n(b.fee)}`] : []), ...(b.comm ? [`عمولة فودافون كاش: ${n(b.comm)}`] : []), `الإجمالي: ${n(b.total)}`,
-    ...(b.full ? [`حوّلت ${n(b.send)} على ${WALLET[b.via]} من الموقع`] : b.send ? [`هحوّل ${n(b.send)} على ${WALLET[b.via]} بعد تأكيدك`, `صفحة الدفع: ${payUrl({ via: b.via, send: b.send, code: O.code })}`] : []),
-    '', b.full ? 'ممكن تأكدلي إن التحويل وصل وتبعتلي صور الجهاز؟' : b.inst && O.sure === 'ask' ? `ممكن تأكدلي إن الجهاز متاح، وإن التقسيط على ${instName()} هينفع، وأجيلك إمتى؟` : b.inst ? 'ممكن تأكدلي إن الجهاز متاح، وأجيلك إمتى، وأجيب معايا إيه؟' : 'ممكن تأكدلي إن الجهاز متاح وتبعتلي صوره الحقيقية؟'].join('\n');
+    ...(b.full ? [`حوّلت ${n(b.send)} على ${WALLET[b.via]} من الموقع`] : b.send ? [`هحوّل ${n(b.send)} على ${WALLET[b.via]}`, `صفحة الدفع: ${payUrl({ via: b.via, send: b.send, code: O.code })}`] : []),
+    '', b.full ? 'ممكن تأكدلي إن التحويل وصل وتبعتلي صور الجهاز؟' : b.inst && O.sure === 'ask' ? `ممكن تأكدلي إن التقسيط على ${instName()} هينفع، وأجيلك إمتى؟` : b.inst ? 'أجيلك إمتى، وأجيب معايا إيه؟' : 'ممكن تبعتلي صور الجهاز الحقيقية؟'].join('\n');
 }
 
 const press = on => `aria-pressed="${!!on}"`;
@@ -1766,7 +1766,7 @@ function step3() {
   return `<h4>راجع طلبك</h4><div class="bill">${oItems().map(d => `<div><b class="ltr">${esc(d.name)}</b><b>${egp(d.price)}</b></div>`).join('')}
     ${row('الدفع', esc(payText()))}${b.inst ? row('تأكيد الحساب', esc(sureText(O.sure))) : ''}${b.inst ? row('المقدم', b.down ? egp(b.down) : 'من غير مقدم') + row('هيتقسّط', egp(b.loan)) + row('المدة', O.months) : ''}
     ${row('الاستلام', shipTo() === 'home' ? esc(`${O.gov}، ${O.addr}`) : b.inst ? `فرع ${PAY.office[0]}` : `فرع ${esc(O.branch)}`)}${b.fee ? row('الشحن', egp(b.fee)) : ''}${b.comm ? row('عمولة فودافون كاش', egp(b.comm)) : ''}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block;color:inherit">${esc(digits(O.phone))}</span>`)}${row('الإجمالي', egp(b.total))}</div>
-    <p class="hint">الزرار هيفتحلك واتساب والطلب مكتوب جاهز. دوس "إرسال" هناك، ويوسف بنفسه هيأكدلك الجهاز ويبعتلك صوره الحقيقية. <b>مفيش فلوس بتتدفع دلوقتي.</b></p>`;
+    <p class="hint">الزرار هيفتحلك واتساب والطلب مكتوب جاهز. دوس "إرسال" هناك، ويوسف بنفسه هيرد عليك ويبعتلك صور الجهاز الحقيقية. <b>مفيش فلوس بتتدفع دلوقتي.</b></p>`;
 }
 function nextSteps() {
   const b = bill(), r = [];
@@ -1781,9 +1781,9 @@ function step4(t) {
   const amt = t.send.toLocaleString('en');
   return `<div class="ck-done"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>طلبك رقم <span class="latin">${esc(t.code)}</span> جاهز</h3><p>لو لسه مادوستش "إرسال" جوه واتساب، ابعته من هنا:</p>
     <a class="btn wa full" target="_blank" rel="noopener" href="${esc(waLink(t.text))}">افتح واتساب وابعت الطلب</a></div>
-    <h4>اللي هيحصل بعد كده</h4><ol class="steps"><li>يوسف يرد عليك ويأكد إن الجهاز متاح ويبعتلك صوره الحقيقية.</li>${t.next.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <h4>اللي هيحصل بعد كده</h4><ol class="steps"><li>يوسف يرد عليك ويبعتلك صور الجهاز الحقيقية.</li>${t.next.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
     ${t.send ? `<h4>الدفع</h4><div class="wcard solo w-${t.via}" style="height:190px"><div class="top">${ico(t.via)}<b>${WALLET[t.via]}</b></div><div class="mid"><small>هتحوّل</small><strong style="font-size:34px">${amt}</strong></div></div>
-    <button type="button" class="btn blue full" data-ck="pay">ادفع دلوقتي</button><p class="hint" style="text-align:center">ادفع بعد ما يوسف يأكدلك إن الجهاز متاح.</p>` : ''}`;
+    <button type="button" class="btn blue full" data-ck="pay">ادفع دلوقتي</button><p class="hint" style="text-align:center">الجهاز متاح، وتقدر تدفع دلوقتي.</p>` : ''}`;
 }
 
 let doneOrder = null;
@@ -1793,7 +1793,7 @@ function renderCk(top = true) {
   $('#ckBar').style.display = end ? 'none' : '';
   if (!end) $('#ckSide').innerHTML = `<h4>طلبك</h4>${oItems().map(d => `<div class="ck-it">${pic(d, false)}<div><b>${esc(d.name)}</b><small>${egp(d.price)}</small></div></div>`).join('')}
     <div class="plines"><div><span>الشحن</span><b>${b.fee ? egp(b.fee) : 'من غير شحن'}</b></div>${b.comm ? `<div><span>عمولة فودافون كاش</span><b>${egp(b.comm)}</b></div>` : ''}${b.down ? `<div><span>المقدم</span><b>${egp(b.down)}</b></div>` : ''}<div class="big"><span>الإجمالي</span><b>${egp(b.total)}</b></div></div>
-    <div class="ck-lock">${[b.full ? 'بتدفع من الأبلكيشن بتاعك' : 'مش هتدفع حاجة قبل تأكيد يوسف', POLICY.warranty, POLICY.returns].map(x => `<div>${LOGO.tick}${x}</div>`).join('')}</div>`;
+    <div class="ck-lock">${[b.full ? 'بتدفع من الأبلكيشن بتاعك' : 'الجهاز متاح، ومفيش فلوس بتتدفع دلوقتي', POLICY.warranty, POLICY.returns].map(x => `<div>${LOGO.tick}${x}</div>`).join('')}</div>`;
   $$('#ckBar span').forEach((s, i) => { s.className = i < O.step - 1 ? 'on past' : i < O.step ? 'on' : ''; if (i === O.step - 1) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
   ck.classList.toggle('pay5', O.step === 5);
   $('#ckTitle').textContent = O.step === 5 ? 'الدفع' : end ? 'طلبك' : 'إتمام الطلب';
@@ -1901,7 +1901,7 @@ function renderPay() {
     app: wApp === 'other' ? 'مش لاقي أبلكيشنك؟ اكتب اسمه في الطلب، وأكّد مع يوسف على واتساب إنه متاح قبل ما تيجي الفرع.' : `هات موبايلك وعليه حسابك على ${appName(wApp)}، وتعالى الفرع: ${PAY.office.join('، ')}. تجرّب الجهاز وتعرف القسط النهائي قبل ما توافق.`,
     bank: `تعالى بكارتك الفرع: ${PAY.office.join('، ')}. الكارت بيتحط على الماكينة قدامك، ومحدش بيطلب رقمه.`,
   }[wPay] || (wPay === 'ip' ? 'الزرار بيفتح إنستا باي على حساب يوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته.' : `الزرار بيفتح أنا فودافون، ورقم يوسف بيتنسخ لوحده. الصقه في خانة الرقم واكتب المبلغ. لما ترجع، اكتب عنوانك وابعته. العمولة ${PAY.vfFee} جنيه على كل 1,000.`);
-  $('#paySafe').textContent = now ? 'بتدفع من الأبلكيشن بتاعك، ومفيش بيانات بتتكتب هنا' : 'مش هتدفع حاجة قبل ما يوسف يأكدلك الجهاز';
+  $('#paySafe').textContent = now ? 'بتدفع من الأبلكيشن بتاعك، ومفيش بيانات بتتكتب هنا' : 'الجهاز متاح، ومفيش فلوس بتتدفع دلوقتي';
   $('#payGo').textContent = { cash: 'اطلب وادفع عند الاستلام', app: `احجز ميعاد التقسيط في الفرع`, bank: 'احجز ميعاد التقسيط في الفرع' }[wPay] || `${IS_PHONE ? 'افتح' : 'ادفع'} ${IS_PHONE ? APP[wPay] : WALLET[wPay]}${IS_PHONE ? ' وادفع' : ''}`;
   $('#payGo').href = now && IS_PHONE ? appUrl(wPay) : '#pay';
 }
@@ -1974,7 +1974,7 @@ function payView(t) {
   const row = (k, show, v) => `<button type="button" class="ps-row" data-pcopy="${v}"><span>${k}</span><b class="ltr">${show}</b><em>نسخ</em></button>`;
   const rows = `<div class="ps-rows">${ip ? row('العنوان', `<small>${PAY.ipa}</small>`, PAY.ipa) : ''}${row('الرقم', '0106 264 7185', PAY.number)}${row('المبلغ', amt, t.send)}</div>`;
   const how = ip ? 'هيفتح على حساب يوسف. الصق المبلغ وأكّد.' : `${IS_IOS ? 'لو سألك «فتح في أنا فودافون؟» دوس فتح. ' : ''}<b>رقم يوسف بيتنسخ لوحده:</b> الصقه في خانة الرقم، واكتب المبلغ <b class="ltr" style="display:inline-block">${amt}</b>.`;
-  const ask = items.length ? `<a class="linkb ps-ask" target="_blank" rel="noopener" href="${esc(waLink(`أهلاً يا يوسف، ${items.map(d => d.name).join(' و ')} متاح؟ عايز أدفع ${WALLET[t.via]}.`))}">عايز تتأكد إن الجهاز متاح الأول؟ اسأل يوسف</a>` : '';
+  const ask = items.length ? `<a class="linkb ps-ask" target="_blank" rel="noopener" href="${esc(waLink(`أهلاً يا يوسف، ${items.map(d => d.name).join(' و ')}: عندي سؤال قبل ما أدفع ${WALLET[t.via]}.`))}">عندك سؤال قبل ما تدفع؟ اسأل يوسف</a>` : '';
   const one = `${items.length ? shipChips(O.ship, 'data-pship') : ''}
     ${IS_PHONE ? `${ip ? '' : rows}${P.stuck ? `${walletBtn('id="psOpen"', t.via, 'btn ps-go')}<p class="ps-how"><b>مافتحش؟</b> جرّب تاني ودوس «فتح». لو الأبلكيشن مش عندك، <a class="link" href="${VF_STORE.ios}">نزّل أنا فودافون</a>، أو حوّل بالرقم والمبلغ اللي فوق.</p>` : `${walletBtn('id="psOpen"', t.via, 'btn ps-go')}<p class="ps-how">${how}</p>`}
       <details class="ps-alt"><summary>الأبلكيشن مافتحش؟</summary>${IN_APP ? '<p class="ps-how">افتح الموقع من Safari أو Chrome وجرّب تاني، أو حوّل بالبيانات دي:</p>' : `<p class="ps-how">افتحه بنفسك وحوّل بالبيانات ${ip ? 'دي' : 'اللي فوق'}:</p>`}${ip ? rows : ''}${ip ? '' : `<p class="ps-how"><a class="link" href="${IS_ANDROID ? VF_STORE.android : VF_STORE.ios}">نزّل أنا فودافون</a>، أو اطلب <span class="ltr" style="display:inline-block">*9*7#</span> من خط فودافون.</p>`}</details>`
