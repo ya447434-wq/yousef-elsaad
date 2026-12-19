@@ -720,6 +720,13 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 .pk-t small{font-size:13px;line-height:1.7;color:var(--ink2);overflow-wrap:anywhere}.pk-t small.w{color:#8a5a00}
 @media(max-width:480px){.pk{gap:10px;padding:10px;align-items:flex-start}.pk img,.pk .ph{width:84px;height:64px}}
 #quiz .modal-box{display:block}
+#mVid{margin:14px 0}#mVid[hidden]{display:none}
+.vid-b{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.vid-b:hover{border-color:var(--blue)}
+.vid-b i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:14px}
+.vid-b span{display:grid;gap:1px}.vid-b b{font-size:15px}.vid-b small,.vid-n{font-size:12.5px;color:var(--ink2)}
+#mVid iframe{display:block;width:100%;max-width:300px;aspect-ratio:9/16;max-height:72vh;margin:0 auto 8px;border:0;border-radius:16px;background:#000}
+.vid-n{display:block;text-align:center;line-height:1.7}.vid-n a{color:var(--blue)}
 </style>
 </head>
 <body class="no-js">
@@ -965,6 +972,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
       <h3 id="mName"></h3>
       <div class="price" id="mPrice"></div>
       <p id="mDesc"></p>
+      <div id="mVid" hidden></div>
       <div class="m-specs" id="mSpecs"></div>
       <div class="m-box"><h4>🚚 يوصلك لحد فين؟</h4><select id="mGov" aria-label="المحافظة"></select><p class="out" id="mShip"></p></div>
       <div class="m-box"><h4>📍 عاين الجهاز في الفرع قبل ما تدفع</h4><div class="m-book"><select id="mBranch" aria-label="الفرع"><option>مدينة نصر</option><option>وسط البلد</option><option>6 أكتوبر</option><option>الفيوم</option></select><a class="btn blue sm" id="mBook" target="_blank" rel="noopener">احجز معاينة</a></div></div>
@@ -1108,6 +1116,18 @@ $('#brandChips').innerHTML = ['all', ...new Set(LIST.map(d => d.brand))].map(b =
 $$('.chip').forEach(b => b.addEventListener('click', () => { brand = b.dataset.b; $$('.chip').forEach(x => x.classList.toggle('active', x === b)); render(); }));
 
 /* البحث (19-12): بيفهم العربي، والأخطاء الصغيرة، والرامات، والجيل، والميزانية، والاستخدام */
+/* فيديو يوسف للجهاز (19-12): من قناة يوتيوب بتاعته. بيتحمّل بعد الضغطة بس.
+   علشان تضيف فيديو جديد: id الجهاز من devices.js : [كود الفيديو, المدة بالثانية]. حط بس فيديو مواصفاته زي اللي في الموقع. */
+const VIDEOS = {
+  eb845g9r5: ['mjjzuoYW_cI', 58],
+  eb645g10: ['Nzn4zqvri_Y', 58],
+  eb850g8: ['_W5NF9bX1Ow', 28],
+  eb840g8: ['e-PgmRidiBA', 26],
+  zb14u: ['Nkomip0WwjI', 77],
+  zbfirefly1tb: ['9sAB9ytiYbs', 44],
+  zbfury: ['5plDYDXWCBA', 45],
+  surface4: ['KUl8I5cGePs', 45],
+};
 const FIND = (() => {
   const norm = s => String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ڤ/g, 'ف').replace(/پ/g, 'ب')
     .replace(/(\d)[,،٬](?=\d{3}(?!\d))/g, '$1').replace(/["”″]|\binch(es)?\b/g, ' بوصه ').replace(/(\d)\.(\d)/g, '$1·$2').replace(/[^a-z0-9\u0621-\u064a·]+/g, ' ').replace(/·/g, '.').replace(/(\d)([\u0621-\u064a])/g, '$1 $2').replace(/([\u0621-\u064a])(\d)/g, '$1 $2').trim();
@@ -1216,7 +1236,7 @@ function render() {
       <div class="body">
         <h3>${esc(d.name)}</h3>
         <p class="for">${esc(d.use.map(u => USE[u]).join(' · '))}</p>
-        <div class="perks"><span>🚚 توصيل لكل مصر</span><span>💵 الدفع عند الاستلام</span><span>💳 تقسيط من الفرع</span></div>
+        <div class="perks"><span>🚚 توصيل لكل مصر</span><span>💵 الدفع عند الاستلام</span><span>💳 تقسيط من الفرع</span>${VIDEOS[d.id] ? '<span>🎬 فيديو للجهاز</span>' : ''}</div>
         <ul class="spec-list">${specs(d).slice(0, 4).map(([k, v]) => `<li><span>${k}</span><span>${esc(v)}</span></li>`).join('')}</ul>
         <div class="foot"><span class="price">${money(d.price)}</span><span class="acts"><button type="button" class="btn line sm${bag.includes(d.id) ? ' in' : ''}" data-bag="${esc(d.id)}">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button><span class="btn blue sm">التفاصيل</span></span></div>
       </div>
@@ -1692,6 +1712,7 @@ modal.addEventListener('click', e => { if (e.target === modal) clearD(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') clearD(); });
 
 function updateExtras(d) {
+  if ($('#mVid').dataset.id !== d.id || !$('#mVid').innerHTML) { $('#mVid').dataset.id = d.id; showVid(d); }
   const br = $('#mBranch').value;
   $('#mBook').href = waLink(`أهلاً يا يوسف، عايز أحجز معاينة لجهاز ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) في فرع ${br}. إمتى ينفع آجي؟`);
   $('#mAlert').href = waLink(`أهلاً، بلّغني لو سعر ${d.name} (${d.price.toLocaleString('en')} جنيه) نزل أو جه منه عرض.`);
@@ -1718,6 +1739,19 @@ function renderRecent() {
   $$('#recentRow [data-go]').forEach(b => b.addEventListener('click', () => openProduct(b.dataset.go)));
 }
 renderRecent();
+
+function showVid(d) {
+  const box = $('#mVid'), v = VIDEOS[d.id];
+  box.hidden = !v; box.innerHTML = '';
+  if (!v) return;
+  const len = v[1] < 60 ? `${v[1]} ثانية` : `${Math.floor(v[1] / 60)}:${String(v[1] % 60).padStart(2, '0')} دقيقة`;
+  box.innerHTML = `<button type="button" class="vid-b"><i aria-hidden="true">▶</i><span><b>شوف فيديو يوسف للجهاز</b><small>${len}</small></span></button>`;
+  box.firstChild.addEventListener('click', () => {
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1&playsinline=1&rel=0&hl=ar" title="فيديو ${esc(d.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><small class="vid-n">الفيديو لنفس الموديل، والسعر والمواصفات زي المكتوب هنا. <a href="https://www.youtube.com/shorts/${v[0]}" target="_blank" rel="noopener">افتحه على يوتيوب</a></small>`;
+  });
+}
+/* قفل الجهاز بأي طريقة بيوقف الفيديو */
+new MutationObserver(() => { if (!modal.classList.contains('open')) $('#mVid').innerHTML = ''; }).observe(modal, { attributes: true, attributeFilter: ['class'] });
 
 /* 3) ساعدني أختار: سؤالين ← أنسب 3 أجهزة */
 const quiz = $('#quiz');
