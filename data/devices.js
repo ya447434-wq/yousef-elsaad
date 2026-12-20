@@ -1,7 +1,7 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
-   آخر تحديث: 19-12-2026 */
-window.DEVICES_UPDATED = '19 ديسمبر 2026، الساعة 3:54 م';
+   آخر تحديث: 21-12-2026 */
+window.DEVICES_UPDATED = '21 ديسمبر 2026، الساعة 12:05 ص';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
@@ -9,6 +9,8 @@ window.DEVICES = [
     desc:'معالج Ryzen 5 PRO من الجيل الأحدث. مناسب للشغل المكتبي والدراسة والبرمجة الخفيفة. فيه قطع من غير كاميرا أو من غير إضاءة كيبورد، وبنقولك قبل الشراء.' },
   { id:'eb845g8t', brand:'HP', name:'HP EliteBook 845 G8 Touch', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" Touch', touch:true, price:19500, use:['work','dev'], tag:'تاتش',
     desc:'Ryzen 7 بـ 8 أنوية وشاشة تاتش. أداء قوي للشغل والبرمجة.' },
+  { id:'eb845g8r7', brand:'HP', name:'HP EliteBook 845 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'', touch:false, price:18800, use:['work','dev'], tag:'Ryzen 7', photo:false,
+    desc:'Ryzen 7 PRO بـ 8 أنوية، من غير تاتش. أداء قوي للشغل والبرمجة.' },
   { id:'eb845g9r5', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 5 PRO 6650U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 660M', screen:'14" WUXGA', touch:false, price:18800, use:['work','dev'], tag:'رامات DDR5',
     desc:'جيل أحدث برامات DDR5 وكارت Radeon 660M أقوى من المدمج العادي.' },
   { id:'eb845g9r7', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 7 PRO 6850U', ram:'16GB DDR5', storage:'512GB SSD', gpu:'Radeon 680M', screen:'14" WUXGA', touch:false, price:26800, use:['work','dev'], tag:'16GB رام',
@@ -41,14 +43,10 @@ window.DEVICES = [
     desc:'جهاز بيزنس من Dell بسعر كويس للشغل والدراسة. الرامات Onboard ومش بتتزود.' },
   { id:'lat7430', brand:'Dell', name:'Dell Latitude 7430', cpu:'Core i7-1265U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" FHD', touch:false, price:19800, use:['work','dev'], tag:'الجيل 12',
     desc:'معالج Intel الجيل الثاني عشر و16GB رام.' },
-  { id:'lat5511', brand:'Dell', name:'Dell Latitude 5511', cpu:'Core i7-10850H', ram:'16GB DDR4', storage:'256GB SSD', gpu:'NVIDIA MX250 2GB', screen:'15" Touch', touch:true, price:23000, use:['work','dev'], tag:'شاشة كبيرة تاتش',
-    desc:'شاشة تاتش كبيرة 15 بوصة، ومعالج i7-10850H، و16GB رام. مناسب للشغل والبرمجة.' },
   { id:'x1c6', brand:'Lenovo', name:'Lenovo ThinkPad X1 Carbon Gen 6', cpu:'Core i7-8650U', ram:'16GB (ثابتة)', storage:'256GB SSD', gpu:'Intel', screen:'14"', touch:false, price:14900, use:['work','dev'], tag:'16GB رام',
     desc:'لابتوب بيزنس 14 بوصة بمعالج i7 و16GB رام. الرامات ثابتة ومش بتتزود.' },
   { id:'eb840g9', brand:'HP', name:'HP EliteBook 840 G9', cpu:'Core i5-1245U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14"', touch:false, price:22000, use:['work'], tag:'الجيل 12',
     desc:'جهاز بيزنس 14 بوصة بمعالج Intel الجيل الثاني عشر ورامات DDR5. مناسب للشغل والدراسة.' },
-  { id:'eb840g9t', brand:'HP', name:'HP EliteBook 840 G9 Touch', cpu:'Core i5-1245U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14" Touch', touch:true, price:24000, use:['work'], tag:'تاتش',
-    desc:'نفس الـ 840 G9 بمعالج i5، بشاشة تاتش.' },
   { id:'eb840g9i7', brand:'HP', name:'HP EliteBook 840 G9', cpu:'Core i7-1265U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'14"', touch:false, price:24500, use:['work','dev'], tag:'الجيل 12',
     desc:'الـ 840 G9 بمعالج i7 الجيل الثاني عشر ورامات DDR5. مناسب للشغل والبرمجة.' },
   { id:'pb435g8', brand:'HP', name:'HP ProBook x360 435 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'13.3" Touch', touch:true, price:18500, use:['work','dev'], tag:'بيتقلب 360°',
