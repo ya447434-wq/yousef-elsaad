@@ -736,7 +736,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="YOUSEF ELSAAD">YOUSEF ELSAAD<span>.</span></a>
     <nav class="navlinks" aria-label="القائمة">
-      <a href="#shop">الأجهزة</a><a href="#pro">Workstations</a><a href="#pay">الدفع</a><a href="#policy">الضمان</a><a href="#compare">قارن</a><a href="#about">مين يوسف</a><a href="#faq">أسئلة</a><a href="#branches">الفروع</a><a href="#follow">تابعنا</a>
+      <a href="#shop">الأجهزة</a><a href="#pro">Workstations</a><a href="#pay">الدفع</a><a href="#policy">الضمان</a><a href="#compare">قارن</a><a href="#faq">أسئلة</a><a href="#branches">الفروع</a><a href="#follow">تابعنا</a>
     </nav>
     <div class="navcta"><div class="h-social" id="headSocial"></div>
       <button type="button" class="icon-btn" id="favBtn" aria-label="المفضلة" title="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="favN"></span></button>
@@ -874,21 +874,6 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
       <div class="p reveal"><b>الضمان</b><h3>سنة سوفتوير + 6 شهور هاردوير</h3><p>الضمان مكتوب وبتستلمه مع الجهاز، وبيتنفذ في أي فرع من فروعنا الأربعة.</p></div>
       <div class="p reveal"><b>الاستبدال والاسترجاع</b><h3>14 يوم</h3><p>لو الجهاز فيه مشكلة أو ماعجبكش، تقدر تبدّله أو ترجّعه خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات.</p></div>
       <div class="p reveal"><b>التقسيط</b><h3>على 9 أبلكيشنات أو فيزا المشتريات</h3><p>أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو. التقسيط من فرع مدينة نصر بس، لأن الماكينة هناك. <a class="link" href="#pay">اختار طريقتك</a></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="about-card reveal">
-      <div class="about-pic"><img src="images/yousef.webp" alt="يوسف السعد" width="900" height="900" loading="lazy"><div class="tag"><b class="latin">YOUSEF ELSAAD</b><span>صاحب الشركة</span></div></div>
-      <div class="about-copy">
-        <div class="kicker">مين يوسف السعد؟</div>
-        <h2>أنا اللي هرد عليك.<br>مش بوت.</h2>
-        <p>اللي بتشوفه في الفيديوهات هو نفسه اللي بيرد عليك على واتساب.</p>
-        <p>قولي هتستخدم الجهاز في إيه وميزانيتك قد إيه، وأنا أقولك أنهي جهاز يناسبك، وحالته بالظبط، وضمانه قد إيه. ولو الجهاز اللي عايزه مش عندي، هقولك بصراحة.</p>
-        <div class="ctas"><a class="btn wa" data-wa="أهلاً يا يوسف، عايز ترشيح لاب توب" href="https://wa.me/201062647185" target="_blank" rel="noopener">كلمني على واتساب</a><a class="btn ghost" href="https://www.tiktok.com/@youssefelsaad2" target="_blank" rel="noopener">شوف فيديوهاتي</a></div>
-      </div>
     </div>
   </div>
 </section>
@@ -1389,7 +1374,7 @@ $('#bTrack').innerHTML = SLIDES.map((s, i) => {
   const H = i === 0 ? 'h1' : 'h2';
   return `<div class="slide${i === 0 ? ' on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} من ${SLIDES.length}"><div class="inner">
     <div class="txt"><span class="eyebrow">${esc(s.eyebrow)}</span><${H}>${s.title}</${H}>${s.sub ? `<p class="sub">${esc(s.sub)}</p>` : `<div style="height:22px"></div>`}
-      <div class="row">${btn}${s.price ? `<span class="bprice">${money(d.price)}</span>` : `<a class="btn ghost" href="#about">مين يوسف؟</a>`}</div></div>
+      <div class="row">${btn}${s.price ? `<span class="bprice">${money(d.price)}</span>` : ''}</div></div>
     <div class="pic">${pic(d, i !== 0)}</div>
     <div class="brand">YOUSEF ELSAAD<span>.</span></div>
     <div class="bot"><div class="pills">${PILLS.map(p => `<span>${p}</span>`).join('')}</div><div class="contact">📞 0106 264 7185<br>📍 مدينة نصر · وسط البلد · أكتوبر · الفيوم</div></div>
