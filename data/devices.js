@@ -9,7 +9,7 @@ window.DEVICES = [
     desc:'معالج Ryzen 5 PRO من الجيل الأحدث. مناسب للشغل المكتبي والدراسة والبرمجة الخفيفة. فيه قطع من غير كاميرا أو من غير إضاءة كيبورد، وبنقولك قبل الشراء.' },
   { id:'eb845g8t', brand:'HP', name:'HP EliteBook 845 G8 Touch', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" Touch', touch:true, price:19500, use:['work','dev'], tag:'تاتش',
     desc:'Ryzen 7 بـ 8 أنوية وشاشة تاتش. أداء قوي للشغل والبرمجة.' },
-  { id:'eb845g8r7', brand:'HP', name:'HP EliteBook 845 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'', touch:false, price:18800, use:['work','dev'], tag:'Ryzen 7', photo:false,
+  { id:'eb845g8r7', brand:'HP', name:'HP EliteBook 845 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'', touch:false, price:18800, use:['work','dev'], tag:'Ryzen 7',
     desc:'Ryzen 7 PRO بـ 8 أنوية، من غير تاتش. أداء قوي للشغل والبرمجة.' },
   { id:'eb845g9r5', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 5 PRO 6650U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 660M', screen:'14" WUXGA', touch:false, price:18800, use:['work','dev'], tag:'رامات DDR5',
     desc:'جيل أحدث برامات DDR5 وكارت Radeon 660M أقوى من المدمج العادي.' },
