@@ -1020,7 +1020,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 </form>
 <div class="cursor-dot" id="cursorDot" aria-hidden="true">شوف</div>
 
-<script src="data/devices.js?v=EEDD4108B7"></script>
+<script src="data/devices.js?v=C6B549AC4D"></script>
 <script>
 /* ================= CONFIG: غيّر هنا بس ================= */
 const SITE = {
@@ -1259,7 +1259,7 @@ function openProduct(id) {
   const d = LIST.find(x => x.id === id); if (!d) return;
   lastFocus = document.activeElement;
   $('#mTag').textContent = d.tag; $('#mName').textContent = d.name; $('#mPrice').innerHTML = $('#sPrice').innerHTML = money(d.price); $('#mDesc').textContent = d.desc;
-  $('#mSpecs').innerHTML = [...specs(d), ['البطارية', 'بنقولك صحتها قبل الشراء'], ['مناسب لـ', d.use.map(u => USE[u]).join('، ')]]
+  $('#mSpecs').innerHTML = [...specs(d), ['البطارية', 'بنقولك صحتها قبل الشراء']]
     .map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('');
   $('#mPic').innerHTML = pic(d, false) + (REAL[d.id] ? `<div class="m-thumbs" aria-label="صور الجهاز">${[`images/${d.id}.jpg`, ...REAL[d.id].slice(1)].map((s, k) => `<button type="button" class="${k ? '' : 'on'}" data-src="${esc(s)}" aria-label="صورة ${k + 1}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('')}</div>` : '') + `<div class="cap">${REAL[d.id] ? 'صور حقيقية للموديل ده عندنا · اسأل على صور جهازك على واتساب' : d.photo === false ? 'هنبعتلك صور الجهاز الحقيقية على واتساب' : 'صورة توضيحية للموديل · هنبعتلك صور جهازك الحقيقية على واتساب'}</div>`;
   $('#mPic .m-thumbs')?.addEventListener('click', e => { const b = e.target.closest('button'), m = $('#mPic > img'); if (!b || !m) return; $('#mPic .m-thumbs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); m.src = b.dataset.src; });
@@ -1610,6 +1610,7 @@ const REAL = {
   eb845g8r7: ['images/real/eb845g8r7-3.jpg','images/real/eb845g8r7-1.jpg','images/real/eb845g8r7-2.jpg'],
   eb845g9r5: ['images/real/eb845g9-3.jpg','images/real/eb845g9-1.jpg','images/real/eb845g9-2.jpg','images/real/eb845g9-4.jpg'],
   eb845g9r7: ['images/real/eb845g9-3.jpg','images/real/eb845g9-1.jpg','images/real/eb845g9-2.jpg','images/real/eb845g9-4.jpg'],
+  eb845g9r7s: ['images/real/eb845g9-3.jpg','images/real/eb845g9-1.jpg','images/real/eb845g9-2.jpg','images/real/eb845g9-4.jpg'],
   eb845g9t: ['images/real/eb845g9-3.jpg','images/real/eb845g9-1.jpg','images/real/eb845g9-2.jpg','images/real/eb845g9-4.jpg'],
   pb435g8: ['images/real/pb435g8-7.jpg','images/real/pb435g8-1.jpg','images/real/pb435g8-2.jpg','images/real/pb435g8-3.jpg','images/real/pb435g8-4.jpg','images/real/pb435g8-5.jpg','images/real/pb435g8-6.jpg'],
   eb850g8: ['images/real/eb850g8-4.jpg','images/real/eb850g8-1.jpg','images/real/eb850g8-2.jpg','images/real/eb850g8-3.jpg','images/real/eb850g8-5.jpg'],

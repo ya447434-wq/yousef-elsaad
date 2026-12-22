@@ -1,20 +1,22 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
-   آخر تحديث: 21-12-2026 */
-window.DEVICES_UPDATED = '21 ديسمبر 2026، الساعة 12:05 ص';
+   آخر تحديث: 22-12-2026*/
+window.DEVICES_UPDATED = '22 ديسمبر 2026';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
   { id:'eb845g8', brand:'HP', name:'HP EliteBook 845 G8', cpu:'Ryzen 5 PRO 5650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:17500, use:['work','dev'], tag:'شغل ودراسة', note:'متاح بحالات مختلفة',
     desc:'معالج Ryzen 5 PRO من الجيل الأحدث. مناسب للشغل المكتبي والدراسة والبرمجة الخفيفة. فيه قطع من غير كاميرا أو من غير إضاءة كيبورد، وبنقولك قبل الشراء.' },
-  { id:'eb845g8t', brand:'HP', name:'HP EliteBook 845 G8 Touch', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" Touch', touch:true, price:19500, use:['work','dev'], tag:'تاتش',
+  { id:'eb845g8t', brand:'HP', name:'HP EliteBook 845 G8 Touch', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" Touch', touch:true, price:18800, use:['work','dev'], tag:'تاتش',
     desc:'Ryzen 7 بـ 8 أنوية وشاشة تاتش. أداء قوي للشغل والبرمجة.' },
   { id:'eb845g8r7', brand:'HP', name:'HP EliteBook 845 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'', touch:false, price:18800, use:['work','dev'], tag:'Ryzen 7',
     desc:'Ryzen 7 PRO بـ 8 أنوية، من غير تاتش. أداء قوي للشغل والبرمجة.' },
-  { id:'eb845g9r5', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 5 PRO 6650U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 660M', screen:'14" WUXGA', touch:false, price:18800, use:['work','dev'], tag:'رامات DDR5',
+  { id:'eb845g9r5', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 5 PRO 6650U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 660M', screen:'14" WUXGA', touch:false, price:20500, use:['work','dev'], tag:'رامات DDR5',
     desc:'جيل أحدث برامات DDR5 وكارت Radeon 660M أقوى من المدمج العادي.' },
-  { id:'eb845g9r7', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 7 PRO 6850U', ram:'16GB DDR5', storage:'512GB SSD', gpu:'Radeon 680M', screen:'14" WUXGA', touch:false, price:26800, use:['work','dev'], tag:'16GB رام',
+  { id:'eb845g9r7', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 7 PRO 6850U', ram:'16GB DDR5', storage:'512GB SSD', gpu:'Radeon 680M', screen:'14" WUXGA', touch:false, price:26000, use:['work','dev'], tag:'16GB رام',
     desc:'من أقوى أجهزة البيزنس: Ryzen 7، و16GB DDR5، و512GB، وكارت Radeon 680M. مريح جدًا للبرمجة والشغل التقيل.' },
+  { id:'eb845g9r7s', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 7 PRO 6850U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 680M', screen:'14" WUXGA', touch:false, price:22500, use:['work','dev'], tag:'Ryzen 7',
+    desc:'Ryzen 7 PRO بـ 8 أنوية، ورامات DDR5، وكارت Radeon 680M. أداء قوي للشغل والبرمجة بسعر أوفر من نسخة الـ 16GB.' },
   { id:'eb845g9t', brand:'HP', name:'HP EliteBook 845 G9 Touch', cpu:'Ryzen 7 PRO 6850U', ram:'16GB DDR5', storage:'512GB SSD', gpu:'Radeon 680M', screen:'14" Touch', touch:true, price:28800, use:['work','dev'], tag:'تاتش',
     desc:'نفس الـ 845 G9 Ryzen 7، بشاشة تاتش.' },
   { id:'eb850g8', brand:'HP', name:'HP EliteBook 850 G8', cpu:'Core i5-1145G7', ram:'16GB DDR4', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'15.6" FHD', touch:false, price:21500, use:['work','dev'], tag:'شاشة كبيرة',
@@ -23,13 +25,13 @@ window.DEVICES = [
     desc:'جهاز بيزنس 14 بوصة بمعالج Intel الجيل الحادي عشر.' },
   { id:'eb645g10', brand:'HP', name:'HP EliteBook 645 G10', cpu:'Ryzen 5 PRO 7530U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:17800, use:['work','dev'], tag:'موديل حديث',
     desc:'موديل حديث بمعالج Ryzen 5 PRO 7530U.' },
-  { id:'fortis', brand:'HP', name:'HP Pro x360 Fortis 11 G10', cpu:'Core i5-1230U', ram:'8GB (ثابتة)', storage:'128GB SSD', gpu:'Intel Iris Xe', screen:'11.6" Touch', touch:true, price:12000, use:['work'], tag:'بيتقلب 360°',
-    desc:'جهاز صغير وتقيل في التحمل، معمول للطلبة. شاشته تاتش وبتتقلب 360 درجة، فيبقى لابتوب أو تابلت. الرامات مش بتتزود والتخزين 128GB، فمناسب للمذاكرة والاستخدام الخفيف.' },
+  { id:'fortis', brand:'HP', name:'HP Pro x360 Fortis 11 G10', cpu:'Core i5-1230U', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'11.6" Touch', touch:true, price:12500, use:['work'], tag:'بيتقلب 360°',
+    desc:'جهاز صغير وتقيل في التحمل، معمول للطلبة. شاشته تاتش وبتتقلب 360 درجة، فيبقى لابتوب أو تابلت. الرامات مش بتتزود والتخزين 256GB، فمناسب للمذاكرة والاستخدام الخفيف.' },
   { id:'zb14u', brand:'HP', name:'HP ZBook 14u G6', cpu:'Core i7 (Gen 8)', ram:'8GB DDR4', storage:'256GB SSD', gpu:'Radeon Pro 4GB', screen:'14" FHD', touch:false, price:16500, use:['work','design'], tag:'Workstation',
     desc:'Workstation صغير بكارت شاشة منفصل 4GB. بداية كويسة لطلبة الهندسة والتصميم.' },
   { id:'zbfirefly1tb', brand:'HP', name:'HP ZBook Firefly 15 G8', cpu:'Core i7-1165G7', ram:'16GB DDR4', storage:'1TB SSD', gpu:'NVIDIA T500 4GB', screen:'15.6" FHD', touch:false, price:32500, use:['design','dev'], tag:'Workstation',
     desc:'Workstation خفيف بكارت NVIDIA T500، و16GB رام، و1TB تخزين. مناسب لأوتوكاد والتصميم.' },
-  { id:'zbfury', brand:'HP', name:'HP ZBook Fury 15 G8', cpu:'Core i7-11850H', ram:'16GB DDR4', storage:'512GB SSD', gpu:'NVIDIA RTX A2000', screen:'15.6" FHD', touch:false, price:39500, use:['design','dev'], tag:'الأقوى',
+  { id:'zbfury', brand:'HP', name:'HP ZBook Fury 15 G8', cpu:'Core i7-11850H', ram:'16GB DDR4', storage:'512GB SSD', gpu:'NVIDIA RTX A2000', screen:'15.6" FHD', touch:false, price:39000, use:['design','dev'], tag:'الأقوى',
     desc:'Workstation قوي بكارت RTX A2000. مناسب للبرامج الهندسية التقيلة، والريندر، والـ 3D.' },
   { id:'mbp2018', brand:'Apple', name:'MacBook Pro 15" 2018', cpu:'Core i9 (Gen 8)', ram:'32GB', storage:'512GB SSD', gpu:'Radeon Pro 4GB', screen:'15.4" Retina', touch:false, price:33000, use:['mac','design'], tag:'ماك',
     desc:'MacBook Pro موديل A1990 بمعالج i9 و32GB رام. مناسب للمونتاج والتصميم على الماك. ملحوظة: برامج زي Revit وSolidWorks مابتشتغلش على الماك.' },
