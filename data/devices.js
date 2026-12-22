@@ -55,5 +55,10 @@ window.DEVICES = [
     desc:'جهاز عملي بمعالج Ryzen 5 للشغل المكتبي والدراسة.' },
   { id:'cb3380', brand:'Dell', name:'Dell Chromebook 13 3380', cpu:'Celeron 3855U', ram:'', storage:'', gpu:'Intel', screen:'13"', touch:false, price:2500, use:['work'], tag:'Chromebook',
     desc:'Chromebook للتصفح والاستخدام الخفيف جدًا. بيشتغل بنظام ChromeOS مش ويندوز، فبرامج الويندوز مش بتشتغل عليه. اسأل يوسف عن الرامات والتخزين قبل الشراء.' },
+  { id:'lat5511', brand:'Dell', name:'Dell Latitude 5511', cpu:'Core i5-10400H', ram:'16GB DDR4', storage:'256GB SSD', gpu:'NVIDIA MX150 2GB', screen:'15.6"', touch:false, price:19500, use:['work','dev'], tag:'شاشة كبيرة',
+    desc:'شاشة كبيرة 15.6 بوصة، ومعالج i5 من فئة H القوية، و16GB رام، وكارت NVIDIA MX150. مناسب للشغل والبرمجة والدراسة.' },
+  { id:'zbfirefly15g7', brand:'HP', name:'HP ZBook Firefly 15 G7', cpu:'Core i7-10610U', ram:'16GB DDR4', storage:'256GB SSD', gpu:'Intel UHD', screen:'15.6"', touch:false, price:19500, use:['work','dev'], tag:'16GB رام',
+    desc:'ZBook خفيف بشاشة 15.6 بوصة ومعالج i7 و16GB رام. مناسب للشغل المكتبي والبرمجة.' },
+  { id:'mbp2019', brand:'Apple', name:'MacBook Pro 16" 2019', cpu:'Core i9 (Gen 9)', ram:'64GB', storage:'512GB SSD', gpu:'Radeon Pro 5500M 8GB', screen:'16" Retina', touch:false, price:39000, use:['mac','design'], tag:'64GB رام',
+    desc:'MacBook Pro بشاشة 16 بوصة، ومعالج i9، و64GB رام، وكارت 8GB. للمونتاج والتصميم التقيل على الماك. ملحوظة: برامج زي Revit وSolidWorks مابتشتغلش على الماك.' },
 ];
-

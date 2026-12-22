@@ -724,6 +724,8 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 @media(max-width:480px){.pk{gap:10px;padding:10px;align-items:flex-start}.pk img,.pk .ph{width:84px;height:64px}}
 #quiz .modal-box{display:block}
 .m-addr{margin:0 0 12px;font-size:14.5px;line-height:1.8;color:var(--ink2)}.m-go{display:flex;gap:8px;flex-wrap:wrap}.b-main span{display:block;line-height:1.9}.b-main .btn{margin-top:14px}
+.m-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:thin}.m-thumbs button{flex:0 0 64px;height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:0;overflow:hidden;opacity:.75;cursor:pointer}.m-thumbs button.on{border-color:var(--ink);opacity:1}.m-thumbs img{width:100%;height:100%;object-fit:cover}
+.rp-angles{max-width:96%;overflow-x:auto;scrollbar-width:none}.rp-angles button{flex:0 0 54px}.rp-angles img{object-fit:cover;mix-blend-mode:normal}
 </style>
 </head>
 <body class="no-js">
@@ -1018,7 +1020,7 @@ dialog.ck::backdrop{background:rgba(10,13,22,.55);backdrop-filter:blur(14px)}
 </form>
 <div class="cursor-dot" id="cursorDot" aria-hidden="true">شوف</div>
 
-<script src="data/devices.js?v=6A8110AB38"></script>
+<script src="data/devices.js?v=C18849A075"></script>
 <script>
 /* ================= CONFIG: غيّر هنا بس ================= */
 const SITE = {
@@ -1259,7 +1261,8 @@ function openProduct(id) {
   $('#mTag').textContent = d.tag; $('#mName').textContent = d.name; $('#mPrice').innerHTML = $('#sPrice').innerHTML = money(d.price); $('#mDesc').textContent = d.desc;
   $('#mSpecs').innerHTML = [...specs(d), ['البطارية', 'بنقولك صحتها قبل الشراء'], ['مناسب لـ', d.use.map(u => USE[u]).join('، ')]]
     .map(([k, v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join('');
-  $('#mPic').innerHTML = pic(d, false) + `<div class="cap">${d.photo === false ? 'هنبعتلك صور الجهاز الحقيقية على واتساب' : 'صورة توضيحية للموديل · هنبعتلك صور جهازك الحقيقية على واتساب'}</div>`;
+  $('#mPic').innerHTML = pic(d, false) + (REAL[d.id] ? `<div class="m-thumbs" aria-label="صور الجهاز">${[`images/${d.id}.jpg`, ...REAL[d.id].slice(1)].map((s, k) => `<button type="button" class="${k ? '' : 'on'}" data-src="${esc(s)}" aria-label="صورة ${k + 1}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('')}</div>` : '') + `<div class="cap">${REAL[d.id] ? 'صور حقيقية للموديل ده عندنا · اسأل على صور جهازك على واتساب' : d.photo === false ? 'هنبعتلك صور الجهاز الحقيقية على واتساب' : 'صورة توضيحية للموديل · هنبعتلك صور جهازك الحقيقية على واتساب'}</div>`;
+  $('#mPic .m-thumbs')?.addEventListener('click', e => { const b = e.target.closest('button'), m = $('#mPic > img'); if (!b || !m) return; $('#mPic .m-thumbs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); m.src = b.dataset.src; });
   modal.dataset.id = d.id;
   $('#mGov').innerHTML = govOptions(gov);
   updateModal();
@@ -1595,6 +1598,38 @@ function addWithLoad(btn, id, fromEl, after) {
   }, { passive: true });
 })();
 
+const REAL = {
+  mbp2019: ['images/real/mbp2019-1.jpg','images/real/mbp2019-2.jpg','images/real/mbp2019-3.jpg'],
+  zbfury: ['images/real/zbfury15g8-5.jpg','images/real/zbfury15g8-1.jpg','images/real/zbfury15g8-2.jpg','images/real/zbfury15g8-3.jpg','images/real/zbfury15g8-4.jpg'],
+  zbfuryt1200: ['images/real/zbfury15g8-5.jpg','images/real/zbfury15g8-1.jpg','images/real/zbfury15g8-2.jpg','images/real/zbfury15g8-3.jpg','images/real/zbfury15g8-4.jpg'],
+  pb445g9: ['images/real/pb445g9-2.jpg','images/real/pb445g9-1.jpg','images/real/pb445g9-3.jpg','images/real/pb445g9-4.jpg'],
+  eb845g7: ['images/real/eb845g7-2.jpg','images/real/eb845g7-1.jpg','images/real/eb845g7-3.jpg','images/real/eb845g7-4.jpg'],
+  lat7420: ['images/real/lat7420-3.jpg','images/real/lat7420-1.jpg','images/real/lat7420-2.jpg','images/real/lat7420-4.jpg'],
+  eb845g8: ['images/real/eb845g8-4.jpg','images/real/eb845g8-1.jpg','images/real/eb845g8-2.jpg','images/real/eb845g8-3.jpg','images/real/eb845g8-5.jpg','images/real/eb845g8-6.jpg','images/real/eb845g8-7.jpg','images/real/eb845g8-8.jpg','images/real/eb845g8-9.jpg'],
+  eb845g8t: ['images/real/eb845g8-4.jpg','images/real/eb845g8-1.jpg','images/real/eb845g8-2.jpg','images/real/eb845g8-3.jpg','images/real/eb845g8-5.jpg','images/real/eb845g8-6.jpg','images/real/eb845g8-7.jpg','images/real/eb845g8-8.jpg','images/real/eb845g8-9.jpg'],
+  eb845g8r7: ['images/real/eb845g8-4.jpg','images/real/eb845g8-1.jpg','images/real/eb845g8-2.jpg','images/real/eb845g8-3.jpg','images/real/eb845g8-5.jpg','images/real/eb845g8-6.jpg','images/real/eb845g8-7.jpg','images/real/eb845g8-8.jpg','images/real/eb845g8-9.jpg'],
+  eb845g9r5: ['images/real/eb845g9-3.jpg','images/real/eb845g9-1.jpg','images/real/eb845g9-2.jpg','images/real/eb845g9-4.jpg'],
+  eb845g9r7: ['images/real/eb845g9-3.jpg','images/real/eb845g9-1.jpg','images/real/eb845g9-2.jpg','images/real/eb845g9-4.jpg'],
+  eb845g9t: ['images/real/eb845g9-3.jpg','images/real/eb845g9-1.jpg','images/real/eb845g9-2.jpg','images/real/eb845g9-4.jpg'],
+  pb435g8: ['images/real/pb435g8-7.jpg','images/real/pb435g8-1.jpg','images/real/pb435g8-2.jpg','images/real/pb435g8-3.jpg','images/real/pb435g8-4.jpg','images/real/pb435g8-5.jpg','images/real/pb435g8-6.jpg'],
+  eb850g8: ['images/real/eb850g8-4.jpg','images/real/eb850g8-1.jpg','images/real/eb850g8-2.jpg','images/real/eb850g8-3.jpg','images/real/eb850g8-5.jpg'],
+  eb645g10: ['images/real/eb645g10-3.jpg','images/real/eb645g10-1.jpg','images/real/eb645g10-2.jpg','images/real/eb645g10-4.jpg','images/real/eb645g10-5.jpg'],
+  lat5511: ['images/real/lat5511-1.jpg','images/real/lat5511-2.jpg','images/real/lat5511-3.jpg','images/real/lat5511-4.jpg'],
+  zbfirefly1tb: ['images/real/zbfirefly15g8-6.jpg','images/real/zbfirefly15g8-1.jpg','images/real/zbfirefly15g8-2.jpg','images/real/zbfirefly15g8-3.jpg','images/real/zbfirefly15g8-4.jpg','images/real/zbfirefly15g8-5.jpg'],
+  mbp2018: ['images/real/mbp2018-4.jpg','images/real/mbp2018-1.jpg','images/real/mbp2018-2.jpg','images/real/mbp2018-3.jpg','images/real/mbp2018-5.jpg','images/real/mbp2018-6.jpg','images/real/mbp2018-7.jpg','images/real/mbp2018-8.jpg','images/real/mbp2018-9.jpg','images/real/mbp2018-10.jpg'],
+  lat7430: ['images/real/lat7430-5.jpg','images/real/lat7430-1.jpg','images/real/lat7430-2.jpg','images/real/lat7430-3.jpg','images/real/lat7430-4.jpg','images/real/lat7430-6.jpg'],
+  x1c6: ['images/real/x1c6-5.jpg','images/real/x1c6-1.jpg','images/real/x1c6-2.jpg','images/real/x1c6-3.jpg','images/real/x1c6-4.jpg'],
+  zb14u: ['images/real/zb14u-4.jpg','images/real/zb14u-1.jpg','images/real/zb14u-2.jpg','images/real/zb14u-3.jpg','images/real/zb14u-5.jpg'],
+  surface4: ['images/real/surface4-3.jpg','images/real/surface4-1.jpg','images/real/surface4-2.jpg','images/real/surface4-4.jpg'],
+  fortis: ['images/real/fortis-3.jpg','images/real/fortis-1.jpg','images/real/fortis-2.jpg','images/real/fortis-4.jpg'],
+  surface3: ['images/real/surface3-4.jpg','images/real/surface3-1.jpg','images/real/surface3-2.jpg','images/real/surface3-3.jpg','images/real/surface3-5.jpg','images/real/surface3-6.jpg'],
+  cb3380: ['images/real/cb3380-3.jpg','images/real/cb3380-1.jpg','images/real/cb3380-2.jpg','images/real/cb3380-4.jpg'],
+  zbfirefly15g7: ['images/real/zbfirefly15g7-6.jpg','images/real/zbfirefly15g7-1.jpg','images/real/zbfirefly15g7-2.jpg','images/real/zbfirefly15g7-3.jpg','images/real/zbfirefly15g7-4.jpg','images/real/zbfirefly15g7-5.jpg','images/real/zbfirefly15g7-7.jpg','images/real/zbfirefly15g7-8.jpg'],
+  eb840g9: ['images/real/eb840g9-3.jpg','images/real/eb840g9-1.jpg','images/real/eb840g9-2.jpg','images/real/eb840g9-4.jpg','images/real/eb840g9-5.jpg','images/real/eb840g9-6.jpg','images/real/eb840g9-7.jpg'],
+  eb840g9i7: ['images/real/eb840g9-3.jpg','images/real/eb840g9-1.jpg','images/real/eb840g9-2.jpg','images/real/eb840g9-4.jpg','images/real/eb840g9-5.jpg','images/real/eb840g9-6.jpg','images/real/eb840g9-7.jpg'],
+  eb840g8: ['images/real/eb840g8-6.jpg','images/real/eb840g8-1.jpg','images/real/eb840g8-2.jpg','images/real/eb840g8-3.jpg','images/real/eb840g8-4.jpg','images/real/eb840g8-5.jpg','images/real/eb840g8-7.jpg','images/real/eb840g8-8.jpg','images/real/eb840g8-9.jpg'],
+};
+
 /* 8) زوايا الجهاز (أمام / جنب / ضهر) جوه الاختيار + زرار بيتضاف */
 const ANGLES = {
   mbp2018: [1, 2, 3, 4, 5, 6].map(n => `images/spin/macbook-${n}.jpg`),
@@ -1610,7 +1645,7 @@ rail.addEventListener('click', () => {
     const nb = old.cloneNode(true); old.replaceWith(nb);
     nb.addEventListener('click', () => addWithLoad(nb, d.id, $('#rpStage'), on => { nb.textContent = on ? 'في طلبك ✓' : 'أضف لطلبي'; nb.classList.toggle('in', on); }));
   }
-  const fr = ANGLES[d.id]; if (!fr) return;
+  const fr = REAL[d.id] ? REAL[d.id].slice(1) : ANGLES[d.id]; if (!fr || !fr.length) return;
   const st = $('#rpStage'), main = () => st.querySelector(':scope > img');
   const box = document.createElement('div'); box.className = 'rp-angles'; box.setAttribute('aria-label', 'صور من زوايا تانية');
   box.innerHTML = [`images/${d.id}.jpg`, ...fr].map((s, k) => `<button type="button" class="${k ? '' : 'on'}" data-src="${esc(s)}" aria-label="زاوية ${k + 1}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('');
