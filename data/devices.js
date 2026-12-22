@@ -31,8 +31,6 @@ window.DEVICES = [
     desc:'Workstation خفيف بكارت NVIDIA T500، و16GB رام، و1TB تخزين. مناسب لأوتوكاد والتصميم.' },
   { id:'zbfury', brand:'HP', name:'HP ZBook Fury 15 G8', cpu:'Core i7-11850H', ram:'16GB DDR4', storage:'512GB SSD', gpu:'NVIDIA RTX A2000', screen:'15.6" FHD', touch:false, price:39500, use:['design','dev'], tag:'الأقوى',
     desc:'Workstation قوي بكارت RTX A2000. مناسب للبرامج الهندسية التقيلة، والريندر، والـ 3D.' },
-  { id:'zbfuryt1200', brand:'HP', name:'HP ZBook Fury 15 G8 Touch', cpu:'Core i7 (Gen 11)', ram:'16GB DDR4', storage:'512GB SSD', gpu:'NVIDIA T1200', screen:'15.6" Touch', touch:true, price:37500, use:['design','dev'], tag:'Workstation تاتش',
-    desc:'ZBook Fury بكارت T1200 وشاشة تاتش.' },
   { id:'mbp2018', brand:'Apple', name:'MacBook Pro 15" 2018', cpu:'Core i9 (Gen 8)', ram:'32GB', storage:'512GB SSD', gpu:'Radeon Pro 4GB', screen:'15.4" Retina', touch:false, price:33000, use:['mac','design'], tag:'ماك',
     desc:'MacBook Pro موديل A1990 بمعالج i9 و32GB رام. مناسب للمونتاج والتصميم على الماك. ملحوظة: برامج زي Revit وSolidWorks مابتشتغلش على الماك.' },
   { id:'surface4', brand:'Microsoft', name:'Surface Laptop 4', cpu:'Core i5-1145G7', ram:'8GB (ثابتة)', storage:'256GB SSD', gpu:'Intel Iris Xe', screen:'13.5" Touch', touch:true, price:16500, use:['work'], tag:'أسود · تاتش',
