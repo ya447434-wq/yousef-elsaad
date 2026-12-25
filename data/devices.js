@@ -1,7 +1,7 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
-   آخر تحديث: 22-12-2026*/
-window.DEVICES_UPDATED = '22 ديسمبر 2026';
+   آخر تحديث: 25-12-2026*/
+window.DEVICES_UPDATED = '25 ديسمبر 2026';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
@@ -11,11 +11,11 @@ window.DEVICES = [
     desc:'Ryzen 7 بـ 8 أنوية وشاشة تاتش. أداء قوي للشغل والبرمجة.' },
   { id:'eb845g8r7', brand:'HP', name:'HP EliteBook 845 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'', touch:false, price:18800, use:['work','dev'], tag:'Ryzen 7',
     desc:'Ryzen 7 PRO بـ 8 أنوية، من غير تاتش. أداء قوي للشغل والبرمجة.' },
-  { id:'eb845g9r5', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 5 PRO 6650U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 660M', screen:'14" WUXGA', touch:false, price:20500, use:['work','dev'], tag:'رامات DDR5',
+  { id:'eb845g9r5', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 5 PRO 6650U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 660M', screen:'14" WUXGA', touch:false, price:18500, use:['work','dev'], tag:'رامات DDR5',
     desc:'جيل أحدث برامات DDR5 وكارت Radeon 660M أقوى من المدمج العادي.' },
   { id:'eb845g9r7', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 7 PRO 6850U', ram:'16GB DDR5', storage:'512GB SSD', gpu:'Radeon 680M', screen:'14" WUXGA', touch:false, price:26000, use:['work','dev'], tag:'16GB رام',
     desc:'من أقوى أجهزة البيزنس: Ryzen 7، و16GB DDR5، و512GB، وكارت Radeon 680M. مريح جدًا للبرمجة والشغل التقيل.' },
-  { id:'eb845g9r7s', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 7 PRO 6850U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 680M', screen:'14" WUXGA', touch:false, price:22500, use:['work','dev'], tag:'Ryzen 7',
+  { id:'eb845g9r7s', brand:'HP', name:'HP EliteBook 845 G9', cpu:'Ryzen 7 PRO 6850U', ram:'8GB DDR5', storage:'256GB SSD', gpu:'Radeon 680M', screen:'14" WUXGA', touch:false, price:21500, use:['work','dev'], tag:'Ryzen 7',
     desc:'Ryzen 7 PRO بـ 8 أنوية، ورامات DDR5، وكارت Radeon 680M. أداء قوي للشغل والبرمجة بسعر أوفر من نسخة الـ 16GB.' },
   { id:'eb845g9t', brand:'HP', name:'HP EliteBook 845 G9 Touch', cpu:'Ryzen 7 PRO 6850U', ram:'16GB DDR5', storage:'512GB SSD', gpu:'Radeon 680M', screen:'14" Touch', touch:true, price:28800, use:['work','dev'], tag:'تاتش',
     desc:'نفس الـ 845 G9 Ryzen 7، بشاشة تاتش.' },
