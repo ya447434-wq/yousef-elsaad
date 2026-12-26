@@ -27,7 +27,6 @@
  "address":{"@type":"PostalAddress","streetAddress":"82 مصطفى النحاس","addressLocality":"مدينة نصر","addressRegion":"القاهرة","addressCountry":"EG"},
  "sameAs":["https://www.facebook.com/alsaad.laptops","https://www.facebook.com/profile.php?id=61593575650728","https://www.tiktok.com/@youssefelsaad2","https://www.instagram.com/youssefelsaad1/","https://www.youtube.com/@YoussefAbdullah-k8k"]}
 </script>
-<link rel="preload" as="image" fetchpriority="high" imagesrcset="images/t/hero-640.webp 640w, images/t/hero-1050.webp 1050w" imagesizes="(max-width:760px) 92vw, 52vw">
 <style>
 :root{
   --bg:#f5f5f7; --ink:#1d1d1f; --ink2:#424245; --muted:#6e6e73; --line:#d2d2d7; --soft:#e8e8ed;
@@ -843,6 +842,154 @@ main>section:not(.hx):not(.shop):not(#compare){content-visibility:auto;contain-i
 @font-face{font-family:"Cairo F";src:local("Arial"),local("Tahoma"),local("Noto Sans Arabic"),local("Roboto");ascent-override:130.3%;descent-override:57.1%;line-gap-override:0%}
 .hx,.hx .btn,.hx-find select{font-family:Cairo,"Cairo F",sans-serif}
 @media(max-width:760px){.hx-sub{min-height:3.3em}.hx-prom a{min-height:88px}}
+/* ===== 26-12: مساعد الاختيار + كل الفلاتر ===== */
+#quiz .modal-box{max-width:720px}.asf{display:flex;gap:8px;align-items:stretch;margin-bottom:18px}.asf textarea{flex:1;min-width:0;resize:none;border:1.5px solid var(--line);border-radius:16px;padding:11px 14px;font:600 16px/1.6 Cairo;color:var(--ink);background:#fff}.asf textarea:focus{outline:3px solid #9cc6ff;border-color:var(--blue)}.asf .btn{border-radius:16px}
+.arow{margin-bottom:14px}.arow>b{display:block;font-size:14px;margin-bottom:7px}.arow>div{display:flex;flex-wrap:wrap;gap:7px}
+.aopt{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;min-height:44px;padding:7px 14px;font:700 14px Cairo}.aopt[aria-pressed="true"]{background:#e6f0fc;border-color:var(--blue);color:#004a99}.aopt span{font-size:17px;margin-inline-start:4px}
+#asR{scroll-margin-top:12px}#asR h4{font-size:19px;margin:20px 0 10px;padding-top:18px;border-top:1px solid var(--line)}#qBox .amsg{color:var(--ink2);margin:0 0 12px;font-size:15px}
+#asR .pk img{width:84px;height:105px;object-fit:cover;border-radius:12px;mix-blend-mode:normal}.actas{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.actas .btn{flex:1;min-height:48px}
+.fac{margin:-10px 0 22px;background:#fff;border:1px solid var(--line);border-radius:18px}.fac summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 18px;min-height:46px}.fac summary i{font:700 13px var(--latin);background:var(--blue);color:#fff;border-radius:99px;padding:2px 9px;margin-inline-start:6px}
+.fac-in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 28px;padding:4px 18px 18px}.fac fieldset{border:0;margin:0;padding:8px 0;min-width:0}.fac legend{font-weight:800;font-size:14px;padding:0 0 7px;color:var(--ink2)}.fac fieldset>div{display:flex;flex-wrap:wrap;gap:6px}.fac .fchip{min-height:42px;padding:5px 12px;font-size:13.5px}.fac .clr{background:none;border:0;color:var(--blue);font-weight:700;padding:10px 18px 16px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.asf{flex-direction:column}.asf .btn{min-height:50px}.qbox{padding:22px 16px}.fac-in{grid-template-columns:1fr;padding:0 14px 12px}.fac{margin-top:-4px}}
+.ic-aman{background:#0d7a8a}
+@media(max-width:760px){.finder-cta{display:flex}}
+/* ===== 26-12: اللاب مدموج في الجملة (يوسف: "ادمج صورة اللاب بس في الكلام، شيك جدا") =====
+   نفس الواجهة الأصلية: الألوان والدواير والأزرار. الجملة بتبدأ يمين فوق، وبتكمل بعد اللاب شمال تحت.
+   --f1/--f2 مقاس كل نص، --x إزاحة اللاب، --n سطور النص الأول (من FIT في build.py) */
+.banner{--u:min(11.8px,.84vw)}
+.b-track{height:calc(var(--u)*56)}
+.slide .inner.mix{display:block;padding:0}
+.mix h1,.mix h2{display:contents}
+.mix .t1,.mix .t2{position:absolute;white-space:nowrap;line-height:1.16;font-weight:900;letter-spacing:-.5px;color:#0a3d91}
+.mix .t1{top:calc(5% - var(--u)*var(--f1)*.14);right:0;z-index:1;font-size:calc(var(--u)*var(--f1))}
+.mix .t2{bottom:calc(14% + 74px);left:0;z-index:1;font-size:calc(var(--u)*var(--f2))}
+.mix h1 em,.mix h2 em{padding-block:.14em}
+.mix .cut{position:absolute;z-index:2;left:calc(50% + var(--u)*var(--x));top:5%;height:81%;aspect-ratio:var(--r);transform:translateX(-50%);pointer-events:none}
+.mix .cut img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 30px rgba(8,35,85,.28)) drop-shadow(0 5px 8px rgba(8,35,85,.16))}
+.mix .act{position:absolute;z-index:3;left:0;bottom:14%}
+.mix .say{position:absolute;z-index:1;right:0;top:calc(5% + var(--u)*var(--f1)*1.06*var(--n) + 14px);max-width:calc(var(--u)*24);margin:0;font-size:clamp(14px,calc(var(--u)*1.5),18px);line-height:1.85;color:var(--ink2)}
+
+@media(prefers-reduced-motion:no-preference){
+  .mix .t1,.mix .t2,.mix .cut img{transition:transform 1.1s cubic-bezier(.2,.75,.2,1)}
+  .slide:not(.on) .t1{transform:translateX(46px)}.slide:not(.on) .t2{transform:translateX(-46px)}.slide:not(.on) .cut img{transform:translateY(26px) scale(.95)}
+}
+@media(max-width:1100px){
+  .b-track{height:clamp(610px,calc(100svh - 168px),720px)}
+  .slide .inner.mix{width:90vw;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 42px}
+  .mix .t1,.mix .t2,.mix .cut,.mix .act,.mix .say,.mix .vows{position:relative;inset:auto;transform:none}
+  .mix .t1 br,.mix .t2 br{display:none}
+    .mix .t1,.mix .t2{font-size:clamp(38px,min(13vw,7.4svh),72px);line-height:1.2}.mix.long .t1,.mix.long .t2{font-size:clamp(33px,min(10.8vw,6.6svh),62px)}
+  .mix .t1{order:1;margin-top:4px}.mix .cut{order:2;height:clamp(200px,37svh,360px);margin:4px 0 2px}
+  .mix .t2{order:3;z-index:3}.mix .say{order:4;max-width:330px;margin:2px auto 0;font-size:14.5px;line-height:1.65}
+  .mix .act{order:5;margin-top:12px}.mix .vows{order:6;margin-top:auto;width:auto;border:0;padding:0;justify-content:center;gap:6px 16px;flex-wrap:wrap}.mix .vows li{font-size:12.5px;gap:5px}.mix .vows svg{width:16px;height:16px}
+  .b-dots{top:auto;bottom:12px}.b-arrow{display:none}
+}
+/* شكل بروفيشنال: إضاءة ناعمة بدل الدواير، أيقونات خط بدل الإيموجي، وهيدر هادي */
+.slide{background:radial-gradient(48% 62% at 50% 46%,#fff 0,rgba(255,255,255,0) 100%),linear-gradient(120deg,#f3f8ff 0%,#dfecfd 100%)}
+.b-track{height:calc(var(--u)*54)}
+.mix .vows{position:absolute;inset:auto 0 0;z-index:3;display:flex;justify-content:space-between;list-style:none;margin:0;padding:15px 0 17px;border-top:1px solid rgba(10,61,145,.13)}
+.mix .vows li{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#23406f;white-space:nowrap}
+.mix .vows svg{width:20px;height:20px;fill:none;stroke:#0066cc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mix .bprice{font-size:26px}
+.b-dots{gap:7px}.b-dots button{width:7px;height:7px;border:0;background:rgba(10,61,145,.24)}.b-dots button[aria-selected="true"]{width:24px}
+.b-arrow{background:transparent;box-shadow:none;color:rgba(10,61,145,.55)}.b-arrow:hover{background:#fff;color:#0a3d91}
+.ticker{display:none!important}
+.h-social{filter:grayscale(1) opacity(.62);transition:filter .25s}.h-social:hover{filter:none}
+@media(min-width:1101px){.b-dots{top:auto;bottom:70px;left:50%}}
+@media(max-width:1100px){.b-track{height:clamp(590px,calc(100svh - 134px),700px)}.mix .vows{position:relative;inset:auto;margin-top:auto;border:0;padding:0;justify-content:center;gap:6px 16px;flex-wrap:wrap}.mix .vows li{font-size:12.5px;gap:5px}.mix .vows svg{width:16px;height:16px}}
+.cat .ci,.cat .ic,.cat>i,.cat .e{display:none}.cat{padding-block:16px}
+/* ===== 26-12: الطلب من على الصورة من غير ما يفتح الجهاز (يوسف) ===== */
+#grid .card .go{position:absolute;inset:auto 12px 12px;z-index:3;display:flex;gap:8px}
+#grid .card .go .ord{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:13px;background:#0066cc;color:#fff;font:700 15.5px Cairo,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 8px 22px rgba(4,22,56,.3);transition:background .2s}
+#grid .card .go .ord:hover{background:#0056ad}
+#grid .card .go svg{width:19px;height:19px;flex:none}
+#grid .card .go .ord svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#grid .card .go .owa{flex:0 0 46px;min-height:46px;display:grid;place-items:center;border-radius:13px;background:#fff;color:#128c4a;box-shadow:0 8px 22px rgba(4,22,56,.22);transition:background .2s}
+#grid .card .go .owa svg{width:23px;height:23px;fill:currentColor}
+#grid .card .go .owa:hover{background:#e9f9ef}
+#grid .card .go :focus-visible,#grid .card .prow :focus-visible{outline:3px solid #7ab8ff;outline-offset:2px}
+#grid .card .prow{display:flex;align-items:center;gap:4px}
+#grid .card .prow .price{margin-inline-end:auto}
+#grid .card .prow .cmpb{position:static;inset:auto;opacity:1;transform:none;background:none;box-shadow:none;border:0;padding:0 8px;min-height:40px;font-size:13.5px;font-weight:600;color:var(--muted)}
+#grid .card .prow .cmpb[aria-pressed=true]{color:#0066cc}
+#grid .card .prow .fav{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;cursor:pointer;margin-inline-end:-8px}
+@media(max-width:760px){
+  #grid .card .go{inset:auto 8px 8px;gap:6px}
+  #grid .card .go .ord{min-height:44px;font-size:14px;gap:6px;border-radius:12px}
+  #grid .card .go .ord svg{width:17px;height:17px}
+  #grid .card .go .owa{flex-basis:44px;min-height:44px;border-radius:12px}
+  #grid .card .prow{gap:0}
+  #grid .card .prow .price{font-size:17.5px;white-space:nowrap}
+  #grid .card .prow .cmpb{padding:0 4px;font-size:12.5px}
+  #grid .card .prow .fav{width:34px;margin-inline-end:-6px}
+}
+@media(max-width:359px){#grid .card .go .ord svg{display:none}#grid .card .prow{flex-wrap:wrap}#grid .card .prow .price{flex:1 0 100%}#grid .card .prow .cmpb{margin-inline-end:auto;padding:0}}
+/* ===== 26-12: الواجهة بأسلوب صفحات Apple (يوسف: "الوجهة دي بالتحديد تكون زي شركة ماك، بروفيشنال"). الواجهة بس =====
+   خلفية سادة، سطر صغير، جملة كبيرة في النص، زرارين، واللاب كبير تحتها. MAC_FACE = False في build.py يرجّع القديم */
+.banner{background:#f5f5f7}
+.b-track{height:clamp(660px,calc(100svh - 104px),860px)}
+.slide,.slide.on{background:#f5f5f7}
+.slide .lux{display:flex;flex-direction:column;align-items:center;width:min(1120px,90vw);height:100%;padding:clamp(34px,5.4vh,60px) 0 58px;text-align:center}
+.lux .k{margin:0 0 6px;font-size:clamp(17px,1.5vw,21px);font-weight:600;line-height:1.5;color:#1d1d1f}
+.slide .lux h1,.slide .lux h2{font-size:clamp(44px,5.5vw,80px);font-weight:700;line-height:1.22;letter-spacing:0;color:#1d1d1f;text-wrap:balance}
+.lux .d{margin:8px 0 0;max-width:640px;font-size:clamp(17px,1.45vw,21px);line-height:1.65;font-weight:400;color:#515154;text-wrap:balance}
+.lux .a{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:20px}
+.lux .a .btn{min-height:46px;padding:9px 24px;border-radius:99px;font-size:16px;font-weight:600;box-shadow:none;display:inline-flex;align-items:center;background:#0066cc;color:#fff;border:1px solid #0066cc}
+.lux .a .btn:hover{background:#0056ad;transform:none}
+.lux .a .btn.o{background:none;color:#0066cc}.lux .a .btn.o:hover{background:#0066cc;color:#fff}
+.lux .pc{flex:1;min-height:0;width:100%;margin-top:clamp(18px,3vh,34px);display:grid;place-items:center}
+.lux .pc img{display:block;max-width:100%;width:auto;height:100%;min-height:0;object-fit:contain;filter:drop-shadow(0 22px 26px rgba(0,0,0,.2))}
+.lux .pc{grid-template-rows:minmax(0,1fr)}
+.b-dots,.b-dots button{transition:none}
+.b-dots{top:auto!important;bottom:12px!important;left:50%;gap:0}
+.b-dots button,.b-dots button[aria-selected="true"]{width:28px;height:32px;border:0;border-radius:8px;background:none;display:grid;place-items:center}
+.b-dots button::before{content:"";width:8px;height:8px;border-radius:9px;background:#86868b;opacity:.55;transition:width .3s,opacity .3s}
+.b-dots button[aria-selected="true"]::before{width:22px;opacity:1;background:#1d1d1f}
+
+.b-arrow{color:#6e6e73}.b-arrow:hover{background:rgba(127,127,132,.18);color:inherit}
+@media(prefers-reduced-motion:no-preference){.lux .pc img{transition:transform 1.2s cubic-bezier(.2,.75,.2,1)}.slide:not(.on) .pc img{transform:translateY(22px) scale(.97)}}
+/* الوعود مرة واحدة تحت الواجهة، بدل ما تتكرر في كل شريحة */
+.vowbar{background:#fff;border-bottom:1px solid #e8e8ed}
+.vowbar ul{list-style:none;margin:0 auto;padding:17px 0;width:min(1120px,90vw);display:flex;justify-content:space-between;gap:10px 22px}
+.vowbar li{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#1d1d1f;white-space:nowrap}
+.vowbar svg{width:20px;height:20px;flex:none;fill:none;stroke:#0066cc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1100px){.b-track{height:clamp(600px,calc(100svh - 128px),780px)}.vowbar ul{flex-wrap:wrap;justify-content:center}}
+@media(max-width:760px){
+  .slide .lux{padding:26px 0 52px}.slide .lux h1,.slide .lux h2{font-size:clamp(36px,11vw,50px);line-height:1.24}
+  .lux .k{font-size:16px;margin-bottom:4px}.lux .d{font-size:16px;line-height:1.6;max-width:350px}.lux .a{margin-top:16px;gap:9px}.lux .a .btn{min-height:44px;font-size:15px;padding:8px 19px}
+  .vowbar ul{padding:14px 0;gap:9px 18px}.vowbar li{font-size:13px;gap:6px}.vowbar svg{width:17px;height:17px}
+}
+.slide .lux{margin-inline:auto;padding-top:clamp(26px,4.2vh,46px)}.lux .pc{margin-top:clamp(14px,2.2vh,24px)}
+/* هيدر هادي: السوشيال موجود في قسم "تابعنا" وآخر الصفحة */
+header .h-social{display:none}
+@media(max-width:760px){.slide .lux{padding-top:24px}.lux .pc{margin-top:14px}}
+.lux .d{margin-top:18px}@media(max-width:760px){.lux .d{margin-top:12px}}
+/* المكان محجوز قبل ما خط Cairo يحمّل، علشان الصفحة ماتتهزش */
+.slide .lux h1{min-height:1.22em}.lux .k{min-height:1.5em}.lux .d{min-height:1.65em}
+@media(max-width:760px){.slide .lux h1{min-height:2.48em}.slide .lux h1+.d{min-height:3.2em}}
+.lux .k,.slide .lux h1,.slide .lux h2,.lux .d{width:100%}
+/* يوسف 26-12: "الكلام يكون أزرق وأبيض ودمج مع بعض"، و"شيل الأسود وخليه أبيض زي الماك" */
+.banner,.slide,.slide.on{background:#fff}.vowbar{border-top:1px solid #f0f0f3}
+.lux h1 span,.lux h2 span{background:linear-gradient(100deg,#0a3d91 0%,#0066cc 24%,#4aa8ff 42%,#9ccfff 50%,#4aa8ff 58%,#0066cc 76%,#0a3d91 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-block:.06em}
+@media(forced-colors:active){.lux h1 span,.lux h2 span{background:none;color:CanvasText}}
+@font-face{font-family:CairoFB;src:local('Tahoma'),local('Arial');ascent-override:130.4%;descent-override:57.1%;line-gap-override:0%}
+body,.lux,.lux h1,.lux h2,.lux .btn{font-family:Cairo,CairoFB,Tahoma,Arial,sans-serif}
+/* ===== 26-12: إصلاحات التقييم ===== */
+html{scroll-padding-top:70px}.shop .toolbar,#compare .sec-head{scroll-margin-top:14px}
+#menuBtn{display:none}
+#menu{width:min(440px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;border:0;padding:16px 22px 30px;background:#fff;color:#1d1d1f;overflow:auto}
+#menu::backdrop{background:rgba(0,0,0,.34)}
+#menu .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}#menu .mh b{font-size:17px}
+#menu .mx{width:44px;height:44px;border:0;border-radius:50%;background:#f5f5f7;font-size:24px;line-height:1;cursor:pointer;color:inherit}
+#menu form{display:flex;gap:8px;margin-bottom:12px}#menu input{flex:1;min-width:0;height:48px;border:1px solid #d2d2d7;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:inherit}
+#menu form .btn{border-radius:12px;min-height:48px;padding-inline:20px}
+#menu nav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid #ececef;font-size:19px;font-weight:600;color:inherit}
+#menu nav a:hover{color:#0066cc}
+@media(max-width:1060px){#menuBtn{display:grid}#srchBtn{display:none}}
+@media(max-width:760px){.navcta .btn.wa{display:none}}
+.priv{margin:12px 0 0;font-size:13.5px;line-height:1.7;color:#6e6e73}.priv a{color:#0066cc;text-decoration:underline}
+.look-tabs button{min-height:44px}.b .wal{color:#0066cc;font-weight:600}
+@media(max-width:360px){.navcta{gap:4px}.logo{letter-spacing:1.5px;font-size:14px}}
 </style>
 <!-- Meta Pixel: PageView + Contact (WhatsApp clicks). Off on localhost unless ?pixeltest -->
 <script>
@@ -854,7 +1001,7 @@ fbq('track','PageView');
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href*="wa.me"],a[href*="whatsapp.com"]'))fbq('track','Contact')},true);
 }
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "الأجهزة جديدة؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. الأجهزة استيراد ألماني فرز أول، يعني اتستخدمت قبل كده بس حالتها ممتازة واتفحصت. وأي ملاحظة على جهاز معين (خدش أو كسر بسيط أو من غير كاميرا) بنقولهالك قبل ما تشتري."}}, {"@type": "Question", "name": "الضمان قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "سنة سوفتوير و6 شهور هاردوير، والضمان مكتوب وبتستلمه مع الجهاز."}}, {"@type": "Question", "name": "بتوصّلوا المحافظات؟ والدفع إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، بنوصّل لكل محافظات مصر. بتدفع 300 جنيه شحن، وتمن الجهاز تدفعه للمندوب لما يوصلك، خلال يوم أو اتنين بالكتير. وتقدر كمان تحوّل المبلغ على إنستا باي أو فودافون كاش (عمولة فودافون كاش 10 جنيه على كل 1,000)."}}, {"@type": "Question", "name": "أقدر أبدّل أو أرجّع الجهاز؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات."}}, {"@type": "Question", "name": "فيه تقسيط؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. على أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو، أو بفيزا المشتريات من البنوك. التقسيط بيتعمل في فرع مدينة نصر بس: 82 شارع مصطفى النحاس. اختار طريقتك وابعت الطلب."}}, {"@type": "Question", "name": "أقدر أشوف الجهاز قبل ما أشتري؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. تعالى فرع مدينة نصر وشوفه وجرّبه بنفسك: 82 شارع مصطفى النحاس، المنطقة السادسة، مدينة نصر، القاهرة. افتح الخريطة. ولو بعيد، اطلب على واتساب صور وفيديو للجهاز نفسه."}}, {"@type": "Question", "name": "الصور اللي على الموقع هي نفس الجهاز اللي هاخده؟", "acceptedAnswer": {"@type": "Answer", "text": "الصور اللي على الموقع حقيقية ومتصورة عندنا لنفس الموديل. القطعة اللي هتستلمها ممكن تختلف في الحالة شوية، علشان كده بنبعتلك صورها هي بالظبط على واتساب قبل الشراء."}}, {"@type": "Question", "name": "إزاي أعرف أنهي جهاز يناسبني؟", "acceptedAnswer": {"@type": "Answer", "text": "قولنا على واتساب هتستخدمه في إيه (دراسة، شغل مكتبي، برمجة، هندسة وتصميم) وميزانيتك قد إيه، ويوسف هيرشحلك الجهاز المناسب، مش الأغلى."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "الأجهزة جديدة؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. الأجهزة استيراد ألماني فرز أول، يعني اتستخدمت قبل كده بس حالتها ممتازة واتفحصت. وأي ملاحظة على جهاز معين (خدش أو كسر بسيط أو من غير كاميرا) بنقولهالك قبل ما تشتري."}}, {"@type": "Question", "name": "الضمان قد إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "سنة سوفتوير و6 شهور هاردوير، والضمان مكتوب وبتستلمه مع الجهاز."}}, {"@type": "Question", "name": "بتوصّلوا المحافظات؟ والدفع إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، بنوصّل لكل محافظات مصر. بتحوّل 300 جنيه شحن قبل ما نبعت الجهاز، وتمن الجهاز تدفعه كاش للمندوب لما يوصلك، خلال يوم أو اتنين بالكتير. وتقدر كمان تحوّل المبلغ على إنستا باي أو فودافون كاش (عمولة فودافون كاش 10 جنيه على كل 1,000)."}}, {"@type": "Question", "name": "أقدر أبدّل أو أرجّع الجهاز؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه، خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات."}}, {"@type": "Question", "name": "فيه تقسيط؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. على أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو، أو بفيزا المشتريات من البنوك. التقسيط بيتعمل في فرع مدينة نصر بس: 82 شارع مصطفى النحاس. اختار طريقتك وابعت الطلب."}}, {"@type": "Question", "name": "أقدر أشوف الجهاز قبل ما أشتري؟", "acceptedAnswer": {"@type": "Answer", "text": "أيوه. تعالى فرع مدينة نصر وشوفه وجرّبه بنفسك: 82 شارع مصطفى النحاس، المنطقة السادسة، مدينة نصر، القاهرة. افتح الخريطة. ولو بعيد، اطلب على واتساب صور وفيديو للجهاز نفسه."}}, {"@type": "Question", "name": "الصور اللي على الموقع هي نفس الجهاز اللي هاخده؟", "acceptedAnswer": {"@type": "Answer", "text": "الصور اللي على الموقع حقيقية ومتصورة عندنا لنفس الموديل. القطعة اللي هتستلمها ممكن تختلف في الحالة شوية، علشان كده بنبعتلك صورها هي بالظبط على واتساب قبل الشراء."}}, {"@type": "Question", "name": "إزاي أعرف أنهي جهاز يناسبني؟", "acceptedAnswer": {"@type": "Answer", "text": "قولنا على واتساب هتستخدمه في إيه (دراسة، شغل مكتبي، برمجة، هندسة وتصميم) وميزانيتك قد إيه، ويوسف هيرشحلك الجهاز المناسب، مش الأغلى."}}]}</script>
 </head>
 <body class="no-js">
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2484691425397903&ev=PageView&noscript=1"><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1746944103621053&ev=PageView&noscript=1"></noscript>
@@ -868,40 +1015,36 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
       <a href="#shop">الأجهزة</a><a href="#pro">Workstations</a><a href="#pay">الدفع</a><a href="#policy">الضمان</a><a href="#compare">قارن</a><a href="#faq">أسئلة</a><a href="#branches">الفروع</a><a href="#follow">تابعنا</a>
     </nav>
     <div class="navcta"><div class="h-social" id="headSocial"></div>
+      <button type="button" class="icon-btn" id="srchBtn" aria-label="بحث" title="بحث" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M20 20l-4-4M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14"/></svg></button>
       <button type="button" class="icon-btn" id="favBtn" aria-label="المفضلة" title="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="favN"></span></button>
       <button type="button" class="icon-btn" id="bagBtn" aria-label="طلبي" title="طلبي"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n" id="bagN"></span></button>
+      <button type="button" class="icon-btn" id="menuBtn" aria-label="القائمة" title="القائمة" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
       <a class="btn blue sm" href="#shop">تسوّق</a><a class="btn wa sm" data-wa="أهلاً، عايز أسأل على لاب توب" href="https://wa.me/201062647185" target="_blank" rel="noopener">واتساب</a></div>
   </div>
 </header>
 
 <main id="top">
 <noscript><h1>YOUSEF ELSAAD: لاب توب استيراد فرز أول بضمان، مدينة نصر</h1><ul><li><a href="p/eb845g7/">HP EliteBook 845 G7، Ryzen 5 PRO 4650U، 8GB DDR4، 256GB SSD</a></li><li><a href="p/eb845g8/">HP EliteBook 845 G8، Ryzen 5 PRO 5650U، 8GB DDR4، 256GB SSD</a></li><li><a href="p/eb845g8t/">HP EliteBook 845 G8 Touch، Ryzen 7 PRO 5850U، 8GB DDR4، 256GB SSD</a></li><li><a href="p/eb845g8r7/">HP EliteBook 845 G8، Ryzen 7 PRO 5850U، 8GB DDR4، 256GB SSD</a></li><li><a href="p/eb845g9r5/">HP EliteBook 845 G9، Ryzen 5 PRO 6650U، 8GB DDR5، 256GB SSD</a></li><li><a href="p/eb845g9r7/">HP EliteBook 845 G9، Ryzen 7 PRO 6850U، 16GB DDR5، 512GB SSD</a></li><li><a href="p/eb845g9r7s/">HP EliteBook 845 G9، Ryzen 7 PRO 6850U، 8GB DDR5، 256GB SSD</a></li><li><a href="p/eb845g9t/">HP EliteBook 845 G9 Touch، Ryzen 7 PRO 6850U، 16GB DDR5، 512GB SSD</a></li><li><a href="p/eb850g8/">HP EliteBook 850 G8، Core i5-1145G7، 16GB DDR4، 256GB SSD</a></li><li><a href="p/eb840g8/">HP EliteBook 840 G8، Core i5-1135G7، 8GB DDR4، 256GB SSD</a></li><li><a href="p/eb645g10/">HP EliteBook 645 G10، Ryzen 5 PRO 7530U، 8GB DDR4، 256GB SSD</a></li><li><a href="p/fortis/">HP Pro x360 Fortis 11 G10، Core i5-1230U، 8GB (ثابتة)، 256GB SSD</a></li><li><a href="p/zb14u/">HP ZBook 14u G6، Core i7 (Gen 8)، 8GB DDR4، 256GB SSD</a></li><li><a href="p/zbfirefly1tb/">HP ZBook Firefly 15 G8، Core i7-1165G7، 16GB DDR4، 1TB SSD</a></li><li><a href="p/zbfury/">HP ZBook Fury 15 G8، Core i7-11850H، 16GB DDR4، 512GB SSD</a></li><li><a href="p/mbp2018/">MacBook Pro 15&quot; 2018، Core i9 (Gen 8)، 32GB، 512GB SSD</a></li><li><a href="p/surface4/">Surface Laptop 4، Core i5-1145G7، 8GB (ثابتة)، 256GB SSD</a></li><li><a href="p/surface3/">Surface Laptop 3، Core i7-1065G7، 16GB (ثابتة)، 256GB SSD</a></li><li><a href="p/lat7420/">Dell Latitude 7420، Core i5 (Gen 11)، 8GB (ثابتة)، 256GB SSD</a></li><li><a href="p/lat7430/">Dell Latitude 7430، Core i7-1265U، 16GB (ثابتة)، 256GB SSD</a></li><li><a href="p/x1c6/">Lenovo ThinkPad X1 Carbon Gen 6، Core i7-8650U، 16GB (ثابتة)، 256GB SSD</a></li><li><a href="p/eb840g9/">HP EliteBook 840 G9، Core i5-1245U، 8GB DDR5، 256GB SSD</a></li><li><a href="p/eb840g9i7/">HP EliteBook 840 G9، Core i7-1265U، 8GB DDR5، 256GB SSD</a></li><li><a href="p/pb435g8/">HP ProBook x360 435 G8، Ryzen 7 PRO 5850U، 8GB DDR4، 256GB SSD</a></li><li><a href="p/pb445g9/">HP ProBook 445 G9، Ryzen 5، 8GB DDR4، 256GB SSD</a></li><li><a href="p/cb3380/">Dell Chromebook 13 3380، Celeron 3855U، ، </a></li><li><a href="p/lat5511/">Dell Latitude 5511، Core i5-10400H، 16GB DDR4، 256GB SSD</a></li><li><a href="p/zbfirefly15g7/">HP ZBook Firefly 15 G7، Core i7-10610U، 16GB DDR4، 256GB SSD</a></li><li><a href="p/mbp2019/">MacBook Pro 16&quot; 2019، Core i9 (Gen 9)، 64GB، 512GB SSD</a></li></ul></noscript>
-<section class="hx" aria-labelledby="hxT">
-  <div class="hx-pic"><img src="images/real/mbp2018-4.jpg" srcset="images/t/hero-640.webp 640w, images/t/hero-1050.webp 1050w" sizes="(max-width:760px) 92vw, 52vw" width="1050" height="1400" fetchpriority="high" alt="لاب توب متصور جوه المحل عندنا"></div>
-  <div class="wrap hx-in">
-    <h1 id="hxT">ثقتك أغلى<br>من أي بيعة.</h1>
-    <p class="hx-sub">لاب توب استيراد متصور عندنا بجد. بنقولك حالته بالظبط قبل ما تطلبه.</p>
-    <form class="hx-find" id="hxFind">
+<section class="banner" aria-roledescription="carousel" aria-label="عروض وأجهزة">
+  <div class="b-track" id="bTrack"><div class="slide on"><div class="lux"><p class="k">لاب توب استيراد ألماني فرز أول</p><h1><span>ثقتك أغلى من أي بيعة.</span></h1><p class="d">متفحص قبل البيع، وبضمان مكتوب، وتشوف صور جهازك إنت قبل ما تشتري.</p><div class="a"><a class="btn" href="#shop">شوف الأجهزة والأسعار</a><a class="btn o" href="#shop">ساعدني أختار</a></div><div class="pc"><img src="images/cut/mbp2018-s.webp" srcset="images/cut/mbp2018-s.webp 486w, images/cut/mbp2018.webp 678w" sizes="(max-width:760px) 72vw, 540px" width="678" height="871" alt="MacBook Pro متصور عندنا" fetchpriority="high"></div></div></div></div>
+  <button type="button" class="b-arrow prev" id="bPrev" aria-label="اللي قبله">›</button>
+  <button type="button" class="b-arrow next" id="bNext" aria-label="اللي بعده">‹</button>
+  <div class="b-dots" id="bDots" role="tablist" aria-label="اختار العرض"></div>
+</section>
+<div class="vowbar"><ul id="vows"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg>توصيل لكل مصر</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg>الدفع عند الاستلام</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>ضمان سنة</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8M8 5L4 9l4 4"/></svg>14 يوم استرجاع</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M6.5 14.5h4"/></svg>تقسيط من الفرع</li></ul></div>
+<div hidden><form class="hx-find" id="hxFind">
       <label>عايزه لـ<select id="hxUse"></select></label>
       <label>في حدود<select id="hxBud"></select></label>
       <button type="submit" class="btn blue" id="hxGo">وريني الأجهزة</button>
     </form>
-    <button type="button" class="hx-help" id="hxHelp">مش عارف تختار؟ جاوب على سؤالين</button>
-  </div>
-  <div class="hx-prom"><div class="wrap">
-    <a href="#policy"><b>ضمان سنة + 14 يوم استرجاع</b><span>سنة سوفتوير و6 شهور هاردوير، مكتوبين</span></a>
-    <a data-wa="أهلاً يا يوسف، عايز أطلب لاب توب يوصلني" href="https://wa.me/201062647185" target="_blank" rel="noopener"><b>بنوصّل لكل محافظات مصر</b><span>300 جنيه شحن، وتمن الجهاز لما يوصلك</span></a>
-    <a href="#pay"><b>قسّطه براحتك</b><span>9 أبلكيشنات أو فيزا المشتريات، من فرع مدينة نصر</span></a>
-    <a href="#pro"><b>للمهندسين والمصممين</b><span>أجهزة Workstation للأوتوكاد وريفيت والريندر</span></a>
-  </div></div>
-</section>
+    <button type="button" class="hx-help" id="hxHelp">مش عارف تختار؟ قولّي محتاج إيه</button></div>
 
 <div class="cats"><div class="wrap"><div class="cat-row" id="cats"></div></div></div>
 
 <section class="shop" id="shop">
   <div class="wrap">
     <div class="sec-head reveal"><h2>الأجهزة المتاحة.</h2><p>كل الأسعار بالجنيه المصري ومحدّثة يوم <b id="priceDate"></b>. كل الأجهزة دي متاحة. كلمنا على واتساب قبل ما تيجي الفرع.</p></div>
-    <div class="finder-cta reveal"><div><b>مش عارف تختار؟</b><small>جاوب على سؤالين، ونرشّحلك الأوفر والأنسب والأقوى لاستخدامك وميزانيتك.</small></div><button type="button" class="btn" id="finderOpen">ساعدني أختار ←</button></div>
+    <div class="finder-cta reveal"><div><b>مش عارف تختار؟</b><small>اكتب اللي محتاجه بكلامك، ونرشّحلك الأوفر والأنسب والأقوى من الأجهزة المتاحة.</small></div><button type="button" class="btn" id="finderOpen">ساعدني أختار ←</button></div>
     <div class="recent" id="recent" hidden><h4>شفتهم قريب</h4><div class="rrow" id="recentRow"></div></div>
     <div class="toolbar">
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على جهاز: EliteBook، i7، 16GB، تاتش..." aria-label="دوّر على جهاز"></label>
@@ -913,6 +1056,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
       </div>
     </div>
     <div class="feats" id="feats" role="group" aria-label="فلاتر سريعة"></div>
+    <details class="fac" id="fac"><summary>كل الفلاتر <i id="facN" hidden></i></summary><div class="fac-in" id="facIn"></div><button type="button" class="clr" id="facClr" hidden>شيل كل الفلاتر</button></details>
     <p class="fnote" id="findNote" role="status" hidden></p>
     <div class="grid" id="grid"></div>
     <p class="note">الصور دي متصورة عندنا لأجهزة حقيقية من نفس الموديل. قبل الشراء بنبعتلك على واتساب صور الجهاز اللي هتستلمه بالظبط.</p>
@@ -1014,7 +1158,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   <div class="wrap">
     <div class="sec-head reveal"><h2>التوصيل والضمان والتقسيط.</h2><p>كل الشروط مكتوبة هنا قبل ما تطلب.</p></div>
     <div class="p-grid">
-      <div class="p reveal"><b>التوصيل والدفع</b><h3>بنوصّل لكل محافظات مصر</h3><p>بتدفع 300 جنيه شحن بس، وتمن الجهاز تدفعه للمندوب لما يوصلك. بيوصل خلال يوم أو اتنين بالكتير. ولو قريب من فرع، تقدر تستلمه من الفرع.</p></div>
+      <div class="p reveal"><b>التوصيل والدفع</b><h3>بنوصّل لكل محافظات مصر</h3><p>بتحوّل 300 جنيه شحن قبل ما نبعت الجهاز، وتمن الجهاز تدفعه كاش للمندوب لما يوصلك. بيوصل خلال يوم أو اتنين بالكتير. ولو قريب من فرع، تقدر تستلمه من الفرع.</p></div>
       <div class="p reveal"><b>الضمان</b><h3>سنة سوفتوير + 6 شهور هاردوير</h3><p>الضمان مكتوب وبتستلمه مع الجهاز، وبيتنفذ في أي فرع من فروعنا الأربعة.</p></div>
       <div class="p reveal"><b>الاستبدال والاسترجاع</b><h3>14 يوم</h3><p>لو الجهاز فيه مشكلة أو ماعجبكش، تقدر تبدّله أو ترجّعه خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات.</p></div>
       <div class="p reveal"><b>التقسيط</b><h3>على 9 أبلكيشنات أو فيزا المشتريات</h3><p>أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو. التقسيط من فرع مدينة نصر بس، لأن الماكينة هناك. <a class="link" href="#pay">اختار طريقتك</a></p></div>
@@ -1039,7 +1183,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
     <div class="faq-list reveal">
       <details><summary>الأجهزة جديدة؟</summary><p>لأ. الأجهزة استيراد ألماني فرز أول، يعني اتستخدمت قبل كده بس حالتها ممتازة واتفحصت. وأي ملاحظة على جهاز معين (خدش أو كسر بسيط أو من غير كاميرا) بنقولهالك قبل ما تشتري.</p></details>
       <details><summary>الضمان قد إيه؟</summary><p>سنة سوفتوير و6 شهور هاردوير، والضمان مكتوب وبتستلمه مع الجهاز.</p></details>
-      <details><summary>بتوصّلوا المحافظات؟ والدفع إزاي؟</summary><p>أيوه، بنوصّل لكل محافظات مصر. بتدفع 300 جنيه شحن، وتمن الجهاز تدفعه للمندوب لما يوصلك، خلال يوم أو اتنين بالكتير. وتقدر كمان تحوّل المبلغ على إنستا باي أو فودافون كاش (عمولة فودافون كاش 10 جنيه على كل 1,000).</p></details>
+      <details><summary>بتوصّلوا المحافظات؟ والدفع إزاي؟</summary><p>أيوه، بنوصّل لكل محافظات مصر. بتحوّل 300 جنيه شحن قبل ما نبعت الجهاز، وتمن الجهاز تدفعه كاش للمندوب لما يوصلك، خلال يوم أو اتنين بالكتير. وتقدر كمان تحوّل المبلغ على إنستا باي أو فودافون كاش (عمولة فودافون كاش 10 جنيه على كل 1,000).</p></details>
       <details><summary>أقدر أبدّل أو أرجّع الجهاز؟</summary><p>أيوه، خلال 14 يوم من الاستلام. كلّمنا على واتساب ونقولك الخطوات.</p></details>
       <details><summary>فيه تقسيط؟</summary><p>أيوه. على أمان، وكونتكت، وفرصة، وحالًا، وخزنة، وSeven، وTRU، وسهولة، وڤاليو، أو بفيزا المشتريات من البنوك. التقسيط بيتعمل في فرع مدينة نصر بس: 82 شارع مصطفى النحاس. <a class="link" href="#pay">اختار طريقتك وابعت الطلب</a>.</p></details>
       <details><summary>أقدر أشوف الجهاز قبل ما أشتري؟</summary><p>أيوه. تعالى فرع مدينة نصر وشوفه وجرّبه بنفسك: 82 شارع مصطفى النحاس، المنطقة السادسة، مدينة نصر، القاهرة. <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=82+%D8%B4%D8%A7%D8%B1%D8%B9+%D9%85%D8%B5%D8%B7%D9%81%D9%89+%D8%A7%D9%84%D9%86%D8%AD%D8%A7%D8%B3+%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D9%86%D8%B5%D8%B1+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">افتح الخريطة</a>. ولو بعيد، اطلب على واتساب صور وفيديو للجهاز نفسه.</p></details>
@@ -1054,16 +1198,16 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
     <div class="sec-head reveal"><h2>فروعنا.</h2><p>كلمنا على واتساب قبل ما تيجي علشان نتأكد إن الجهاز اللي عايزه موجود في الفرع.</p></div>
     <div class="b-grid">
       <div class="b reveal b-main"><b>مدينة نصر</b><span>82 شارع مصطفى النحاس، المنطقة السادسة، مدينة نصر، القاهرة<br>هنا المعاينة والتقسيط</span><a class="btn blue sm" href="https://www.google.com/maps/search/?api=1&amp;query=82+%D8%B4%D8%A7%D8%B1%D8%B9+%D9%85%D8%B5%D8%B7%D9%81%D9%89+%D8%A7%D9%84%D9%86%D8%AD%D8%A7%D8%B3+%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D9%86%D8%B5%D8%B1+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">افتح الخريطة</a></div>
-      <div class="b reveal"><b>وسط البلد</b><span>اطلب العنوان على واتساب</span></div>
-      <div class="b reveal"><b>6 أكتوبر</b><span>اطلب العنوان على واتساب</span></div>
-      <div class="b reveal"><b>الفيوم</b><span>اطلب العنوان على واتساب</span></div>
+      <div class="b reveal"><b>وسط البلد</b><span>استلام من الفرع<br><a class="wal" data-wa="أهلاً يا يوسف، عايز عنوان فرع وسط البلد ومواعيده" href="https://wa.me/201062647185" target="_blank" rel="noopener">ابعتلي العنوان والمواعيد</a></span></div>
+      <div class="b reveal"><b>6 أكتوبر</b><span>استلام من الفرع<br><a class="wal" data-wa="أهلاً يا يوسف، عايز عنوان فرع 6 أكتوبر ومواعيده" href="https://wa.me/201062647185" target="_blank" rel="noopener">ابعتلي العنوان والمواعيد</a></span></div>
+      <div class="b reveal"><b>الفيوم</b><span>استلام من الفرع<br><a class="wal" data-wa="أهلاً يا يوسف، عايز عنوان فرع الفيوم ومواعيده" href="https://wa.me/201062647185" target="_blank" rel="noopener">ابعتلي العنوان والمواعيد</a></span></div>
     </div>
   </div>
 </section>
 
 <section class="follow" id="follow">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>تابعنا على كل المنصات.</h2><p>أجهزة جديدة كل يوم، ونصايح قبل ما تشتري، وآراء العملاء.</p></div>
+    <div class="sec-head reveal"><h2>تابعنا على كل المنصات.</h2><p>أجهزة جديدة كل يوم، ونصايح قبل ما تشتري.</p></div>
     <div class="s-grid reveal" id="social"></div>
   </div>
 </section>
@@ -1081,8 +1225,8 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   <div class="wrap">
     <div class="f-grid">
       <div><a class="logo" href="#top">YOUSEF ELSAAD<span>.</span></a><p>لاب توب استيراد ألماني فرز أول بضمان مكتوب. 4 فروع في مصر.</p></div>
-      <div><h4>تسوّق</h4><a href="#shop">كل الأجهزة</a><a href="#pro">Workstations</a><a href="#compare">قارن الأجهزة</a></div>
-      <div><h4>مساعدة</h4><a href="#policy">التوصيل والدفع</a><a href="#policy">الضمان والاسترجاع</a><a href="#pay">الدفع والتقسيط</a><a href="#faq">أسئلة شائعة</a><a href="#branches">الفروع</a></div>
+      <div><h4>تسوّق</h4><a href="#shop">كل الأجهزة</a><a href="#pro">Workstations</a><a href="#compare">قارن الأجهزة</a><a href="laptops/engineering/">لابتوب للهندسة والتصميم</a><a href="laptops/programming/">لابتوب للبرمجة</a><a href="laptops/study/">لابتوب للشغل والدراسة</a></div>
+      <div><h4>مساعدة</h4><a href="#policy">التوصيل والدفع</a><a href="#policy">الضمان والاسترجاع</a><a href="#pay">الدفع والتقسيط</a><a href="#faq">أسئلة شائعة</a><a href="#branches">الفروع</a><a href="privacy/">الخصوصية</a></div>
       <div><h4>تابعنا</h4><div class="f-social" id="footSocial"></div></div>
     </div>
     <div class="f-bottom"><span>© <span id="year"></span> YOUSEF ELSAAD — يوسف السعد</span><span>واتساب: <a class="latin" href="https://wa.me/201062647185" target="_blank" rel="noopener">0106 264 7185</a></span></div>
@@ -1138,6 +1282,9 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   </div>
   <aside class="ck-side" id="ckSide" aria-label="ملخص الطلب"></aside>
 </div></dialog>
+<dialog id="menu" aria-label="القائمة والبحث"><div class="mh"><b>عايز توصل لإيه؟</b><button type="button" class="mx" aria-label="إغلاق">×</button></div>
+<form id="menuF"><input id="menuQ" type="search" placeholder="EliteBook، i7، لحد 18 ألف" aria-label="دوّر على جهاز" enterkeyhint="search"><button class="btn blue" type="submit">دوّر</button></form>
+<nav aria-label="أقسام الصفحة"><a href="#shop">كل الأجهزة</a><a href="#shop" data-help>ساعدني أختار</a><a href="#compare">قارن الأجهزة</a><a href="#pay">الدفع والتقسيط</a><a href="#policy">التوصيل والضمان</a><a href="#branches">الفروع</a><a href="#faq">أسئلة بتتسأل كتير</a></nav></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal quiz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qTitle">
   <div class="modal-box"><button class="close" id="qClose" aria-label="إغلاق">×</button><div class="qbox" id="qBox"></div></div>
@@ -1147,7 +1294,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 <div class="tray" id="tray" role="region" aria-label="المقارنة"><div><ul id="trayList"></ul><button type="button" class="btn sm line" id="trayClear">امسح</button><button type="button" class="btn sm blue" id="trayGo"></button></div></div>
 <form class="askbar" id="askBar" role="search" aria-label="قولّي بتشتغل إيه">
   <div class="ask-sugs" id="askSugs"></div>
-  <div class="ask-pill"><span class="ask-ic" aria-hidden="true">✦</span><input id="askQ" type="text" autocomplete="off" placeholder="قولّي بتشتغل إيه… وأنا أطلعلك جهازك" aria-label="قولّي بتشتغل إيه"><button type="submit" aria-label="دوّر">←</button></div>
+  <div class="ask-pill"><span class="ask-ic" aria-hidden="true">✦</span><input id="askQ" type="text" autocomplete="off" placeholder="قولّي محتاج إيه… وأنا أرشّحلك" aria-label="قولّي بتشتغل إيه"><button type="submit" aria-label="دوّر">←</button></div>
 </form>
 <div class="cursor-dot" id="cursorDot" aria-hidden="true">شوف</div>
 
@@ -1242,6 +1389,10 @@ const CATS = [
 let cat = 'all', brand = 'all', cmpIds = []; const feat = new Set();
 const gb = v => (parseInt(v) || 0) * (/tb/i.test(v) ? 1024 : 1);
 const FEATS = { ram16: ['رام 16GB أو أكتر', d => gb(d.ram) >= 16], ssd512: ['تخزين 512GB أو أكتر', d => gb(d.storage) >= 512], gpu: ['كارت شاشة منفصل', d => /nvidia|radeon pro/i.test(d.gpu)], big: ['شاشة 15 بوصة أو أكبر', d => parseFloat(d.screen) >= 15], i7: ['Core i7 / Ryzen 7 أو أعلى', d => /i7|i9|Ryzen [79]/.test(d.cpu)] };
+/* كل الفلاتر: جوه المجموعة "أو"، وبين المجموعات "و" */
+const FACET = { cpu: ['المعالج', [['i5', 'Core i5'], ['i7', 'Core i7'], ['i9', 'Core i9'], ['Ryzen 5', 'Ryzen 5'], ['Ryzen 7', 'Ryzen 7'], ['Celeron', 'Celeron']], (d, v) => d.cpu.includes(v)], ram: ['الرامات', [...new Set(LIST.map(d => gb(d.ram)))].filter(Boolean).sort((a, b) => a - b).map(v => [v, v + 'GB']), (d, v) => gb(d.ram) === +v], ssd: ['التخزين', [...new Set(LIST.map(d => gb(d.storage)))].filter(Boolean).sort((a, b) => a - b).map(v => [v, v >= 1000 ? Math.round(v / 1000) + 'TB' : v + 'GB']), (d, v) => gb(d.storage) === +v],
+  gfx: ['كارت الشاشة', [['own', 'منفصل'], ['in', 'مدمج']], (d, v) => /nvidia|radeon pro/i.test(d.gpu) === (v === 'own')], scr: ['الشاشة', [['s', 'أقل من 14 بوصة'], ['m', '14 بوصة'], ['l', '15 بوصة أو أكبر'], ['t', 'تاتش']], (d, v) => { const i = parseFloat(d.screen) || 0; return v === 't' ? d.touch : v === 's' ? i > 0 && i < 14 : v === 'm' ? i >= 14 && i < 15 : i >= 15; }] };
+const featOk = (d, skip) => { const g = {}; for (const k of feat) { if (FEATS[k]) { if (!FEATS[k][1](d)) return false; } else { const [a, v] = k.split(':'); if (a !== skip) (g[a] ||= []).push(v); } } return Object.entries(g).every(([a, vs]) => vs.some(v => FACET[a][2](d, v))); };
 const shotSrc = d => window.THUMBS ? `images/t/${d.id}-v.webp` : `images/${d.id}.jpg`;
 const shot = d => d.photo === false ? pic(d) : `<img src="${esc(shotSrc(d))}" alt="${esc(d.name)}" width="480" height="600" loading="lazy" decoding="async">`;
 $('#cats').innerHTML = CATS.map(c => `<button type="button" class="cat${c.k === 'all' ? ' active' : ''}" data-cat="${c.k}"><i>${c.i}</i><b>${c.t}</b><small>${LIST.filter(c.f).length} موديل</small></button>`).join('');
@@ -1253,7 +1404,7 @@ $$('.chip').forEach(b => b.addEventListener('click', () => { brand = b.dataset.b
 const FIND = (() => {
   const norm = s => String(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ڤ/g, 'ف').replace(/پ/g, 'ب')
     .replace(/(\d)[,،٬](?=\d{3}(?!\d))/g, '$1').replace(/["”″]|\binch(es)?\b/g, ' بوصه ').replace(/(\d)\.(\d)/g, '$1·$2').replace(/[^a-z0-9\u0621-\u064a·]+/g, ' ').replace(/·/g, '.').replace(/(\d)([\u0621-\u064a])/g, '$1 $2').replace(/([\u0621-\u064a])(\d)/g, '$1 $2').trim();
-  const ext = d => /pro 4gb|nvidia/i.test(d.gpu), inch = d => parseFloat(d.screen) || 0;
+  const ext = d => /radeon pro|nvidia/i.test(d.gpu), inch = d => parseFloat(d.screen) || 0;
   const gen = d => { const a = /gen (\d+)/i.exec(d.cpu); if (a) return +a[1]; const m = /i\d-(\d{4,5})/.exec(d.cpu); return m ? +(m[1].length === 5 || m[1][0] === '1' ? m[1].slice(0, 2) : m[1][0]) : 0; };
   const flip = d => /360/.test(d.name + d.tag), win = d => d.brand !== 'Apple' && !/chromebook/i.test(d.name);
   /* كلام من أكتر من كلمة ← كلمة واحدة */
@@ -1316,6 +1467,7 @@ const FIND = (() => {
     if (t.length < 4 || /\d/.test(t)) return null;
     const k = keys.find(k => k.length > 3 && near(t, k, 1)) || (t.length > 6 && keys.find(k => k.length > 6 && near(t, k, 2))); return k ? word(k) : null;
   }
+  window.NORM = norm;
   return text => {
     let s = norm(text); const T = [], add = (f, w) => { T.push({ f, w }); return ' '; };
     PH.forEach(([re, to]) => { s = s.replace(re, (m, sp, ...g) => sp + to.replace('$1', typeof g[0] === 'string' ? g[0] : '')); });
@@ -1340,10 +1492,13 @@ const FIND = (() => {
     return { all: d => T.every(x => x.f(d)), score: d => T.filter(x => x.f(d)).length, n: T.length, hint, miss };
   };
 })();
+const WAI = `<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>`;
 function render() {
   const budget = Number($('#fBudget').value), sort = $('#fSort').value, cf = CATS.find(c => c.k === cat).f;
-  const fq = q ? FIND(q) : null, base = LIST.filter(d => cf(d) && (brand === 'all' || d.brand === brand) && (!budget || d.price <= budget) && [...feat].every(k => FEATS[k][1](d)) && (!onlyFav || favs.includes(d.id)));
+  const fq = q ? FIND(q) : null, base = LIST.filter(d => cf(d) && (brand === 'all' || d.brand === brand) && (!budget || d.price <= budget) && featOk(d) && (!onlyFav || favs.includes(d.id)));
   $('#feats').innerHTML = Object.entries(FEATS).map(([k, [t, f]]) => { const c = base.filter(d => f(d) && (!fq || fq.all(d))).length; return `<button type="button" class="fchip" data-f="${k}" aria-pressed="${feat.has(k)}"${c || feat.has(k) ? '' : ' disabled'}>${t}<i>${c}</i></button>`; }).join('');
+  if ($('#fac').open) $('#facIn').innerHTML = Object.entries(FACET).map(([g, [t, o, f]]) => { const pool = LIST.filter(d => cf(d) && (brand === 'all' || d.brand === brand) && (!budget || d.price <= budget) && (!onlyFav || favs.includes(d.id)) && (!fq || fq.all(d)) && featOk(d, g)); return `<fieldset><legend>${t}</legend><div>${o.map(([v, l]) => { const k = g + ':' + v, c = pool.filter(d => f(d, v)).length, on = feat.has(k); return `<button type="button" class="fchip" data-f="${k}" aria-pressed="${on}"${c || on ? '' : ' disabled'}><bdi>${l}</bdi><i>${c}</i></button>`; }).join('')}</div></fieldset>`; }).join('');
+  { const k = [...feat].filter(x => !FEATS[x]).length; $('#facN').hidden = !k; $('#facN').textContent = k; $('#facClr').hidden = !feat.size; }
   let list = fq ? base.filter(fq.all) : base, note = fq && list.length ? fq.hint : '';
   const hidden = !!fq && !list.length && LIST.some(fq.all); // موجود، بس فلتر تاني مخبيه
   if (fq && !list.length && !hidden && fq.n > 1) {
@@ -1356,22 +1511,25 @@ function render() {
   $('#count').textContent = `${list.length} موديل` + (onlyFav ? ' في المفضلة' : '');
   $('#grid').innerHTML = list.length ? list.map(d => `
     <article class="card" data-id="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.name)}">
-      <div class="pic${d.photo === false ? '' : ' real'}"><span class="badge">${esc(d.tag)}</span>${d.note ? `<span class="badge alt">${esc(d.note)}</span>` : ''}${shot(d)}<button type="button" class="cmpb" data-cmp="${esc(d.id)}" aria-pressed="${cmpIds.includes(d.id)}">${cmpIds.includes(d.id) ? 'في المقارنة ✓' : 'قارن'}</button><button type="button" class="fav${favs.includes(d.id) ? ' on' : ''}" data-fav="${esc(d.id)}" aria-label="أضف للمفضلة">${HEART}</button></div>
+      <div class="pic${d.photo === false ? '' : ' real'}"><span class="badge">${esc(d.tag)}</span>${d.note ? `<span class="badge alt">${esc(d.note)}</span>` : ''}${shot(d)}<div class="go"><button type="button" class="ord" data-order="${esc(d.id)}" aria-label="اطلب ${esc(d.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>اطلب الآن</button><a class="owa" href="${esc(waLink(`أهلاً يا يوسف، عايز أطلب ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) بسعر ${d.price.toLocaleString('en')} جنيه`))}" target="_blank" rel="noopener" aria-label="اطلب ${esc(d.name)} على واتساب">${WAI}</a></div></div>
       <div class="body">
         <h3>${window.PAGES ? `<a href="p/${esc(d.id)}/" tabindex="-1">${esc(d.name)}</a>` : esc(d.name)}</h3>
         <p class="for">${esc(d.use.map(u => USE[u]).join(' · '))}</p>
         <div class="perks"><span>🚚 توصيل لكل مصر</span><span>💵 الدفع عند الاستلام</span><span>💳 تقسيط من الفرع</span></div>
         <ul class="spec-list">${specs(d).slice(0, 4).map(([k, v]) => `<li><span>${k}</span><span>${esc(v)}</span></li>`).join('')}</ul>
-        <div class="foot"><span class="price">${money(d.price)}</span><span class="acts"><button type="button" class="btn line sm${bag.includes(d.id) ? ' in' : ''}" data-bag="${esc(d.id)}">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button><span class="btn blue sm">التفاصيل</span></span></div>
+        <div class="foot"><div class="prow"><span class="price">${money(d.price)}</span><button type="button" class="cmpb" data-cmp="${esc(d.id)}" aria-pressed="${cmpIds.includes(d.id)}">${cmpIds.includes(d.id) ? 'في المقارنة ✓' : 'قارن'}</button><button type="button" class="fav${favs.includes(d.id) ? ' on' : ''}" data-fav="${esc(d.id)}" aria-label="أضف للمفضلة">${HEART}</button></div><span class="acts"><button type="button" class="btn line sm${bag.includes(d.id) ? ' in' : ''}" data-bag="${esc(d.id)}">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button><span class="btn line sm">التفاصيل</span></span></div>
       </div>
     </article>`).join('')
     : `<div class="empty">${onlyFav && !favs.length ? 'لسه ماضفتش أجهزة للمفضلة. دوس على ♡ في أي جهاز.' : hidden ? 'الجهاز موجود، بس الفلاتر اللي مختارها مخبياه.<br><br><button type="button" class="btn blue" id="clrF">شيل الفلاتر</button>' : 'مفيش جهاز بالشروط دي دلوقتي.'}<br><br><a class="btn wa" href="${esc(waLink(q ? `أهلاً، بدور على "${q}" ومش لاقيه في الموقع` : 'أهلاً، بدور على لاب توب ومش لاقي اللي يناسبني في الموقع'))}" target="_blank" rel="noopener">قولنا انت عايز إيه</a></div>`;
   $('#clrF')?.addEventListener('click', () => { cat = brand = 'all'; feat.clear(); onlyFav = false; $('#fBudget').value = '0'; $('#favBtn').setAttribute('aria-pressed', false); $$('.cat').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all')); $$('.chip').forEach(x => x.classList.toggle('active', x.dataset.b === 'all')); render(); });
-  $$('#grid .card').forEach(c => { c.addEventListener('click', e => { if (e.target.closest('a') && (e.ctrlKey || e.metaKey || e.shiftKey)) return; e.preventDefault(); openProduct(c.dataset.id); }); c.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === c) openProduct(c.dataset.id); }); });
+  $$('#grid .card').forEach(c => { c.addEventListener('click', e => { if (e.target.closest('.owa')) return; const o = e.target.closest('[data-order]'); if (o) { openCk([o.dataset.order], { pay: 'cash' }); return; } if (e.target.closest('a') && (e.ctrlKey || e.metaKey || e.shiftKey)) return; e.preventDefault(); openProduct(c.dataset.id); }); c.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === c) openProduct(c.dataset.id); }); });
   $$('#grid [data-fav]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFav(b.dataset.fav); b.classList.toggle('on', favs.includes(b.dataset.fav)); if (onlyFav) render(); }));
   $$('#grid [data-bag]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleBag(b.dataset.bag); render(); }));
 }
 $('#feats').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; const k = b.dataset.f, x = $('#feats').scrollLeft; feat.has(k) ? feat.delete(k) : feat.add(k); render(); $('#feats').scrollLeft = x; $(`#feats [data-f="${k}"]`).focus({ preventScroll: true }); });
+$('#facIn').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; const k = b.dataset.f; feat.has(k) ? feat.delete(k) : feat.add(k); render(); $(`#facIn [data-f="${k}"]`).focus({ preventScroll: true }); });
+$('#fac').addEventListener('toggle', () => $('#fac').open && render());
+$('#facClr').addEventListener('click', () => { feat.clear(); render(); $('#fac summary').focus(); });
 ['#fBudget', '#fSort'].forEach(s => $(s).addEventListener('change', render));
 $('#q').addEventListener('input', e => { q = e.target.value.trim(); render(); });
 $('#favBtn').addEventListener('click', () => { onlyFav = !onlyFav; $('#favBtn').setAttribute('aria-pressed', onlyFav); render(); $('#shop').scrollIntoView({ behavior: 'smooth' }); if (onlyFav) toast('بتشوف المفضلة بس · دوس تاني علشان ترجع لكل الأجهزة'); });
@@ -1523,6 +1681,50 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.reveal').forEach(el => io.observe(el));
 
 /* ===== البانر المتحرك: غيّر الشرايح من هنا ===== */
+const SLIDES = [
+  { id:'mbp2018', k:'لاب توب استيراد ألماني فرز أول', title:'ثقتك أغلى من أي بيعة.', sub:'متفحص قبل البيع، وبضمان مكتوب، وتشوف صور جهازك إنت قبل ما تشتري.', cta:['شوف الأجهزة والأسعار', '#shop'], help:true },
+  { id:'zbfury', k:'HP ZBook Fury 15 G8', title:'قوة Workstation حقيقية.', sub:'كارت RTX A2000 ومعالج i7-11850H، لأوتوكاد وريفيت والريندر.', open:true },
+  { id:'lat7420', k:'التوصيل', title:'بنوصّل لكل محافظات مصر.', sub:`تحوّل ${POLICY.shipFee} جنيه شحن قبل الإرسال، وتمن الجهاز كاش للمندوب.`, wa:'أهلاً يا يوسف، عايز أطلب لاب توب يوصلني', ctaText:'اطلب على واتساب', more:['التفاصيل', '#policy'] },
+  { id:'eb845g9r7', k:'الضمان', title:'ضمان سنة. و14 يوم استرجاع.', sub:'سنة سوفتوير و6 شهور هاردوير، مكتوبين على فاتورة مختومة.', cta:['اعرف الشروط', '#policy'] },
+  { id:'surface3', k:'التقسيط', title:'قسّطه براحتك.', sub:'على 9 أبلكيشنات أو بفيزا المشتريات، من فرع مدينة نصر بس.', cta:['اختار طريقة التقسيط', '#pay'] },
+].filter(s => LIST.some(d => d.id === s.id));
+const CUT = {'mbp2018':[678,871],'lat7420':[900,728],'zbfury':[900,716],'eb845g9r7':[900,906],'surface3':[900,893]};
+const TRUST = [['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4', 'توصيل لكل مصر'], ['M3 6h18v12H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6', 'الدفع عند الاستلام'], ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', 'ضمان سنة'], ['M4 9h11a5 5 0 0 1 0 10H8M8 5L4 9l4 4', '14 يوم استرجاع'], ['M3 6h18v12H3zM3 10h18M6.5 14.5h4', 'تقسيط من الفرع']];
+/* f1, f2, x, n */
+const FIT = {mbp2018:[6.55,6.55,5.19,1],lat7420:[6.95,6.95,5.91,1],zbfury:[5.1,5.1,3.73,2],eb845g9r7:[6.7,6.7,-0.91,1],surface3:[8.4,8.4,5.59,1]};
+const PILLS = ['🚚 توصيل لكل مصر', '💵 الدفع عند الاستلام', '🛡️ ضمان سنة', '↩️ 14 يوم استرجاع', '💳 تقسيط من الفرع'];
+$('#bTrack').innerHTML = SLIDES.map((s, i) => {
+  const d = LIST.find(x => x.id === s.id);
+  const btn = s.open ? `<a class="btn" href="#" data-open="${esc(d.id)}">التفاصيل والطلب</a><a class="btn o" href="#pro">شوفه من كل ناحية</a>`
+    : s.wa ? `<a class="btn" href="${waLink(s.wa)}" target="_blank" rel="noopener">${esc(s.ctaText)}</a><a class="btn o" href="${s.more[1]}">${esc(s.more[0])}</a>`
+    : `<a class="btn" href="${s.cta[1]}">${esc(s.cta[0])}</a>${s.help ? '<a class="btn o" href="#shop" data-help>ساعدني أختار</a>' : ''}`;
+  const H = i === 0 ? 'h1' : 'h2', [cw, ch] = CUT[s.id], c = `images/cut/${s.id}`;
+  return `<div class="slide${i === 0 ? ' on' : ''}${s.dark ? ' dark' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} من ${SLIDES.length}"><div class="lux">
+    <p class="k">${esc(s.k)}</p><${H}><span>${esc(s.title)}</span></${H}><p class="d">${esc(s.sub)}${s.open ? ` <b>${d.price.toLocaleString('en')} ج.م</b>` : ''}</p><div class="a">${btn}</div>
+    <div class="pc"><img src="${c}-s.webp" srcset="${c}-s.webp ${Math.round(cw * Math.min(1, 520 / cw, 624 / ch))}w, ${c}.webp ${cw}w" sizes="(max-width:760px) 72vw, 540px" width="${cw}" height="${ch}" alt="${esc(d.name)} متصور عندنا" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} draggable="false"></div>
+  </div></div>`;
+}).join('');
+$('#bTrack').addEventListener('click', e => { if (e.target.closest('[data-help]')) { e.preventDefault(); openQuiz(); } });
+$$('#bTrack [data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openProduct(a.dataset.open); }));
+(() => {
+  const slides = $$('#bTrack .slide'); if (slides.length < 2) return;
+  let i = 0, timer = null;
+  $('#bDots').innerHTML = slides.map((_, k) => `<button type="button" role="tab" aria-label="العرض ${k + 1}" aria-selected="${k === 0}"></button>`).join('');
+  const dots = $$('#bDots button');
+  const go = n => { i = (n + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-selected', k === i)); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 5000); };
+  dots.forEach((d, k) => d.addEventListener('click', () => { go(k); play(); }));
+  $('#bNext').addEventListener('click', () => { go(i + 1); play(); });
+  $('#bPrev').addEventListener('click', () => { go(i - 1); play(); });
+  const track = $('#bTrack'); let x0 = null;
+  track.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  track.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(i + (dx > 0 ? 1 : -1)); play(); } });
+  $('.banner').addEventListener('mouseenter', () => clearInterval(timer));
+  $('.banner').addEventListener('mouseleave', play);
+  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : play());
+  play();
+})();
 
 /* الأسعار في الهيرو وقسم الـ Workstation بتتقري من قايمة الأجهزة (عشان ماتبقاش قديمة) */
 const priceOf = id => LIST.find(d => d.id === id)?.price;
@@ -1671,16 +1873,12 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && picked && !modal.cl
   const bar = $('#askBar'), inp = $('#askQ');
   const SUG = [['🎓 طالب', 'work'], ['⌨️ مبرمج', 'dev'], ['📐 مهندس / 3D', 'design'], ['👆 تاتش', 'touch'], ['🍎 أبل', 'mac'], ['💰 أرخص حاجة', 'budget']].filter(([, k]) => STORY.some(s => s.k === k));
   $('#askSugs').innerHTML = SUG.map(([t, k]) => `<button type="button" data-k="${k}">${t}</button>`).join('');
-  const MAP = [[/طالب|دراس|جامع|كلي|مكتب|شغل|اوفيس|أوفيس|office/i, 'work'], [/برمج|مبرمج|كود|code|dev|ويب/i, 'dev'], [/هندس|مهندس|3d|اوتوكاد|أوتوكاد|ريفيت|رندر|ريندر|تصميم|مونتاج|جرافيك|فوتوشوب/i, 'design'], [/تاتش|touch|x360|قلم/i, 'touch'], [/ابل|أبل|ماك|mac|apple/i, 'mac'], [/سيرفس|surface/i, 'surface'], [/رخيص|ارخص|أرخص|ميزاني|اقتصاد/i, 'budget']];
   const go = k => { railCat = k; if (!seen.includes(k)) { seen.push(k); store.set('ye_seen', seen); } closePick(true); renderStories(); filterRail(); inp.blur(); $('#rail').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }); };
   $('#askSugs').addEventListener('pointerdown', e => e.preventDefault()); // مايقفلش الاقتراحات قبل الضغطة
   $('#askSugs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.k); });
   bar.addEventListener('submit', e => {
     e.preventDefault(); const t = inp.value.trim(); if (!t) { inp.focus(); return; }
-    const hit = MAP.find(([re, k]) => re.test(t) && STORY.some(s => s.k === k));
-    if (hit && t.split(/\s+/).length < 3) { go(hit[1]); toast(`طلعتلك أجهزة ${STORY.find(s => s.k === hit[1]).t}`); }
-    else { q = t; $('#q').value = t; render(); inp.blur(); $('#shop').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }); }
-    inp.value = '';
+    inp.value = ''; inp.blur(); openAsk(t);
   });
   inp.addEventListener('focus', () => bar.classList.add('focus'));
   inp.addEventListener('blur', () => bar.classList.remove('focus'));
@@ -1768,34 +1966,35 @@ rail.addEventListener('click', () => {
 });
 
 /* 9) إنت مين؟ ده جهازك (فكرة اللوك من MANTO) */
-(() => {
+queueMicrotask(() => {
+  const chr = d => /chromebook/i.test(d.name), big = d => !chr(d) && parseInt(d.ram) >= 16;
   const P = [
-    { k:'student', t:'طالب', e:'🎓', need:'خفيف وبطاريته حلوة وسعره مريح', f:d => d.use.includes('work') },
-    { k:'dev', t:'مبرمج', e:'⌨️', need:'معالج قوي ورام تشغّل أكتر من حاجة مع بعض', f:d => d.use.includes('dev') },
-    { k:'design', t:'مهندس', e:'📐', need:'كارت شاشة منفصل لأوتوكاد وريفيت والرندر', f:d => d.use.includes('design') },
-    { k:'touch', t:'بتاع تاتش', e:'✍️', need:'شاشة تاتش تتحكم فيها بإيدك', f:d => d.touch },
-    { k:'mac', t:'بتاع أبل', e:'🍎', need:'ماك بوك برو بشاشة Retina', f:d => d.brand === 'Apple' },
-    { k:'budget', t:'ميزانيتي محدودة', e:'💰', need:'أحسن جهاز بأقل سعر', f:d => d.price < 16000 },
+    { k:'student', t:'طالب', need:'جهاز ويندوز للأوفيس والمحاضرات، لحد 20 ألف', f:d => d.use.includes('work'), pick:() => ADVISE('work', 20000) },
+    { k:'dev', t:'مبرمج', need:'معالج قوي ورام 16GB أو أكتر', f:d => d.use.includes('dev'), pick:() => ADVISE('dev', 1e9, big) },
+    { k:'design', t:'مهندس', pick:() => ADVISE('design', 1e9), need:'كارت شاشة منفصل لأوتوكاد وريفيت والرندر', f:d => d.use.includes('design') },
+    { k:'touch', t:'عايز تاتش', need:'شاشة تاتش تتحكم فيها بإيدك', f:d => d.touch },
+    { k:'mac', t:'بتحب أبل', need:'ماك بوك برو بشاشة Retina', f:d => d.brand === 'Apple' },
+    { k:'budget', t:'ميزانيتك محدودة', need:'أحسن جهاز لحد 16 ألف', f:d => d.price <= 16000, pick:() => ADVISE('any', 16000) },
   ].map(p => {
     const l = LIST.filter(p.f).sort((a, b) => a.price - b.price);
-    const pick = l.length <= 3 ? l : [l[0], l[Math.floor(l.length / 2)], l[l.length - 1]];
+    const pick = p.pick ? p.pick().out.map(x => x.d) : l.length <= 3 ? l : [l[0], l[Math.floor(l.length / 2)], l[l.length - 1]];
     return { ...p, items: pick };
   }).filter(p => p.items.length);
   if (!P.length) { $('#look').remove(); return; }
   let cur = 0, timer = null, touched = false;
-  $('#lookTabs').innerHTML = P.map((p, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${p.e} ${esc(p.t)}</button>`).join('');
+  $('#lookTabs').innerHTML = P.map((p, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${esc(p.t)}</button>`).join('');
   function show(i, first) {
     cur = (i + P.length) % P.length; const p = P[cur], hero = p.items[Math.min(1, p.items.length - 1)];
     $$('#lookTabs button').forEach((b, k) => b.setAttribute('aria-selected', k === cur));
     const paint = () => {
-      $('#lookStage').innerHTML = `<div class="ls-word" aria-hidden="true">${esc(p.t)}</div><div class="ls-emoji" aria-hidden="true">${p.e}</div>
+      $('#lookStage').innerHTML = `<div class="ls-word" aria-hidden="true">${esc(p.t)}</div>
         <div class="ls-need"><b>لو إنت ${esc(p.t)}</b><span>محتاج: ${esc(p.need)}</span></div>
         <div class="ls-pic${REDUCE ? '' : ' walk-in'}">${pic(hero, true, '(max-width:760px) 92vw, 600px')}</div>
         <div class="ls-dots" aria-hidden="true">${P.map((_, k) => `<i class="${k === cur ? 'on' : ''}"></i>`).join('')}</div>`;
       $('#lookItems').innerHTML = p.items.map(d => `<div class="l-item" data-id="${esc(d.id)}">${pic(d)}<div><div class="nm">${esc(d.name)}</div><div class="sp">${esc([d.cpu, d.ram, d.storage].filter(Boolean).join(' · '))}</div><div class="pr">${money(d.price)}</div></div>
         <button type="button" class="btn line${bag.includes(d.id) ? ' in' : ''}" data-ladd="${esc(d.id)}">${bag.includes(d.id) ? 'في طلبك ✓' : 'أضف لطلبي'}</button></div>`).join('');
       $('#lookCmp').hidden = p.items.length < 2;
-      $('#lookWa').href = waLink(`أهلاً يا يوسف، أنا ${p.t}. محتار بين ${p.items.map(d => d.name).join(' و ')}. أنهي الأنسب ليا؟`);
+      $('#lookWa').href = waLink(`أهلاً يا يوسف، محتاج ${p.need}. محتار بين ${p.items.map(d => d.name).join(' و ')}. أنهي الأنسب ليا؟`);
     };
     const pc = $('#lookStage .ls-pic');
     if (first || REDUCE || !pc) paint(); else { pc.classList.remove('walk-in'); pc.classList.add('walk-out'); setTimeout(paint, 330); }
@@ -1819,7 +2018,7 @@ rail.addEventListener('click', () => {
   $('#lookStage').addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { stopAuto(); show(cur + (dx > 0 ? 1 : -1)); } });
   show(0, true);
   new IntersectionObserver(([en]) => en.isIntersecting ? play() : clearInterval(timer)).observe($('#look'));
-})();
+});
 /* ===== إضافات 08-12 ===== */
 /* 1) لينك مباشر لكل جهاز (?d=id) — علشان الإعلان يفتح على الجهاز نفسه */
 const devUrl = id => `${location.origin}${location.pathname}?d=${encodeURIComponent(id)}${SRC ? `&src=${encodeURIComponent(SRC)}` : ''}`;
@@ -1888,17 +2087,6 @@ if (['elsaad.pages.dev', 'ya447434-wq.github.io'].includes(location.hostname)) a
 }, true);
 /* 3) ساعدني أختار: سؤالين ← أنسب 3 أجهزة */
 const quiz = $('#quiz');
-const Q_USE = [['work', '🎓', 'شغل ودراسة'], ['dev', '⌨️', 'برمجة'], ['design', '📐', 'هندسة وتصميم وأوتوكاد'], ['any', '🤷', 'مش متأكد']];
-const Q_BUD = [[16000, 'لحد 16,000'], [20000, 'لحد 20,000'], [27000, 'لحد 27,000'], [45000, 'أكتر من 27,000']];
-let qUse = null;
-function quizStep1() {
-  $('#qBox').innerHTML = `<div class="qstep">سؤال 1 من 2</div><h3 id="qTitle">هتستخدم الجهاز في إيه؟</h3><p>اختار أقرب حاجة لشغلك.</p><div class="qopts">${Q_USE.map(([k, i, t]) => `<button type="button" class="qopt" data-u="${k}"><i>${i}</i>${t}</button>`).join('')}</div>`;
-  $$('#qBox [data-u]').forEach(b => b.addEventListener('click', () => { qUse = b.dataset.u; quizStep2(); }));
-}
-function quizStep2() {
-  $('#qBox').innerHTML = `<div class="qstep">سؤال 2 من 2</div><h3 id="qTitle">ميزانيتك قد إيه؟</h3><p>بالجنيه المصري.</p><div class="qopts">${Q_BUD.map(([v, t]) => `<button type="button" class="qopt" data-b="${v}">${t}</button>`).join('')}</div>`;
-  $$('#qBox [data-b]').forEach(b => b.addEventListener('click', () => quizResult(Number(b.dataset.b), b.textContent)));
-}
 /* ترشيح "ساعدني أختار" (19-12): الأوفر والأنسب والأقوى، والسبب من مواصفات الجهاز نفسه */
 const ADVISE = (() => {
   const ram = d => parseInt(d.ram) || 0, ssd = d => (parseInt(d.storage) || 0) * (/tb/i.test(d.storage) ? 1024 : 1), n = x => x.toLocaleString('en');
@@ -1909,9 +2097,9 @@ const ADVISE = (() => {
     else { const k = b ? +b[1] : a ? +(a[1].length === 5 || a[1][0] === '1' ? a[1].slice(0, 2) : a[1][0]) : 0; g = k >= 12 ? 3 : k === 11 ? 2 : k === 10 ? 1 : k === 8 ? .5 : 0; }
     return tier ? tier + g + (/\d{4,5}H/.test(c) ? 1 : 0) - (/12\d0U/.test(c) ? 1 : 0) : 0;
   };
-  const gpu = d => /A2000/.test(d.gpu) ? 6 : /T1200/.test(d.gpu) ? 4.5 : /T500/.test(d.gpu) ? 3 : /Pro 4GB/.test(d.gpu) ? 2 : /MX250/.test(d.gpu) ? 1.5 : /6[68]0M/.test(d.gpu) ? 1 : 0;
-  const own = d => /nvidia|pro 4gb/i.test(d.gpu), mac = d => d.brand === 'Apple', chrome = d => /chromebook/i.test(d.name);
-  const power = (d, use) => cpu(d) + ({ 8: 0, 16: 2.5, 32: 3.5 }[ram(d)] || 0) + (ssd(d) >= 1024 ? 1.5 : ssd(d) >= 512 ? 1 : ssd(d) >= 256 ? 0 : -1.5) + gpu(d) * (use === 'design' ? 1.5 : .3);
+  const gpu = d => /A2000/.test(d.gpu) ? 6 : /5500M/.test(d.gpu) ? 5 : /T1200/.test(d.gpu) ? 4.5 : /T500/.test(d.gpu) ? 3 : /Pro 4GB/.test(d.gpu) ? 2 : /MX\d50/.test(d.gpu) ? 1.5 : /6[68]0M/.test(d.gpu) ? 1 : 0;
+  const own = d => /nvidia|radeon pro/i.test(d.gpu), mac = d => d.brand === 'Apple', chrome = d => /chromebook/i.test(d.name);
+  const power = (d, use) => cpu(d) + ({ 8: 0, 16: 2.5, 32: 3.5, 64: 4 }[ram(d)] || 0) + (ssd(d) >= 1024 ? 1.5 : ssd(d) >= 512 ? 1 : ssd(d) >= 256 ? 0 : -1.5) + gpu(d) * (use === 'design' ? 1.5 : .3);
   const gain = (d, b) => { // اللي بيزيد في d عن b
     const o = [];
     if (cpu(d) > cpu(b) && !(/gen/i.test(d.cpu + b.cpu) && cpu(d) - cpu(b) <= 1)) o.push(`معالج ${d.cpu} بدل ${b.cpu}`);
@@ -1922,12 +2110,12 @@ const ADVISE = (() => {
     if (d.touch && !b.touch) o.push('شاشة تاتش');
     return o.slice(0, 3);
   };
-  const warn = (d, use) => [mac(d) ? (use === 'design' ? 'نظامه ماك، فبرامج زي Revit وSolidWorks مش بتشتغل عليه' : 'نظامه ماك مش ويندوز') : '', /ثابت/.test(d.ram) ? 'الرامات مش بتتزود' : '', ssd(d) && ssd(d) < 256 ? `التخزين ${d.storage.replace(' SSD', '')} بس` : '', parseFloat(d.screen) < 12.5 ? `الشاشة صغيرة ${parseFloat(d.screen)} بوصة` : ''].filter(Boolean).join('، و');
+  const warn = (d, use) => [mac(d) ? (use === 'design' ? 'نظامه ماك، فبرامج زي Revit وSolidWorks مش بتشتغل عليه' : 'نظامه ماك مش ويندوز') : '', /ثابت/.test(d.ram) ? 'الرامات مش بتتزود' : '', use === 'design' && ram(d) && ram(d) < 16 ? `رام ${ram(d)}GB قليلة على المونتاج والمشاريع الكبيرة` : '', ssd(d) && ssd(d) < 256 ? `التخزين ${d.storage.replace(' SSD', '')} بس` : '', parseFloat(d.screen) < 12.5 ? `الشاشة صغيرة ${parseFloat(d.screen)} بوصة` : ''].filter(Boolean).join('، و');
   const sum = d => [d.cpu, ram(d) ? `${ram(d)}GB رام` : '', d.storage, own(d) ? d.gpu : ''].filter(Boolean).join('، ');
   window.GAIN = gain;
-  return (use, bud) => {
-    const ok = LIST.filter(d => !chrome(d) && (use === 'any' || d.use.includes(use))), by = [...ok].sort((a, b) => a.price - b.price || power(b, use) - power(a, use));
-    const pool = by.filter(d => d.price <= bud && (bud < 45000 || d.price > 27000)), out = [], add = (d, tag, why) => out.push({ d, tag, why, warn: warn(d, use) });
+  return (use, bud, extra = d => !chrome(d)) => {
+    const ok = LIST.filter(d => extra(d) && (use === 'any' || d.use.includes(use))), by = [...ok].sort((a, b) => a.price - b.price || power(b, use) - power(a, use));
+    const pool = by.filter(d => d.price <= bud), out = [], add = (d, tag, why) => out.push({ d, tag, why, warn: warn(d, use) });
     if (!pool.length) { by.slice(0, 3).forEach(d => add(d, bud < d.price ? `أعلى بـ ${n(d.price - bud)} ج.م` : 'الأقرب', sum(d))); return { over: true, out }; }
     const low = pool[0], rest = pool.slice(1), top = [...rest].sort((a, b) => power(b, use) - power(a, use) || a.price - b.price)[0], best = top && power(top, use) > power(low, use) ? top : null;
     add(low, pool.length > 1 ? 'الأوفر' : 'المناسب لميزانيتك', (pool.length > 1 ? 'أقل سعر من الأجهزة اللي تناسبك: ' : 'الجهاز اللي يناسب استخدامك في الميزانية دي: ') + sum(low));
@@ -1943,15 +2131,7 @@ const ADVISE = (() => {
   };
 })();
 const bidi = t => esc(t).replace(/[A-Za-z0-9](?:[A-Za-z0-9 ().,+-]*[A-Za-z0-9)])?/g, m => `<bdi dir="ltr">${m}</bdi>`);
-function quizResult(bud, budText) {
-  const { over, out } = ADVISE(qUse, bud), useText = (Q_USE.find(x => x[0] === qUse) || [])[2];
-  $('#qBox').innerHTML = `<h3 id="qTitle">${over ? 'مفيش جهاز في الميزانية دي، ودول الأقرب' : out.length > 2 ? 'الأوفر والأنسب والأقوى ليك' : 'ترشيحنا ليك'}</h3><p>${esc(useText)} · ${esc(budText)}. دوس على أي جهاز تشوف تفاصيله.</p>
-    <div class="picks">${out.map(({ d, tag, why, warn }) => `<button type="button" class="pk${tag === 'الأنسب' ? ' best' : ''}" data-go="${esc(d.id)}">${pic(d)}<span class="pk-t"><em>${bidi(tag)}</em><b>${esc(d.name)}</b><strong>${d.price.toLocaleString('en')} ج.م</strong><small>${bidi(why)}.</small>${warn ? `<small class="w">خد بالك: ${bidi(warn)}.</small>` : ''}</span></button>`).join('')}</div>
-    <div class="ctas" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn wa" target="_blank" rel="noopener" href="${waLink(`أهلاً يا يوسف، عايز ترشيح لاب توب. استخدامي: ${useText}، وميزانيتي: ${budText}.`)}">اسأل يوسف على واتساب</a><button type="button" class="btn line" id="qAgain">ابدأ من الأول</button></div>`;
-  $$('#qBox [data-go]').forEach(b => b.addEventListener('click', () => { closeQuiz(); openProduct(b.dataset.go); }));
-  $('#qAgain').addEventListener('click', quizStep1);
-}
-function openQuiz() { quizStep1(); quiz.classList.add('open'); document.body.style.overflow = 'hidden'; $('#qClose').focus(); }
+function openQuiz() { openAsk(); }
 function closeQuiz() { quiz.classList.remove('open'); document.body.style.overflow = ''; }
 $('#finderOpen').addEventListener('click', openQuiz);
 $('#qClose').addEventListener('click', closeQuiz);
@@ -2061,7 +2241,7 @@ function step1() {
     ${whereFields()}`;
   const pick = isInst() ? `<h4>هتقسّط بإيه؟</h4>${chips('pay', [['app', 'أبلكيشن تقسيط'], ['bank', 'فيزا المشتريات']])}${instPick()}` : '';
   return `${pick}${where}
-    <h4>بياناتك</h4>${whoFields()}`;
+    <h4>بياناتك</h4>${whoFields()}<p class="priv">بياناتك بتتكتب في رسالة واتساب بس، ومابتتبعتش غير لما تدوس إرسال.${window.PAGES ? ' <a href="privacy/" target="_blank">الخصوصية</a>' : ''}</p>`;
 }
 function step2() {
   const b = bill(), home = O.ship === 'home';
@@ -2078,19 +2258,20 @@ function step2() {
     vf: wallet('vf'), ip: wallet('ip'),
   };
   return `<h4>هتدفع إزاي؟</h4><div class="meth">${[
-    ['cash', home ? 'كاش عند الاستلام' : 'كاش في الفرع', home ? 'ادفع للمندوب لما الجهاز يوصلك' : O.branch === PAY.office[0] ? 'شوف الجهاز وجرّبه وبعدين ادفع' : 'ادفع لما تستلم الجهاز'],
+    ['cash', home ? 'كاش عند الاستلام' : 'كاش في الفرع', home ? `تحوّل ${POLICY.shipFee} شحن قبل الإرسال، وتمن الجهاز للمندوب` : O.branch === PAY.office[0] ? 'شوف الجهاز وجرّبه وبعدين ادفع' : 'ادفع لما تستلم الجهاز'],
     ['ip', 'إنستا باي', 'يفتحلك الأبلكيشن على طول'],
     ['vf', 'فودافون كاش', `يفتحلك الأبلكيشن على طول. عمولة ${PAY.vfFee} جنيه على كل 1,000`],
     ['app', 'تقسيط على أبلكيشن', 'أمان، وكونتكت، وڤاليو، و6 غيرهم'],
     ['bank', 'فيزا المشتريات', 'من كل البنوك'],
   ].map(([k, t, s]) => `${k === 'app' ? `<h4 class="only">تقسيط من فرع ${PAY.office[0]} بس</h4>` : ''}<button type="button" class="mrow" data-set="pay:${k}" ${press(O.pay === k)}>${ico(k)}<span><b>${t}</b><small>${s}</small></span></button>${O.pay === k ? extra[k] : ''}`).join('')}</div>`;
 }
+const payNote = b => b.full ? 'بتدفع من الأبلكيشن بتاعك' : b.send ? `مفيش دفع دلوقتي. قبل الإرسال تحوّل ${egp(b.send)} شحن، والباقي ${egp(b.goods)} كاش للمندوب` : 'الجهاز متاح، ومفيش أي تحويل مقدم';
 function step3() {
   const b = bill(), row = (k, v, c = '') => `<div class="${c}"><span>${k}</span><b class="v">${v}</b></div>`;
   return `<h4>راجع طلبك</h4><div class="bill">${oItems().map(d => `<div><b class="ltr">${esc(d.name)}</b><b>${egp(d.price)}</b></div>`).join('')}
     ${row('الدفع', esc(payText()))}${b.inst ? row('تأكيد الحساب', esc(sureText(O.sure))) : ''}${b.inst ? row('المقدم', b.down ? egp(b.down) : 'من غير مقدم') + row('هيتقسّط', egp(b.loan)) + row('المدة', O.months) : ''}
-    ${row('الاستلام', shipTo() === 'home' ? esc(`${O.gov}، ${O.addr}`) : b.inst ? `فرع ${PAY.office[0]}` : `فرع ${esc(O.branch)}`)}${b.fee ? row('الشحن', egp(b.fee)) : ''}${b.comm ? row('عمولة فودافون كاش', egp(b.comm)) : ''}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block;color:inherit">${esc(digits(O.phone))}</span>`)}${row('الإجمالي', egp(b.total))}</div>
-    <p class="hint">الزرار هيفتحلك واتساب والطلب مكتوب جاهز. دوس "إرسال" هناك، ويوسف بنفسه هيرد عليك ويبعتلك صور الجهاز الحقيقية. <b>مفيش فلوس بتتدفع دلوقتي.</b></p>`;
+    ${row('الاستلام', shipTo() === 'home' ? esc(`${O.gov}، ${O.addr}`) : b.inst ? `فرع ${PAY.office[0]}` : `فرع ${esc(O.branch)}`)}${b.fee ? row('الشحن', egp(b.fee)) : ''}${b.comm ? row('عمولة فودافون كاش', egp(b.comm)) : ''}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block;color:inherit">${esc(digits(O.phone))}</span>`)}${row('الإجمالي', egp(b.total))}${!b.full && b.send ? row('تحوّلهم قبل الإرسال', egp(b.send)) + row('وتدفع للمندوب كاش', egp(b.goods)) : ''}</div>
+    <p class="hint">الزرار هيفتحلك واتساب والطلب مكتوب جاهز. دوس "إرسال" هناك، ويوسف بنفسه هيرد عليك ويبعتلك صور الجهاز الحقيقية. <b>${payNote(b)}.</b></p>`;
 }
 function nextSteps() {
   const b = bill(), r = [];
@@ -2117,7 +2298,7 @@ function renderCk(top = true) {
   $('#ckBar').style.display = end ? 'none' : '';
   if (!end) $('#ckSide').innerHTML = `<h4>طلبك</h4>${oItems().map(d => `<div class="ck-it">${pic(d, false)}<div><b>${esc(d.name)}</b><small>${egp(d.price)}</small></div></div>`).join('')}
     <div class="plines"><div><span>الشحن</span><b>${b.fee ? egp(b.fee) : 'من غير شحن'}</b></div>${b.comm ? `<div><span>عمولة فودافون كاش</span><b>${egp(b.comm)}</b></div>` : ''}${b.down ? `<div><span>المقدم</span><b>${egp(b.down)}</b></div>` : ''}<div class="big"><span>الإجمالي</span><b>${egp(b.total)}</b></div></div>
-    <div class="ck-lock">${[b.full ? 'بتدفع من الأبلكيشن بتاعك' : 'الجهاز متاح، ومفيش فلوس بتتدفع دلوقتي', POLICY.warranty, POLICY.returns].map(x => `<div>${LOGO.tick}${x}</div>`).join('')}</div>`;
+    <div class="ck-lock">${[payNote(b), POLICY.warranty, POLICY.returns].map(x => `<div>${LOGO.tick}${x}</div>`).join('')}</div>`;
   $$('#ckBar span').forEach((s, i) => { s.className = i < O.step - 1 ? 'on past' : i < O.step ? 'on' : ''; if (i === O.step - 1) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
   ck.classList.toggle('pay5', O.step === 5);
   $('#ckTitle').textContent = O.step === 5 ? 'الدفع' : end ? 'طلبك' : 'إتمام الطلب'; if (!end) $('#ckTitle').insertAdjacentHTML('beforeend', `<small class="ck-dev">${esc(oItems().map(d => d.name).join(' + '))}</small>`);
@@ -2226,7 +2407,7 @@ function renderPay() {
     app: wApp === 'other' ? 'مش لاقي أبلكيشنك؟ اكتب اسمه في الطلب، وأكّد مع يوسف على واتساب إنه متاح قبل ما تيجي الفرع.' : `هات موبايلك وعليه حسابك على ${appName(wApp)}، وتعالى الفرع: ${PAY.office.join('، ')}. تجرّب الجهاز وتعرف القسط النهائي قبل ما توافق.`,
     bank: `تعالى بكارتك الفرع: ${PAY.office.join('، ')}. الكارت بيتحط على الماكينة قدامك، ومحدش بيطلب رقمه.`,
   }[wPay] || (wPay === 'ip' ? 'الزرار بيفتح إنستا باي على حساب يوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته.' : `الزرار بيفتح أنا فودافون، ورقم يوسف بيتنسخ لوحده. الصقه في خانة الرقم واكتب المبلغ. لما ترجع، اكتب عنوانك وابعته. العمولة ${PAY.vfFee} جنيه على كل 1,000.`);
-  $('#paySafe').textContent = now ? 'بتدفع من الأبلكيشن بتاعك، ومفيش بيانات بتتكتب هنا' : 'الجهاز متاح، ومفيش فلوس بتتدفع دلوقتي';
+  $('#paySafe').textContent = now ? 'بتدفع من الأبلكيشن بتاعك، ومفيش بيانات بتتكتب هنا' : wPay === 'cash' && fee ? 'مفيش دفع دلوقتي. الشحن بيتحوّل قبل الإرسال بعد ما تشوف صور جهازك' : 'الجهاز متاح، ومفيش أي تحويل مقدم';
   $('#payGo').textContent = { cash: 'اطلب وادفع عند الاستلام', app: `احجز ميعاد التقسيط في الفرع`, bank: 'احجز ميعاد التقسيط في الفرع' }[wPay] || `${IS_PHONE ? 'افتح' : 'ادفع'} ${IS_PHONE ? APP[wPay] : WALLET[wPay]}${IS_PHONE ? ' وادفع' : ''}`;
   $('#payGo').href = now && IS_PHONE ? appUrl(wPay) : '#pay';
 }
@@ -2406,9 +2587,129 @@ trayOff.observe($('#compare')); renderCompare();
 /* الصورة التانية لما الماوس يقف على الكارت (كمبيوتر بس، وبتتحمّل وقتها) */
 if (matchMedia('(hover:hover) and (min-width:761px)').matches) $('#grid').addEventListener('pointerover', e => {
   const p = e.target.closest('.card')?.querySelector('.pic.real'); if (!p || p.dataset.h) return; p.dataset.h = 1;
-  const s = REAL[p.closest('.card').dataset.id]?.[1]; if (!s) return; const im = new Image(); im.className = 'alt2'; im.alt = ''; im.onload = () => im.classList.add('ok'); im.src = s; p.insertBefore(im, p.querySelector('button'));
+  const s = REAL[p.closest('.card').dataset.id]?.[1]; if (!s) return; const im = new Image(); im.className = 'alt2'; im.alt = ''; im.onload = () => im.classList.add('ok'); im.src = s; p.insertBefore(im, p.querySelector('.go'));
 });
 
+/* ===== 26-12: مساعد الاختيار. العميل يكتب بكلامه أو يختار، والترشيح من الأجهزة المتاحة بس، ومن غير أي خدمة خارجية ===== */
+const A_USE = [['work', 'شغل ودراسة'], ['dev', 'برمجة'], ['design', 'هندسة وتصميم'], ['any', 'مش متأكد']], A_BUD = [[13000, '13,000'], [16000, '16,000'], [20000, '20,000'], [27000, '27,000'], [40000, '40,000']];
+const A_GB = v => v >= 1024 ? v / 1024 + 'TB' : v + 'GB', A_INCH = d => parseFloat(d.screen) || 0, A_OWN = d => /nvidia|radeon pro/i.test(d.gpu), A_CHR = d => /chromebook/i.test(d.name);
+/* كل شرط: الكلام اللي العميل بيشوفه + الاختبار على مواصفات الجهاز */
+const A_COND = {
+  use: v => ['استخدام: ' + (A_USE.find(x => x[0] === v) || [])[1], d => v === 'any' || d.use.includes(v)],
+  bud: v => [`لحد ${v.toLocaleString('en')} ج.م`, d => d.price <= v], min: v => [`من ${v.toLocaleString('en')} ج.م`, d => d.price >= v],
+  ram: v => [`رام ${v}GB أو أكتر`, d => gb(d.ram) >= v], ssd: v => [`تخزين ${A_GB(v)} أو أكتر`, d => gb(d.storage) >= v],
+  gpu: () => ['كارت شاشة منفصل', A_OWN], touch: v => v ? ['شاشة تاتش', d => d.touch] : ['من غير تاتش', d => !d.touch], flip: () => ['بيتقلب 360', d => /360/.test(d.name + d.tag)],
+  os: v => v === 'mac' ? ['ماك', d => d.brand === 'Apple'] : ['ويندوز', d => d.brand !== 'Apple' && !A_CHR(d)],
+  scr: v => v === 'big' ? ['شاشة 15 بوصة أو أكبر', d => A_INCH(d) >= 15] : ['شاشة أصغر من 14 بوصة', d => A_INCH(d) > 0 && A_INCH(d) < 14],
+  cpu: v => ['معالج ' + v, d => d.cpu.includes(v)], gen: v => [`الجيل ${v}`, FIND(`جيل ${v}`).all], brand: v => ['ماركة ' + v, d => (d.brand + ' ' + d.name).toLowerCase().includes(v.toLowerCase())]
+};
+function askParse(text) {
+  const S = {}, notes = []; let t = ' ' + NORM(text).replace(/ /g, '  ') + ' ';
+  const eat = (re, fn) => { t = t.replace(re, (...m) => { fn(...m); return ' '; }); }, has = re => re.test(t), K = v => +v < 1000 ? +v * 1000 : +v;
+  t = t.replace(/ و(?=(?:ال)?(?:رام|رامات|ram|ssd|تخزين|هارد|مساحه|معايا|معاي|ميزاني\S*|حدود|لحد|تحت|شاشه|شاشته|جيل|كارت|كرت|تاتش|ماك|ويندوز|مش|من|بدون|بلاش) )/g, ' ');
+  [['(?:حادي|حداشر) +عشر|حداشر', 11], ['(?:ثاني|تاني) +عشر', 12], ['عاشر', 10], ['ثامن|تامن', 8], ['خمسه +وعشرين', 25], ['خمسه +وتلاتين', 35], ['خمسه +وثلاثين', 35], ['خمستاشر|خمسه +عشر', 15], ['ستاشر', 16], ['تمنتاشر', 18], ['اتناشر', 12], ['عشره|عشر', 10], ['عشرين', 20], ['تلاتين|ثلاثين', 30], ['اربعين', 40]].forEach(([w, v]) => { t = t.replace(new RegExp(` (?:ال|ب)?(?:${w})(?= )`, 'g'), ` ${v} `); });
+  t = t.replace(/ +/g, '  ');
+  const no = '(?:مش +(?:عايز|عاوز|محتاج|لازم)[هة]?|من +غير|بدون|بلاش|مابحبش) +(?:ال)?';
+  eat(new RegExp(` ${no}(?:شاشه +)?(?:تاتش|تتش|لمس|touch)(?= )`, 'g'), () => S.touch = false);
+  eat(new RegExp(` ${no}(?:ماك|ابل|mac|apple)(?:بوك| *book)?(?= )`, 'g'), () => S.os = 'win');
+  let noGpu = false; eat(new RegExp(` ${no}(?:كارت|كرت)(?: +شاشه)?(?: +(?:منفصل|خارجي))?(?= )`, 'g'), () => noGpu = true);
+  // رام وتخزين الأول، علشان أرقامهم ماتتحسبش ميزانية
+  const G = '(?:جيجا|جيجابايت|جيجات|gb|g|جيجه)?';
+  eat(new RegExp(` (?:ال)?(?:رام|رامات|ram) +(\\d+) *${G}(?= )`, 'g'), (m, a) => S.ram = +a);
+  eat(new RegExp(` (\\d+) *${G} *(?:ال)?(?:رام|رامات|ram)(?= )`, 'g'), (m, a) => S.ram = +a);
+  eat(/ (\d)? *(?:تيرا|تيرابايت|tb|tera)(?= )/g, (m, a) => S.ssd = (+a || 1) * 1024);
+  eat(new RegExp(` (?:ال)?(?:ssd|هارد|تخزين|مساحه) +(\\d+) *${G}(?= )`, 'g'), (m, a) => S.ssd = +a);
+  eat(new RegExp(` (128|256|512|1024) *${G}(?: *(?:ssd|هارد|تخزين))?(?= )`, 'g'), (m, a) => S.ssd = +a);
+  eat(/ (4|8|16|32|64) *(?:جيجا|gb|جيجابايت|جيجات)(?= )/g, (m, a) => S.ram = +a);
+  eat(/ (?:ال)?(?:جيل|gen) +(?:ال)?(\d+)(?= )/g, (m, a) => S.gen = +a);
+  eat(/ (?:(?:core|كور) *)?(?:i|اي) *([3579])(?= )/g, (m, a) => S.cpu = 'i' + a);
+  eat(/ (?:ryzen|رايزن|ريزن) *([3579])(?= )/g, (m, a) => S.cpu = 'Ryzen ' + a);
+  eat(/ (\d\d)(?:\.\d)? *(?:بوصه|انش|بوصات)(?= )/g, (m, a) => { if (+a >= 15) S.scr = 'big'; else if (+a < 14) S.scr = 'small'; });
+  const TH = '(?:الف|الاف|تلاف|k)', C = '(?: *(?:جنيه|جنيها|جم|ج))?';
+  eat(new RegExp(` (?:من|بين|ما +بين)? *(\\d+) *${TH}? *(?:الي|ل|لحد|لغايه|و|to) *(\\d+) *${TH}?${C}(?= )`, 'g'), (m, a, b) => { if (K(a) >= 3000 && K(b) > K(a) && +b >= 10) { S.min = K(a); S.bud = K(b); } });
+  eat(new RegExp(` (?:فوق|اكتر +من|اكثر +من|اعلي +من) +(\\d+) *(?:${TH})?${C}(?= )`, 'g'), (m, a) => { if (K(a) >= 3000) S.min = K(a); });
+  eat(new RegExp(` (?:ال)?(?:ميزاني\\S*|معايا|معاي|حدود|لحد|تحت|حوالي|اقل +من|لغايه|ب) +(?:(?:حدود|حوالي|في|لحد) +)*(\\d+) *(?:${TH})?${C}(?= )`, 'g'), (m, a) => { if (K(a) >= 3000) S.bud = K(a); });
+  eat(new RegExp(` (\\d+) *${TH}${C}(?= )`, 'g'), (m, a) => { S.bud = S.bud || K(a); });
+  eat(new RegExp(` (\\d{4,6})${C}(?= )`, 'g'), (m, a) => { if (+a >= 3000) S.bud = S.bud || +a; });
+  if (has(/هندس|اوتو *كاد|autocad|ريفي?ت|revit|ري?ندر|تصميم|مصمم|جرافيك|فوتو *شوب|photoshop|مونتاج|premiere|بريمير|سوليد|solid|ثري *دي|3 *(?:d|دي)|معمار|عماره/)) S.use = 'design';
+  else if (has(/برمج|كود|code|coding|developer|programm| (?:ال)?ويب/)) S.use = 'dev';
+  else if (has(/طالب|طلبه|دراس|مذاكر|جامع|كلي|مدرس|اوفيس|office|وورد|word|اكسل|excel|محاسب|مكتب|شغل|تصفح|يوتيوب|زوم|zoom|ثانوي|اونلاين/)) S.use = 'work';
+  if (has(/ريفي?ت|revit|سوليد|solid|3ds|ثري *دي +ماكس/)) S.os = 'win';
+  if (has(/جيم|العاب|لعب|gam/)) { S.gpu = true; S.os = 'win'; notes.push('مفيش عندنا أجهزة جيمنج مخصوص. دي أجهزة بكارت شاشة منفصل، فقول ليوسف اسم اللعبة قبل ما تشتري.'); }
+  if (!noGpu && has(/كا?رت +(?:ال)?(?:شاشه|منفصل|خارجي|جرافيك)|فيجا|nvidia|نفيديا/)) S.gpu = true;
+  if (!('touch' in S) && has(/تاتش|تتش| لمس|touch/)) S.touch = true;
+  if (has(/360|بيتقلب|بيلف|تابلت|tablet/)) S.flip = true;
+  if (!S.os && has(/ (?:ال)?(?:ماك|ابل|mac|apple|macbook)(?: *بوك)?(?= )/)) S.os = 'mac'; else if (has(/ويندوز|windows/)) S.os = 'win';
+  if (has(/شاشه +كبير/)) S.scr = 'big'; else if (has(/شاشه +صغير| (?:صغير|صغنن)/)) S.scr = 'small';
+  [['HP', / (?:hp|اتش +بي|elitebook|zbook|probook)(?= )/], ['Dell', / (?:dell|ديل|latitude|لاتيتيود)(?= )/], ['Lenovo', / (?:lenovo|لينوفو|thinkpad|ثينك *باد)(?= )/], ['Surface', / (?:surface|سيرفس|سيرفيس)(?= )/]].forEach(([b, re]) => { if (has(re)) S.brand = b; });
+  if (has(/بطاري/)) notes.push('صحة البطارية بتختلف من قطعة للتانية. يوسف هيبعتلك نسبتها قبل ما تطلب.');
+  if (has(/خفيف|وزن/)) notes.push('الوزن مش مكتوب عندنا لكل جهاز، فاسأل يوسف عليه.');
+  return { S, notes };
+}
+const aKeys = S => Object.keys(S).filter(k => S[k] !== undefined && A_COND[k]), aTest = (S, skip) => { const f = aKeys(S).filter(k => k !== skip).map(k => A_COND[k](S[k])[1]); return d => (S.brand || !A_CHR(d)) && f.every(x => x(d)); };
+const aMiss1 = (S, d) => aKeys(S).filter(k => !A_COND[k](S[k])[1](d)).map(k => k === 'bud' ? `أعلى من ميزانيتك بـ ${(d.price - S.bud).toLocaleString('en')} ج.م` : 'مش مطابق لشرط ' + A_COND[k](S[k])[0]).join('، و');
+/* لو مفيش جهاز بكل الشروط: يقول أنهي شرط اللي مانع، ويرشّح من غيره */
+function askFind(S) {
+  const n = LIST.filter(aTest(S)).length, run = skip => { const X = { ...S }; delete X[skip]; return ADVISE(X.use || 'any', X.bud || Infinity, aTest(X)); };
+  if (n) return { n, out: run('').out };
+  const drop = ['brand', 'gen', 'cpu', 'scr', 'touch', 'flip', 'min', 'ssd', 'ram', 'gpu', 'os', 'bud', 'use'].filter(k => k in S).map(k => ({ k, n: LIST.filter(aTest(S, k)).length })).filter(x => x.n);
+  if (drop.length) {
+    let out = run(drop[0].k).out.slice(0, 2); const up = drop[0].k !== 'bud' && LIST.filter(aTest(S, 'bud')).sort((a, b) => a.price - b.price)[0];
+    if (up && S.bud && !out.some(x => x.d === up)) out = [...out, { d: up, tag: 'فيه كل طلبك', why: 'كل المواصفات اللي طلبتها، بس أعلى من ميزانيتك', warn: '' }];
+    return { n: 0, drop, out: out.map(x => ({ ...x, tag: x.tag === 'المناسب لميزانيتك' ? 'الأقرب' : x.tag, warn: [aMiss1(S, x.d), x.warn].filter(Boolean).join('، و') })) };
+  }
+  return { n: 0, drop, out: ADVISE(S.use || 'any', S.bud || Infinity).out };
+}
+let aS = {}, aNotes = [], aText = '', aMiss = false;
+function askDraw(first) {
+  const on = (k, v) => aS[k] === v, btn = (k, v, t) => `<button type="button" class="aopt" data-k="${k}" data-v="${esc(JSON.stringify(v))}" aria-pressed="${on(k, v)}">${t}</button>`;
+  const base = { ram: 16, ssd: 512, gpu: true, touch: true, scr: 'big' }, more = aKeys(aS).filter(k => k !== 'use' && !(k in base && aS[k] === base[k]) && !(k === 'bud' && A_BUD.some(x => x[0] === aS.bud)));
+  const has = aKeys(aS).length, R = has ? askFind(aS) : null;
+  if (first) $('#qBox').innerHTML = `<h3 id="qTitle">قولّي محتاج إيه</h3><p>اكتبها بكلامك، أو اختار من تحت.</p>
+    <form id="asF" class="asf"><textarea id="asQ" rows="2" maxlength="240" placeholder="مثال: محتاج جهاز للبرمجة، رام 16، ومعايا 27 ألف" aria-label="اكتب اللي محتاجه"></textarea><button class="btn blue" type="submit">رشّحلي</button></form>
+    <div id="asO"></div><div id="asR" aria-live="polite"></div>`;
+  $('#asO').innerHTML = [['هتستخدمه في إيه؟', A_USE.map(([v, t]) => btn('use', v, t))], ['معاك لحد كام؟', A_BUD.map(([v, t]) => btn('bud', v, t))], ['لازم يكون فيه', [btn('ram', 16, 'رام 16GB أو أكتر'), btn('ssd', 512, 'تخزين 512GB أو أكتر'), btn('gpu', true, 'كارت شاشة منفصل'), btn('touch', true, 'تاتش'), btn('scr', 'big', 'شاشة كبيرة')]]]
+    .map(([t, b]) => `<div class="arow"><b>${t}</b><div>${b.join('')}</div></div>`).join('') + (more.length ? `<div class="arow"><b>وفهمت كمان</b><div>${more.map(k => `<button type="button" class="aopt" aria-pressed="true" data-x="${k}">${bidi(A_COND[k](aS[k])[0])} <span aria-label="شيل">×</span></button>`).join('')}</div></div>` : '');
+  if (!R) { $('#asR').innerHTML = aMiss && aNotes.length ? aNotes.map(t => `<p class="amsg">${esc(t)}</p>`).join('') + '<p class="amsg">وعلشان أرشّحلك أجهزة، اختار استخدامك وميزانيتك من فوق.</p>' + askWa() : aMiss ? '<p class="amsg">مافهمتش الطلب. اختار استخدامك وميزانيتك من فوق، أو ابعت نفس الكلام ليوسف.</p>' + askWa() : ''; return; }
+  const ids = R.out.map(x => x.d.id);
+  $('#asR').innerHTML = `<h4>${R.n ? (R.n === 1 ? 'جهاز واحد مناسب ليك' : R.n === 2 ? 'جهازين مناسبين ليك' : `${R.n} ${R.n > 10 ? 'جهاز' : 'أجهزة'} تناسبك${R.out.length > 1 && R.out.length < R.n ? '، ودول أحسنهم' : ''}`) : 'مفيش جهاز فيه كل ده مع بعض'}</h4>`
+    + (!R.n && R.drop.length ? `<p class="amsg">لو شلت شرط واحد: ${R.drop.slice(0, 3).map(x => `<button type="button" class="aopt" data-x="${x.k}">${bidi(A_COND[x.k](aS[x.k])[0])} <span aria-label="شيل">×</span></button>`).join(' ')}</p><p class="amsg">ودول الأقرب لطلبك:</p>` : '')
+    + aNotes.map(t => `<p class="amsg">${esc(t)}</p>`).join('')
+    + `<div class="picks">${R.out.map(({ d, tag, why, warn }) => `<button type="button" class="pk${tag === 'الأنسب' ? ' best' : ''}" data-go="${esc(d.id)}">${shot(d)}<span class="pk-t"><em>${bidi(tag)}</em><b>${esc(d.name)}</b><strong>${d.price.toLocaleString('en')} ج.م</strong><small>${bidi(why)}.</small>${warn ? `<small class="w">خد بالك: ${bidi(warn)}.</small>` : ''}</span></button>`).join('')}</div>${askWa(ids)}`;
+}
+function askWa(ids = []) {
+  const c = aKeys(aS).map(k => A_COND[k](aS[k])[0]), names = ids.map(id => LIST.find(d => d.id === id)).map(d => `${d.name} (${[d.cpu, d.ram].filter(Boolean).join('، ')})`);
+  const m = ['أهلاً يا يوسف، عايز ترشيح لاب توب.', aText && `كتبت: ${aText}`, c.length && `المطلوب: ${c.join('، ')}`, names.length && `الموقع رشّحلي: ${names.join(' / ')}`].filter(Boolean).join('\n');
+  return `<div class="actas">${ids.length > 1 ? `<button type="button" class="btn line" data-cmpall="${esc(ids.slice(0, CMP_MAX()).join(','))}">قارنهم ببعض</button>` : ''}<a class="btn wa" id="asWa" target="_blank" rel="noopener" href="${waLink(m)}">ابعت الطلب ده ليوسف</a></div>`;
+}
+function askRun(text) {
+  aText = text.trim().slice(0, 240); const { S, notes } = askParse(aText); aS = S; aNotes = notes; aMiss = !aKeys(S).length; askDraw();
+  $('#asR').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+  window.fbq?.('trackCustom', 'Assistant', { use: S.use || '', budget: S.bud || 0, found: LIST.filter(aTest(S)).length }); // من غير كلام العميل نفسه
+}
+$('#qBox').addEventListener('submit', e => { e.preventDefault(); const v = $('#asQ').value; if (!v.trim()) return $('#asQ').focus(); $('#asQ').blur(); askRun(v); });
+$('#qBox').addEventListener('keydown', e => { if (e.target.id === 'asQ' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#asF').requestSubmit(); } });
+$('#qBox').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) { closeQuiz(); openProduct(b.dataset.go); return; }
+  if (b.dataset.cmpall) { closeQuiz(); openCmp(b.dataset.cmpall.split(',')); return; }
+  if (b.dataset.x) delete aS[b.dataset.x]; else if (b.dataset.k) { const k = b.dataset.k, v = JSON.parse(b.dataset.v); if (aS[k] === v) delete aS[k]; else aS[k] = v; } else return;
+  aMiss = false; const key = b.dataset.k && `[data-k="${b.dataset.k}"][data-v='${b.dataset.v}']`; askDraw(); (key && $('#asO ' + key) || $('#qClose')).focus({ preventScroll: true });
+});
+function openAsk(text) { aS = {}; aNotes = []; aText = ''; aMiss = false; askDraw(true); quiz.classList.add('open'); document.body.style.overflow = 'hidden'; if (text) { $('#asQ').value = text; askRun(text); } else $('#qClose').focus(); }
+{ const p = new URLSearchParams(location.search), a = p.get('ask'), u = p.get('use'), m = +p.get('max'); // لينكات الإعلانات: ?ask= و ?use=design&max=27000
+  if (a !== null || u || m) setTimeout(() => {
+    try { const x = new URL(location.href); ['ask', 'use', 'max'].forEach(k => x.searchParams.delete(k)); history.replaceState(history.state, '', x); } catch {}
+    if (a !== null) return openAsk(a.slice(0, 240));
+    if ([...$('#hxUse').options].some(o => o.value === u)) $('#hxUse').value = u;
+    const o = [...$('#hxBud').options].map(o => +o.value).filter(v => v && v <= m).pop(); if (o) $('#hxBud').value = o;
+    $('#hxUse').dispatchEvent(new Event('change')); $('#hxGo').click();
+  }, 300); }
+
+{ const m = $('#menu'), open = () => { m.showModal(); $('#menuQ').value = $('#q').value; };
+  $('#menuBtn').addEventListener('click', () => { open(); m.querySelector('.mx').focus(); }); $('#srchBtn').addEventListener('click', () => { open(); $('#menuQ').focus(); });
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('.mx')) return m.close(); const a = e.target.closest('nav a'); if (!a) return; m.close(); if ('help' in a.dataset) { e.preventDefault(); openAsk(); } });
+  $('#menuF').addEventListener('submit', e => { e.preventDefault(); const q = $('#q'); q.value = $('#menuQ').value.trim(); q.dispatchEvent(new Event('input', { bubbles: true })); m.close(); $('.shop .toolbar').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }); }); }
 /* 4) لو اللينك فيه ?d=id افتح الجهاز على طول */
 (() => { const id = new URLSearchParams(location.search).get('d'); if (id && LIST.some(d => d.id === id)) setTimeout(() => openProduct(id), 300); })();
 </script>
