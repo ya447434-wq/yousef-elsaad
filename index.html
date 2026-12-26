@@ -974,6 +974,8 @@ header .h-social{display:none}
 @media(forced-colors:active){.lux h1 span,.lux h2 span{background:none;color:CanvasText}}
 @font-face{font-family:CairoFB;src:local('Tahoma'),local('Arial');ascent-override:130.4%;descent-override:57.1%;line-gap-override:0%}
 body,.lux,.lux h1,.lux h2,.lux .btn{font-family:Cairo,CairoFB,Tahoma,Arial,sans-serif}
+/* الشريحة القديمة تختفي الأول وبعدها الجديدة، علشان الكلام مايركبش على بعضه */
+.slide{transition:opacity .2s ease,visibility 0s .2s}.slide.on{transition:opacity .45s ease .2s,visibility 0s .2s}
 /* ===== 26-12: إصلاحات التقييم ===== */
 html{scroll-padding-top:70px}.shop .toolbar,#compare .sec-head{scroll-margin-top:14px}
 #menuBtn{display:none}
