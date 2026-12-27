@@ -1,13 +1,13 @@
 /* YOUSEF ELSAAD — قايمة الأجهزة اللي بتظهر في الموقع.
    الملف ده بيتحدّث أوتوماتيك (المهمة: sync-laptop-sheets).
-   آخر تحديث: 25-12-2026*/
-window.DEVICES_UPDATED = '25 ديسمبر 2026';
+   آخر تحديث: 27-12-2026*/
+window.DEVICES_UPDATED = '27 ديسمبر 2026';
 window.DEVICES = [
   { id:'eb845g7', brand:'HP', name:'HP EliteBook 845 G7', cpu:'Ryzen 5 PRO 4650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:15500, use:['work','dev'], tag:'الأكثر توافرًا', note:'متاح بحالات مختلفة',
     desc:'جهاز بيزنس عملي وخفيف للشغل والدراسة. متاح منه أجهزة بحالة ممتازة، وأجهزة عليها ملاحظات شكلية بسيطة بنقولك عليها بالتفصيل قبل الشراء.' },
   { id:'eb845g8', brand:'HP', name:'HP EliteBook 845 G8', cpu:'Ryzen 5 PRO 5650U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" FHD', touch:false, price:17500, use:['work','dev'], tag:'شغل ودراسة', note:'متاح بحالات مختلفة',
     desc:'معالج Ryzen 5 PRO من الجيل الأحدث. مناسب للشغل المكتبي والدراسة والبرمجة الخفيفة. فيه قطع من غير كاميرا أو من غير إضاءة كيبورد، وبنقولك قبل الشراء.' },
-  { id:'eb845g8t', brand:'HP', name:'HP EliteBook 845 G8 Touch', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" Touch', touch:true, price:18800, use:['work','dev'], tag:'تاتش',
+  { id:'eb845g8t', brand:'HP', name:'HP EliteBook 845 G8 Touch', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'14" Touch', touch:true, price:19500, use:['work','dev'], tag:'تاتش',
     desc:'Ryzen 7 بـ 8 أنوية وشاشة تاتش. أداء قوي للشغل والبرمجة.' },
   { id:'eb845g8r7', brand:'HP', name:'HP EliteBook 845 G8', cpu:'Ryzen 7 PRO 5850U', ram:'8GB DDR4', storage:'256GB SSD', gpu:'AMD Radeon', screen:'', touch:false, price:18800, use:['work','dev'], tag:'Ryzen 7',
     desc:'Ryzen 7 PRO بـ 8 أنوية، من غير تاتش. أداء قوي للشغل والبرمجة.' },
