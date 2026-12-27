@@ -992,6 +992,7 @@ html{scroll-padding-top:70px}.shop .toolbar,#compare .sec-head{scroll-margin-top
 .priv{margin:12px 0 0;font-size:13.5px;line-height:1.7;color:#6e6e73}.priv a{color:#0066cc;text-decoration:underline}
 .look-tabs button{min-height:44px}.b .wal{color:#0066cc;font-weight:600}
 @media(max-width:360px){.navcta{gap:4px}.logo{letter-spacing:1.5px;font-size:14px}}
+.ck #ckFail{margin:14px 0 10px}.ck [data-ck=send][disabled]{opacity:.6}
 </style>
 <!-- Meta Pixel: PageView + Contact (WhatsApp clicks). Off on localhost unless ?pixeltest -->
 <script>
@@ -1252,7 +1253,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
       <div class="m-box"><h4>📍 عاين الجهاز في مدينة نصر قبل ما تدفع</h4><p class="m-addr">82 شارع مصطفى النحاس، المنطقة السادسة، مدينة نصر، القاهرة</p><div class="m-go"><a class="btn blue sm" id="mBook" target="_blank" rel="noopener">احجز معاينة</a><a class="btn line sm" href="https://www.google.com/maps/search/?api=1&amp;query=82+%D8%B4%D8%A7%D8%B1%D8%B9+%D9%85%D8%B5%D8%B7%D9%81%D9%89+%D8%A7%D9%84%D9%86%D8%AD%D8%A7%D8%B3+%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D9%86%D8%B5%D8%B1+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">افتح الخريطة</a></div></div>
       <div class="m-box"><ul><li>ضمان سنة سوفتوير + 6 شهور هاردوير</li><li>14 يوم استبدال أو استرجاع</li><li>فاتورة مختومة مكتوب فيها الضمان</li><li>الجهاز بييجي بالشاحن الأصلي بتاعه</li><li>تقسيط من فرع مدينة نصر بس، على الأبلكيشنات أو فيزا المشتريات</li><li>هنبعتلك صور وفيديو الجهاز نفسه قبل ما تطلب</li></ul></div>
       <div class="m-acts"><button type="button" class="btn line" id="mBag">أضف لطلبي</button><button type="button" class="btn line" id="mFav">♡ المفضلة</button></div>
-      <div class="m-pay"><button type="button" class="btn p-ip" id="mIp">ادفع إنستا باي</button><button type="button" class="btn p-vf" id="mVf">ادفع فودافون كاش</button></div>
+      <div class="m-pay"><button type="button" class="btn p-ip" id="mIp">اطلب، وحوّل إنستا باي</button><button type="button" class="btn p-vf" id="mVf">اطلب، وحوّل فودافون كاش</button></div>
       <button type="button" class="btn blue" id="mOrder" style="margin-top:10px;min-height:50px">كاش عند الاستلام</button>
       <button type="button" class="btn line m-inst" id="mInst"><b>تقسيط</b><small>من فرع مدينة نصر بس، مش متاح مع التوصيل</small></button>
       <a class="btn wa" id="mWa" target="_blank" rel="noopener" style="margin-top:10px">اسأل على الجهاز في واتساب</a>
@@ -1513,7 +1514,7 @@ function render() {
   $('#count').textContent = `${list.length} موديل` + (onlyFav ? ' في المفضلة' : '');
   $('#grid').innerHTML = list.length ? list.map(d => `
     <article class="card" data-id="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.name)}">
-      <div class="pic${d.photo === false ? '' : ' real'}"><span class="badge">${esc(d.tag)}</span>${d.note ? `<span class="badge alt">${esc(d.note)}</span>` : ''}${shot(d)}<div class="go"><button type="button" class="ord" data-order="${esc(d.id)}" aria-label="اطلب ${esc(d.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>اطلب الآن</button><a class="owa" href="${esc(waLink(`أهلاً يا يوسف، عايز أطلب ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) بسعر ${d.price.toLocaleString('en')} جنيه`))}" target="_blank" rel="noopener" aria-label="اطلب ${esc(d.name)} على واتساب">${WAI}</a></div></div>
+      <div class="pic${d.photo === false ? '' : ' real'}"><span class="badge">${esc(d.tag)}</span>${d.note ? `<span class="badge alt">${esc(d.note)}</span>` : ''}${shot(d)}<div class="go"><button type="button" class="ord" data-order="${esc(d.id)}" aria-label="اطلب ${esc(d.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>اطلب الآن</button><a class="owa" href="${esc(waLink(`أهلاً يا يوسف، عندي سؤال عن ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}) بسعر ${d.price.toLocaleString('en')} جنيه`))}" target="_blank" rel="noopener" aria-label="اسأل عن ${esc(d.name)} على واتساب">${WAI}</a></div></div>
       <div class="body">
         <h3>${window.PAGES ? `<a href="p/${esc(d.id)}/" tabindex="-1">${esc(d.name)}</a>` : esc(d.name)}</h3>
         <p class="for">${esc(d.use.map(u => USE[u]).join(' · '))}</p>
@@ -1686,7 +1687,7 @@ $$('.reveal').forEach(el => io.observe(el));
 const SLIDES = [
   { id:'mbp2018', k:'لاب توب استيراد ألماني فرز أول', title:'ثقتك أغلى من أي بيعة.', sub:'البيعة بتخلص في يوم، وثقتك بتفضل معانا.', cta:['شوف الأجهزة والأسعار', '#shop'], help:true },
   { id:'zbfury', k:'HP ZBook Fury 15 G8', title:'قوة Workstation حقيقية.', sub:'كارت RTX A2000 ومعالج i7-11850H، لأوتوكاد وريفيت والريندر.', open:true },
-  { id:'lat7420', k:'التوصيل', title:'بنوصّل لكل محافظات مصر.', sub:`تحوّل ${POLICY.shipFee} جنيه شحن قبل الإرسال، وتمن الجهاز كاش للمندوب.`, wa:'أهلاً يا يوسف، عايز أطلب لاب توب يوصلني', ctaText:'اطلب على واتساب', more:['التفاصيل', '#policy'] },
+  { id:'lat7420', k:'التوصيل', title:'بنوصّل لكل محافظات مصر.', sub:`تحوّل ${POLICY.shipFee} جنيه شحن قبل الإرسال، وتمن الجهاز كاش للمندوب.`, cta:['اختار جهازك واطلبه', '#shop'] },
   { id:'eb845g9r7', k:'الضمان', title:'ضمان سنة. و14 يوم استرجاع.', sub:'سنة سوفتوير و6 شهور هاردوير، مكتوبين على فاتورة مختومة.', cta:['اعرف الشروط', '#policy'] },
   { id:'surface3', k:'التقسيط', title:'قسّطه براحتك.', sub:'على 9 أبلكيشنات أو بفيزا المشتريات، من فرع مدينة نصر بس.', cta:['اختار طريقة التقسيط', '#pay'] },
 ].filter(s => LIST.some(d => d.id === s.id));
@@ -2198,7 +2199,7 @@ function bill() {
 }
 const bankLabel = () => O.bank === 'بنك تاني' && O.bankName.trim() ? O.bankName.trim() : O.bank;
 const payText = () => ({ cash: O.ship === 'home' ? 'كاش عند الاستلام' : 'كاش في الفرع', vf: WALLET.vf, ip: WALLET.ip, app: `تقسيط على ${appName(O.app)}`, bank: `فيزا ${bankLabel()}` }[O.pay]);
-function orderText() {
+function orderText(paid) {
   const b = bill(), n = v => `${v.toLocaleString('en')} جنيه`;
   return [`أهلاً يا يوسف، طلب جديد رقم ${O.code}`, '',
     ...oItems().map((d, i) => `${i + 1}. ${d.name} (${[d.cpu, d.ram, d.storage].filter(Boolean).join(' / ')}): ${n(d.price)}`),
@@ -2207,8 +2208,8 @@ function orderText() {
     `الدفع: ${payText()}`, ...(b.inst ? [`تأكيد الحساب: ${sureText(O.sure)}`] : []),
     ...(b.inst ? [`المقدم: ${b.down ? n(b.down) : 'من غير مقدم'}`, `المبلغ المطلوب تقسيطه: ${n(b.loan)}`, `المدة: ${O.months}`] : []),
     ...(b.fee ? [`الشحن: ${n(b.fee)}`] : []), ...(b.comm ? [`عمولة فودافون كاش: ${n(b.comm)}`] : []), `الإجمالي: ${n(b.total)}`,
-    ...(b.full ? [`حوّلت ${n(b.send)} على ${WALLET[b.via]} من الموقع`] : b.send ? [`هحوّل ${n(b.send)} على ${WALLET[b.via]}`, `صفحة الدفع: ${payUrl({ via: b.via, send: b.send, code: O.code })}`] : []),
-    '', b.full ? 'ممكن تأكدلي إن التحويل وصل وتبعتلي صور الجهاز؟' : b.inst && O.sure === 'ask' ? `ممكن تأكدلي إن التقسيط على ${instName()} هينفع، وأجيلك إمتى؟` : b.inst ? 'أجيلك إمتى، وأجيب معايا إيه؟' : 'ممكن تبعتلي صور الجهاز الحقيقية؟'].join('\n');
+    ...(b.full ? [paid ? `حوّلت ${n(b.send)} على ${WALLET[b.via]} من الموقع` : `هحوّل ${n(b.send)} على ${WALLET[b.via]} بعد ما تأكدلي`] : b.send ? [`هحوّل ${n(b.send)} شحن على ${WALLET[b.via]} بعد ما تأكدلي، والباقي ${n(b.goods)} للمندوب`] : []),
+    '', paid ? 'ممكن تأكدلي إن التحويل وصل وتبعتلي صور الجهاز؟' : b.inst && O.sure === 'ask' ? `ممكن تأكدلي إن التقسيط على ${instName()} هينفع، وأجيلك إمتى؟` : b.inst ? 'أجيلك إمتى، وأجيب معايا إيه؟' : 'ممكن تبعتلي صور الجهاز الحقيقية؟'].join('\n');
 }
 
 const press = on => `aria-pressed="${!!on}"`;
@@ -2243,16 +2244,16 @@ function step1() {
     ${whereFields()}`;
   const pick = isInst() ? `<h4>هتقسّط بإيه؟</h4>${chips('pay', [['app', 'أبلكيشن تقسيط'], ['bank', 'فيزا المشتريات']])}${instPick()}` : '';
   return `${pick}${where}
-    <h4>بياناتك</h4>${whoFields()}<p class="priv">بياناتك بتتكتب في رسالة واتساب بس، ومابتتبعتش غير لما تدوس إرسال.${window.PAGES ? ' <a href="privacy/" target="_blank">الخصوصية</a>' : ''}</p>`;
+    <h4>بياناتك</h4>${whoFields()}<p class="priv">بياناتك بتوصل ليوسف لما تدوس "أكّد الطلب"، علشان يكلمك ويوصّلك الجهاز بس.${window.PAGES ? ' <a href="privacy/" target="_blank">الخصوصية</a>' : ''}</p>`;
 }
 function step2() {
   const b = bill(), home = O.ship === 'home';
   const office = `<div class="note">${LOGO.pin}<span>لازم تيجي الفرع، ماكينة التقسيط هناك بس: <b>${PAY.office.join('، ')}</b>. بتجرّب الجهاز وتستلمه في نفس الزيارة، ومن غير شحن.</span></div>`;
-  const feeVia = b.fee ? `<h4>الشحن (${b.fee} جنيه) هتحوّله على إيه؟</h4>${chips('via', Object.entries(WALLET))}${b.comm ? `<p class="hint">هتحوّل <b>${egp(b.send)}</b>، منهم ${egp(b.comm)} عمولة فودافون كاش. إنستا باي من غير العمولة دي.</p>` : ''}` : '';
+  const feeVia = b.fee ? `<h4>الشحن (${b.fee} جنيه) هتحوّله على إيه؟</h4><p class="hint" style="margin:0 0 10px">مش دلوقتي: بعد ما يوسف يأكدلك جهازك، وقبل ما نبعته.</p>${chips('via', Object.entries(WALLET))}${b.comm ? `<p class="hint">هتحوّل <b>${egp(b.send)}</b>، منهم ${egp(b.comm)} عمولة فودافون كاش. إنستا باي من غير العمولة دي.</p>` : ''}` : '';
   const plan = `<h4>المدة اللي تريحك</h4>${chips('months', PAY.months.map(t => [t, t]))}
     ${fld('ckDown', 'هتدفع مقدم كام؟ (لو حابب)', inp('ckDown', O.down, 'inputmode="numeric" dir="ltr" placeholder="0"'))}
     <p class="hint">هتقسّط <b id="ckLoan">${egp(b.loan)}</b>. المدة والمصاريف النهائية ${O.pay === 'app' ? 'بتحددها شركة التقسيط حسب حسابك' : 'بيحددها البنك حسب كارتك'}، ويوسف بيقولك القسط قبل ما توافق.</p>`;
-  const wallet = w => `<div class="more"><p class="hint" style="margin:0">المبلغ <b>${egp(b.send)}</b>${b.comm ? `، شامل <b>${egp(b.comm)}</b> عمولة` : ''}. ${w === 'ip' ? 'الأبلكيشن بيفتح على حساب يوسف، والمبلغ بيتنسخ لوحده.' : 'الأبلكيشن بيفتح، ورقم يوسف بيتنسخ لوحده.'}</p></div>`;
+  const wallet = w => `<div class="more"><p class="hint" style="margin:0">المبلغ <b>${egp(b.send)}</b>${b.comm ? `، شامل <b>${egp(b.comm)}</b> عمولة` : ''}. متحوّلش حاجة دلوقتي: سجّل الطلب، وحوّل بعد ما يوسف يأكدلك جهازك.</p></div>`;
   const extra = {
     cash: `<div class="more">${feeVia}<p class="hint">${home ? `وتدفع <b>${egp(b.goods)}</b> للمندوب لما الجهاز يوصلك.` : O.branch === PAY.office[0] ? `هتشوف الجهاز وتجرّبه في فرع ${esc(O.branch)}، وبعدين تدفع <b>${egp(b.goods)}</b>.` : `بتستلم الجهاز من فرع ${esc(O.branch)} وتدفع <b>${egp(b.goods)}</b>. لو عايز تعاينه الأول، اختار فرع مدينة نصر.`}</p></div>`,
     app: `<div class="more">${office}${instPick()}${plan}</div>`,
@@ -2261,39 +2262,58 @@ function step2() {
   };
   return `<h4>هتدفع إزاي؟</h4><div class="meth">${[
     ['cash', home ? 'كاش عند الاستلام' : 'كاش في الفرع', home ? `تحوّل ${POLICY.shipFee} شحن قبل الإرسال، وتمن الجهاز للمندوب` : O.branch === PAY.office[0] ? 'شوف الجهاز وجرّبه وبعدين ادفع' : 'ادفع لما تستلم الجهاز'],
-    ['ip', 'إنستا باي', 'يفتحلك الأبلكيشن على طول'],
-    ['vf', 'فودافون كاش', `يفتحلك الأبلكيشن على طول. عمولة ${PAY.vfFee} جنيه على كل 1,000`],
+    ['ip', 'إنستا باي', 'تحوّل بعد ما نأكدلك الطلب'],
+    ['vf', 'فودافون كاش', `تحوّل بعد ما نأكدلك الطلب. عمولة ${PAY.vfFee} جنيه على كل 1,000`],
     ['app', 'تقسيط على أبلكيشن', 'أمان، وكونتكت، وڤاليو، و6 غيرهم'],
     ['bank', 'فيزا المشتريات', 'من كل البنوك'],
   ].map(([k, t, s]) => `${k === 'app' ? `<h4 class="only">تقسيط من فرع ${PAY.office[0]} بس</h4>` : ''}<button type="button" class="mrow" data-set="pay:${k}" ${press(O.pay === k)}>${ico(k)}<span><b>${t}</b><small>${s}</small></span></button>${O.pay === k ? extra[k] : ''}`).join('')}</div>`;
 }
-const payNote = b => b.full ? 'بتدفع من الأبلكيشن بتاعك' : b.send ? `مفيش دفع دلوقتي. قبل الإرسال تحوّل ${egp(b.send)} شحن، والباقي ${egp(b.goods)} كاش للمندوب` : 'الجهاز متاح، ومفيش أي تحويل مقدم';
+const payNote = b => b.full ? 'مفيش دفع دلوقتي. بتحوّل بعد ما يوسف يأكدلك جهازك' : b.send ? `مفيش دفع دلوقتي. بعد ما يوسف يأكدلك جهازك تحوّل ${egp(b.send)} شحن، والباقي ${egp(b.goods)} كاش للمندوب` : b.inst ? 'مفيش دفع دلوقتي' : 'مفيش دفع مقدم. بتدفع لما تستلم من الفرع';
 function step3() {
   const b = bill(), row = (k, v, c = '') => `<div class="${c}"><span>${k}</span><b class="v">${v}</b></div>`;
   return `<h4>راجع طلبك</h4><div class="bill">${oItems().map(d => `<div><b class="ltr">${esc(d.name)}</b><b>${egp(d.price)}</b></div>`).join('')}
     ${row('الدفع', esc(payText()))}${b.inst ? row('تأكيد الحساب', esc(sureText(O.sure))) : ''}${b.inst ? row('المقدم', b.down ? egp(b.down) : 'من غير مقدم') + row('هيتقسّط', egp(b.loan)) + row('المدة', O.months) : ''}
     ${row('الاستلام', shipTo() === 'home' ? esc(`${O.gov}، ${O.addr}`) : b.inst ? `فرع ${PAY.office[0]}` : `فرع ${esc(O.branch)}`)}${b.fee ? row('الشحن', egp(b.fee)) : ''}${b.comm ? row('عمولة فودافون كاش', egp(b.comm)) : ''}${row('الاسم', esc(O.name))}${row('الموبايل', `<span class="ltr" style="display:inline-block;color:inherit">${esc(digits(O.phone))}</span>`)}${row('الإجمالي', egp(b.total))}${!b.full && b.send ? row('تحوّلهم قبل الإرسال', egp(b.send)) + row('وتدفع للمندوب كاش', egp(b.goods)) : ''}</div>
-    <p class="hint">الزرار هيفتحلك واتساب والطلب مكتوب جاهز. دوس "إرسال" هناك، ويوسف بنفسه هيرد عليك ويبعتلك صور الجهاز الحقيقية. <b>${payNote(b)}.</b></p>`;
+    <p class="hint">دوس "أكّد الطلب" ويوسف بنفسه هيكلمك على رقمك، ويبعتلك صور الجهاز الحقيقية. <b>${payNote(b)}.</b></p>${O.fail ? `<p class="err" id="ckFail" role="alert">${O.fail}</p><a class="btn wa full" target="_blank" rel="noopener" href="${esc(waLink(orderText()))}">ابعت الطلب على واتساب</a>` : ''}`;
 }
 function nextSteps() {
   const b = bill(), r = [];
   if (b.inst) return [`تتفقوا على ميعاد وتيجي الفرع: ${PAY.office.join('، ')}.`, 'تجرّب الجهاز بنفسك، ويوسف يقولك القسط النهائي قبل ما توافق.', `تقسّط على الماكينة${O.pay === 'app' ? ` بحسابك على ${appName(O.app)}` : ' بالفيزا بتاعتك'}، وتستلم الجهاز.`];
-  if (b.send) r.push(`تحوّل ${egp(b.send)}${b.full ? '' : ' شحن'} على ${WALLET[b.via]}${b.comm ? `، شامل ${egp(b.comm)} عمولة` : ''}.`);
+  if (b.send) r.push(`بعد ما يأكدلك، تحوّل ${egp(b.send)}${b.full ? '' : ' شحن'} على ${WALLET[b.via]}${b.comm ? `، شامل ${egp(b.comm)} عمولة` : ''}.`);
   const cash = O.pay === 'cash' ? egp(b.goods) : '';
   r.push(O.ship === 'home' ? `الجهاز يوصلك لحد عندك${cash ? `، وتدفع ${cash} للمندوب` : ''}.` : `تستلم من فرع ${O.branch}${cash ? O.branch === PAY.office[0] ? `، وتدفع ${cash} بعد ما تجرّب الجهاز` : `، وتدفع ${cash} لما تستلمه` : ''}.`);
   return r;
 }
 /* شاشة ما بعد الطلب: بترجع للعميل كمان لو فتح الموقع تاني */
 function step4(t) {
-  const amt = t.send.toLocaleString('en');
-  return `<div class="ck-done"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>طلبك رقم <span class="latin">${esc(t.code)}</span> جاهز</h3><p>لو لسه مادوستش "إرسال" جوه واتساب، ابعته من هنا:</p>
-    <a class="btn wa full" target="_blank" rel="noopener" href="${esc(waLink(t.text))}">افتح واتساب وابعت الطلب</a></div>
-    <h4>اللي هيحصل بعد كده</h4><ol class="steps"><li>يوسف يرد عليك ويبعتلك صور الجهاز الحقيقية.</li>${t.next.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    ${t.send ? `<h4>الدفع</h4><div class="wcard solo w-${t.via}" style="height:190px"><div class="top">${ico(t.via)}<b>${WALLET[t.via]}</b></div><div class="mid"><small>هتحوّل</small><strong style="font-size:34px">${amt}</strong></div></div>
-    <button type="button" class="btn blue full" data-ck="pay">ادفع دلوقتي</button><p class="hint" style="text-align:center">الجهاز متاح، وتقدر تدفع دلوقتي.</p>` : ''}`;
+  return `<div class="ck-done"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>طلبك رقم <span class="latin">${esc(t.code)}</span> اتسجل</h3><p>مش محتاج تعمل حاجة تانية. يوسف هيكلمك على <b class="ltr" style="display:inline-block">${esc(t.phone)}</b>.</p></div>
+    <h4>اللي هيحصل بعد كده</h4><ol class="steps"><li>يوسف يكلمك ويبعتلك صور الجهاز الحقيقية.</li>${t.next.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <a class="btn ghost full" target="_blank" rel="noopener" href="${esc(waLink(t.text))}">مستعجل؟ ابعت الطلب كمان على واتساب</a>
+    ${t.send ? '<button type="button" class="linkb" data-ck="pay" style="display:block;margin:12px auto 0">يوسف أكدلك؟ افتح صفحة التحويل</button>' : ''}`;
 }
 
 let doneOrder = null;
+/* ===== 27-12: الطلب بيتسجل من الموقع نفسه (طلب محمد مخزن بموافقة يوسف) =====
+   واتساب بقى اختياري بعد التسجيل. Purchase بيتبعت بعد ما السيرفر يأكد إن الطلب اتحفظ بس. */
+const ORDER_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8795/order' : 'https://elsaad-clicks.pages.dev/order';
+let placing = false;
+async function placeOrder() {
+  if (placing) return; placing = true; O.fail = ''; renderCk(false);
+  const b = bill(), text = orderText(), code = O.code, ids = oItems().map(d => d.id), phone = digits(O.phone);
+  let saved = false;
+  try {
+    const r = await fetch(ORDER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ code, items: ids, name: O.name.trim(), phone, ship: shipTo(), gov: shipTo() === 'home' ? O.gov : '', addr: shipTo() === 'home' ? O.addr.trim() : `فرع ${branchOf()}`, pay: O.pay, total: b.total, text, src: SRC }) });
+    saved = r.ok;
+  } catch {}
+  placing = false;
+  if (!saved) { O.fail = 'الطلب ماتسجلش، غالبًا من النت. دوس تاني، أو ابعته على واتساب:'; if (ck.open) { renderCk(false); $('#ckFail')?.scrollIntoView({ block: 'center' }); } return; }
+  window.fbq?.('track', 'Purchase', { content_ids: ids, content_type: 'product', num_items: ids.length, value: b.goods, currency: 'EGP' }, { eventID: code });
+  doneOrder = { code, send: b.send, via: b.via, next: nextSteps(), text, phone, from: 4 };
+  // بيتحفظ على جهاز العميل من غير اسمه أو عنوانه
+  try { localStorage.setItem('ye_order', JSON.stringify({ code, send: b.send, via: b.via, next: doneOrder.next, at: Date.now() })); } catch {}
+  O.step = 4; renderCk(); showResume(); $('#ckBody').focus();
+}
 function renderCk(top = true) {
   const b = bill(), body = $('#ckBody'), y = body.scrollTop, end = O.step > 3;
   ck.classList.toggle('end', end);
@@ -2307,7 +2327,7 @@ function renderCk(top = true) {
   body.innerHTML = O.step === 5 ? payView(doneOrder) : end ? step4(doneOrder) : [step1, step2, step3][O.step - 1]();
   body.scrollTop = top ? 0 : y;
   $('#ckFoot').innerHTML = end ? '<button type="button" class="btn ghost" style="flex:1" data-ck="close">رجوع للموقع</button>'
-    : `<div class="sum"><small>الإجمالي</small><b>${b.total.toLocaleString('en')}</b> ج.م</div>${O.step > 1 ? '<button type="button" class="btn txt" data-ck="back">رجوع</button>' : ''}${O.step === 2 && b.full ? walletBtn('data-ck="wallet"', b.via, 'btn blue') : O.step < 3 ? `<button type="button" class="btn blue" data-ck="next">${O.step === 1 ? 'كمّل للدفع' : 'راجع الطلب'}</button>` : `<a class="btn wa" data-ck="send" target="_blank" rel="noopener" href="${esc(waLink(orderText()))}">أكّد على واتساب</a>`}`;
+    : `<div class="sum"><small>الإجمالي</small><b>${b.total.toLocaleString('en')}</b> ج.م</div>${O.step > 1 ? '<button type="button" class="btn txt" data-ck="back">رجوع</button>' : ''}${O.step < 3 ? `<button type="button" class="btn blue" data-ck="next">${O.step === 1 ? 'كمّل للدفع' : 'راجع الطلب'}</button>` : `<button type="button" class="btn blue" data-ck="send" ${placing ? 'disabled' : ''}>${placing ? 'بيتسجل...' : 'أكّد الطلب'}</button>`}`;
 }
 const needsAddr = () => shipTo() === 'home' && (!O.gov || O.addr.trim().length < 5);
 function checkStep(who = O.step === 1) {
@@ -2356,22 +2376,12 @@ ck.addEventListener('click', async e => {
   if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); const t = cp.textContent; cp.textContent = 'اتنسخ ✓'; setTimeout(() => { cp.textContent = t; }, 1600); } catch { prompt('انسخ:', cp.dataset.copy); } }
   if (act === 'close') closeCk();
   if (act === 'pay') openPay(doneOrder);
-  if (act === 'wallet') {
-    if (needsAddr()) { e.preventDefault(); O.step = 1; checkStep(); renderCk(); return; }
-    goWallet(walletOrder(2));
-  }
   if (act === 'back') { O.step--; O.err = {}; renderCk(); $('#ckBody').focus(); }
   if (act === 'next') {
     if (checkStep()) { O.step = O.step === 2 && needsAddr() ? 1 : O.step + 1; if (O.step === 1) checkStep(); renderCk(); $('#ckBody').focus(); }
     else { renderCk(false); const b = ck.querySelector('.bad') || ck.querySelector('.err'); b.scrollIntoView({ block: 'center' }); b.focus?.({ preventScroll: true }); }
   }
-  if (act === 'send') {
-    const b = bill();
-    doneOrder = { code: O.code, send: b.send, via: b.via, next: nextSteps(), text: orderText(), from: 4 };
-    // بيتحفظ على جهاز العميل من غير اسمه أو عنوانه
-    try { localStorage.setItem('ye_order', JSON.stringify({ code: O.code, send: b.send, via: b.via, next: doneOrder.next, at: Date.now() })); } catch {}
-    setTimeout(() => { O.step = 4; renderCk(); showResume(); }, 300);
-  }
+  if (act === 'send') placeOrder();
 });
 ck.addEventListener('input', e => {
   const k = { ckAddr: 'addr', ckName: 'name', ckPhone: 'phone', ckDown: 'down', ckBankName: 'bankName', ckAppName: 'appOther' }[e.target.id]; if (!k) return;
@@ -2391,7 +2401,7 @@ function renderPay() {
   const d = LIST.find(x => x.id === $('#payDev').value) || LIST[0], p = d.price, inst = wPay === 'app' || wPay === 'bank', now = !!WALLET[wPay], wfee = wShip === 'home' ? POLICY.shipFee : 0, fee = now ? wfee : POLICY.shipFee, comm = wPay === 'vf' ? vfComm(p + fee) : 0, inc = wfee ? 'شامل الشحن' : 'استلام من الفرع';
   const sel = CARDS.findIndex(c => c[0] === wPay), small = matchMedia('(max-width:640px)').matches, gap = small ? 172 : 202;
   const face = {
-    cash: ['بتدفع لما تستلم', p, 'توصيل لباب بيتك', 'أو من الفرع'], ip: ['بتدفع من الأبلكيشن', p + wfee, inc, 'على طول'], vf: ['بتدفع من الأبلكيشن', p + wfee + vfComm(p + wfee), wfee ? 'شامل الشحن والعمولة' : 'شامل العمولة', 'على طول'],
+    cash: ['بتدفع لما تستلم', p, 'توصيل لباب بيتك', 'أو من الفرع'], ip: ['بتحوّل بعد التأكيد', p + wfee, inc, 'مفيش دفع دلوقتي'], vf: ['بتحوّل بعد التأكيد', p + wfee + vfComm(p + wfee), wfee ? 'شامل الشحن والعمولة' : 'شامل العمولة', 'مفيش دفع دلوقتي'],
     app: ['بتقسّط لحد', p, `<span class="dots">${PAY.apps.slice(0, 5).map(a => ico(a[0])).join('')}</span>`, `من فرع ${PAY.office[0]} بس`], bank: ['بتقسّط لحد', p, 'من كل البنوك', `من فرع ${PAY.office[0]} بس`],
   };
   $$('#wallet .wcard').forEach((c, i) => {
@@ -2408,10 +2418,9 @@ function renderPay() {
     cash: 'الجهاز يوصلك لأي محافظة وتدفع تمنه للمندوب. ولو هتستلم من الفرع، مفيش شحن.',
     app: wApp === 'other' ? 'مش لاقي أبلكيشنك؟ اكتب اسمه في الطلب، وأكّد مع يوسف على واتساب إنه متاح قبل ما تيجي الفرع.' : `هات موبايلك وعليه حسابك على ${appName(wApp)}، وتعالى الفرع: ${PAY.office.join('، ')}. تجرّب الجهاز وتعرف القسط النهائي قبل ما توافق.`,
     bank: `تعالى بكارتك الفرع: ${PAY.office.join('، ')}. الكارت بيتحط على الماكينة قدامك، ومحدش بيطلب رقمه.`,
-  }[wPay] || (wPay === 'ip' ? 'الزرار بيفتح إنستا باي على حساب يوسف، والمبلغ بيتنسخ لوحده. لما ترجع، اكتب عنوانك وابعته.' : `الزرار بيفتح أنا فودافون، ورقم يوسف بيتنسخ لوحده. الصقه في خانة الرقم واكتب المبلغ. لما ترجع، اكتب عنوانك وابعته. العمولة ${PAY.vfFee} جنيه على كل 1,000.`);
-  $('#paySafe').textContent = now ? 'بتدفع من الأبلكيشن بتاعك، ومفيش بيانات بتتكتب هنا' : wPay === 'cash' && fee ? 'مفيش دفع دلوقتي. الشحن بيتحوّل قبل الإرسال بعد ما تشوف صور جهازك' : 'الجهاز متاح، ومفيش أي تحويل مقدم';
-  $('#payGo').textContent = { cash: 'اطلب وادفع عند الاستلام', app: `احجز ميعاد التقسيط في الفرع`, bank: 'احجز ميعاد التقسيط في الفرع' }[wPay] || `${IS_PHONE ? 'افتح' : 'ادفع'} ${IS_PHONE ? APP[wPay] : WALLET[wPay]}${IS_PHONE ? ' وادفع' : ''}`;
-  $('#payGo').href = now && IS_PHONE ? appUrl(wPay) : '#pay';
+  }[wPay] || (`سجّل الطلب الأول، وحوّل بعد ما يوسف يأكدلك جهازك.${wPay === 'vf' ? ` العمولة ${PAY.vfFee} جنيه على كل 1,000.` : ''}`);
+  $('#paySafe').textContent = wPay === 'cash' ? 'مفيش دفع دلوقتي. الشحن بيتحوّل بعد ما يوسف يأكدلك جهازك' : 'مفيش فلوس بتتدفع دلوقتي';
+  $('#payGo').textContent = { cash: 'اطلب وادفع عند الاستلام', app: `احجز ميعاد التقسيط في الفرع`, bank: 'احجز ميعاد التقسيط في الفرع' }[wPay] || `اطلب، وحوّل ${WALLET[wPay]}`;
 }
 $('#wallet').addEventListener('click', e => { const c = e.target.closest('[data-w]'); if (c) { wPay = c.dataset.w; renderPay(); } });
 $('#wallet').addEventListener('keydown', e => {
@@ -2422,8 +2431,7 @@ $('#payApps').addEventListener('click', e => { const b = e.target.closest('[data
 $('#payDev').addEventListener('change', renderPay); addEventListener('resize', renderPay);
 $('#payShip').addEventListener('click', e => { const b = e.target.closest('[data-wship]'); if (b) { wShip = b.dataset.wship; renderPay(); $(`#payShip [data-wship="${wShip}"]`).focus({ preventScroll: true }); } });
 $('#payGo').addEventListener('click', e => {
-  if (WALLET[wPay]) { if (!IS_PHONE) e.preventDefault(); setOrder([$('#payDev').value], wPay, wShip); goWallet(walletOrder(0)); return; }
-  e.preventDefault(); openCk([$('#payDev').value], wPay === 'app' ? { pay: 'app', app: wApp } : { pay: wPay });
+  e.preventDefault(); openCk([$('#payDev').value], wPay === 'app' ? { pay: 'app', app: wApp } : { pay: wPay, ship: wShip });
 });
 /* QR Code Generator, (c) 2009 Kazuhiko Arase, MIT */
 (()=>{var U=function(d,p){let s=d,l=j[p],e=null,t=0,u=null,x=[],y={},h=function(r,c){t=s*4+17,e=(function(n){let f=new Array(n);for(let i=0;i<n;i+=1){f[i]=new Array(n);for(let g=0;g<n;g+=1)f[i][g]=null}return f})(t),a(0,0),a(t-7,0),a(0,t-7),D(),P(),I(r,c),s>=7&&E(r),u==null&&(u=$(s,l,x)),m(u,c)},a=function(r,c){for(let n=-1;n<=7;n+=1)if(!(r+n<=-1||t<=r+n))for(let f=-1;f<=7;f+=1)c+f<=-1||t<=c+f||(0<=n&&n<=6&&(f==0||f==6)||0<=f&&f<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=f&&f<=4?e[r+n][c+f]=!0:e[r+n][c+f]=!1)},_=function(){let r=0,c=0;for(let n=0;n<8;n+=1){h(!0,n);let f=O.getLostPoint(y);(n==0||r>f)&&(r=f,c=n)}return c},P=function(){for(let r=8;r<t-8;r+=1)e[r][6]==null&&(e[r][6]=r%2==0);for(let r=8;r<t-8;r+=1)e[6][r]==null&&(e[6][r]=r%2==0)},D=function(){let r=O.getPatternPosition(s);for(let c=0;c<r.length;c+=1)for(let n=0;n<r.length;n+=1){let f=r[c],i=r[n];if(e[f][i]==null)for(let g=-2;g<=2;g+=1)for(let A=-2;A<=2;A+=1)g==-2||g==2||A==-2||A==2||g==0&&A==0?e[f+g][i+A]=!0:e[f+g][i+A]=!1}},E=function(r){let c=O.getBCHTypeNumber(s);for(let n=0;n<18;n+=1){let f=!r&&(c>>n&1)==1;e[Math.floor(n/3)][n%3+t-8-3]=f}for(let n=0;n<18;n+=1){let f=!r&&(c>>n&1)==1;e[n%3+t-8-3][Math.floor(n/3)]=f}},I=function(r,c){let n=l<<3|c,f=O.getBCHTypeInfo(n);for(let i=0;i<15;i+=1){let g=!r&&(f>>i&1)==1;i<6?e[i][8]=g:i<8?e[i+1][8]=g:e[t-15+i][8]=g}for(let i=0;i<15;i+=1){let g=!r&&(f>>i&1)==1;i<8?e[8][t-i-1]=g:i<9?e[8][15-i-1+1]=g:e[8][15-i-1]=g}e[t-8][8]=!r},m=function(r,c){let n=-1,f=t-1,i=7,g=0,A=O.getMaskFunction(c);for(let B=t-1;B>0;B-=2)for(B==6&&(B-=1);;){for(let M=0;M<2;M+=1)if(e[f][B-M]==null){let T=!1;g<r.length&&(T=(r[g]>>>i&1)==1),A(f,B-M)&&(T=!T),e[f][B-M]=T,i-=1,i==-1&&(g+=1,i=7)}if(f+=n,f<0||t<=f){f-=n,n=-n;break}}},Z=function(r,c){let n=0,f=0,i=0,g=new Array(c.length),A=new Array(c.length);for(let b=0;b<c.length;b+=1){let C=c[b].dataCount,L=c[b].totalCount-C;f=Math.max(f,C),i=Math.max(i,L),g[b]=new Array(C);for(let R=0;R<g[b].length;R+=1)g[b][R]=255&r.getBuffer()[R+n];n+=C;let S=O.getErrorCorrectPolynomial(L),Q=K(g[b],S.getLength()-1).mod(S);A[b]=new Array(S.getLength()-1);for(let R=0;R<A[b].length;R+=1){let F=R+Q.getLength()-A[b].length;A[b][R]=F>=0?Q.getAt(F):0}}let B=0;for(let b=0;b<c.length;b+=1)B+=c[b].totalCount;let M=new Array(B),T=0;for(let b=0;b<f;b+=1)for(let C=0;C<c.length;C+=1)b<g[C].length&&(M[T]=g[C][b],T+=1);for(let b=0;b<i;b+=1)for(let C=0;C<c.length;C+=1)b<A[C].length&&(M[T]=A[C][b],T+=1);return M},$=function(r,c,n){let f=Y.getRSBlocks(r,c),i=G();for(let A=0;A<n.length;A+=1){let B=n[A];i.put(B.getMode(),4),i.put(B.getLength(),O.getLengthInBits(B.getMode(),r)),B.write(i)}let g=0;for(let A=0;A<f.length;A+=1)g+=f[A].dataCount;if(i.getLengthInBits()>g*8)throw"code length overflow. ("+i.getLengthInBits()+">"+g*8+")";for(i.getLengthInBits()+4<=g*8&&i.put(0,4);i.getLengthInBits()%8!=0;)i.putBit(!1);for(;!(i.getLengthInBits()>=g*8||(i.put(236,8),i.getLengthInBits()>=g*8));)i.put(17,8);return Z(i,f)};y.addData=function(r,c){c=c||"Byte";let n=null;switch(c){case"Numeric":n=V(r);break;case"Alphanumeric":n=q(r);break;case"Byte":n=z(r);break;case"Kanji":n=tt(r);break;default:throw"mode:"+c}x.push(n),u=null},y.isDark=function(r,c){if(r<0||t<=r||c<0||t<=c)throw r+","+c;return e[r][c]},y.getModuleCount=function(){return t},y.make=function(){if(s<1){let r=1;for(;r<40;r++){let c=Y.getRSBlocks(r,l),n=G();for(let i=0;i<x.length;i++){let g=x[i];n.put(g.getMode(),4),n.put(g.getLength(),O.getLengthInBits(g.getMode(),r)),g.write(n)}let f=0;for(let i=0;i<c.length;i++)f+=c[i].dataCount;if(n.getLengthInBits()<=f*8)break}s=r}h(!1,_())},y.createTableTag=function(r,c){r=r||2,c=typeof c=="undefined"?r*4:c;let n="";n+='<table style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: "+c+"px;",n+='">',n+="<tbody>";for(let f=0;f<y.getModuleCount();f+=1){n+="<tr>";for(let i=0;i<y.getModuleCount();i+=1)n+='<td style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: 0px;",n+=" width: "+r+"px;",n+=" height: "+r+"px;",n+=" background-color: ",n+=y.isDark(f,i)?"#000000":"#ffffff",n+=";",n+='"/>';n+="</tr>"}return n+="</tbody>",n+="</table>",n},y.createSvgTag=function(r,c,n,f){let i={};typeof arguments[0]=="object"&&(i=arguments[0],r=i.cellSize,c=i.margin,n=i.alt,f=i.title),r=r||2,c=typeof c=="undefined"?r*4:c,n=typeof n=="string"?{text:n}:n||{},n.text=n.text||null,n.id=n.text?n.id||"qrcode-description":null,f=typeof f=="string"?{text:f}:f||{},f.text=f.text||null,f.id=f.text?f.id||"qrcode-title":null;let g=y.getModuleCount()*r+c*2,A,B,M,T,b="",C;for(C="l"+r+",0 0,"+r+" -"+r+",0 0,-"+r+"z ",b+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',b+=i.scalable?"":' width="'+g+'px" height="'+g+'px"',b+=' viewBox="0 0 '+g+" "+g+'" ',b+=' preserveAspectRatio="xMinYMin meet"',b+=f.text||n.text?' role="img" aria-labelledby="'+H([f.id,n.id].join(" ").trim())+'"':"",b+=">",b+=f.text?'<title id="'+H(f.id)+'">'+H(f.text)+"</title>":"",b+=n.text?'<description id="'+H(n.id)+'">'+H(n.text)+"</description>":"",b+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',b+='<path d="',M=0;M<y.getModuleCount();M+=1)for(T=M*r+c,A=0;A<y.getModuleCount();A+=1)y.isDark(M,A)&&(B=A*r+c,b+="M"+B+","+T+C);return b+='" stroke="transparent" fill="black"/>',b+="</svg>",b},y.createDataURL=function(r,c){r=r||2,c=typeof c=="undefined"?r*4:c;let n=y.getModuleCount()*r+c*2,f=c,i=n-c;return ot(n,n,function(g,A){if(f<=g&&g<i&&f<=A&&A<i){let B=Math.floor((g-f)/r),M=Math.floor((A-f)/r);return y.isDark(M,B)?0:1}else return 1})},y.createImgTag=function(r,c,n){r=r||2,c=typeof c=="undefined"?r*4:c;let f=y.getModuleCount()*r+c*2,i="";return i+="<img",i+=' src="',i+=y.createDataURL(r,c),i+='"',i+=' width="',i+=f,i+='"',i+=' height="',i+=f,i+='"',n&&(i+=' alt="',i+=H(n),i+='"'),i+="/>",i};let H=function(r){let c="";for(let n=0;n<r.length;n+=1){let f=r.charAt(n);switch(f){case"<":c+="&lt;";break;case">":c+="&gt;";break;case"&":c+="&amp;";break;case'"':c+="&quot;";break;default:c+=f;break}}return c},W=function(r){r=typeof r=="undefined"?2:r;let n=y.getModuleCount()*1+r*2,f=r,i=n-r,g,A,B,M,T,b={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},C={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},L="";for(g=0;g<n;g+=2){for(B=Math.floor((g-f)/1),M=Math.floor((g+1-f)/1),A=0;A<n;A+=1)T="\u2588",f<=A&&A<i&&f<=g&&g<i&&y.isDark(B,Math.floor((A-f)/1))&&(T=" "),f<=A&&A<i&&f<=g+1&&g+1<i&&y.isDark(M,Math.floor((A-f)/1))?T+=" ":T+="\u2588",L+=r<1&&g+1>=i?C[T]:b[T];L+=`
@@ -2465,7 +2473,7 @@ function leave() { P.left = true; copyText(doneOrder.via === 'ip' ? String(doneO
   /* آيفون: Safari بيسأل «فتح في أنا فودافون؟». لو الأبلكيشن مش موجود العميل بيفضل هنا ويلاقي البديل */
   if (IS_IOS && doneOrder.via === 'vf') { P.away = false; setTimeout(() => { if (P.away || document.hidden || !ck.open || O.step !== 5 || P.at !== 1) return; P.stuck = true; renderCk(); }, 3500); }
 }
-function quickPay(via) { const id = modal.dataset.id; closeModal(); setOrder([id], via, 'home'); openPay(walletOrder(0)); }
+function quickPay(via) { openCk([modal.dataset.id], { pay: via, ship: 'home' }); }
 /* فودافون بيرجع لنفس الشاشة عشان الرقم والمبلغ يفضلوا قدامه */
 function resumeOrder(o, at = o.left && o.via === 'ip' ? 2 : 1) {
   if (o.full) { setOrder(o.ids || [], o.via, o.ship, o.code); O.branch = o.branch || O.branch; openPay({ ...o, from: 0 }, at); }
@@ -2497,7 +2505,7 @@ function payView(t) {
     <ol class="ps-steps">${['ادفع', 'ابعت طلبك', 'تأكيد يوسف'].map((x, i) => `<li class="${i + 1 < P.at ? 'past' : i + 1 === P.at ? 'now' : ''}" ${i + 1 === P.at ? 'aria-current="step"' : ''}><i>${i + 1 < P.at ? '✓' : i + 1}</i>${x}</li>`).join('')}</ol>
     <div class="ps-body">${[one, two, done][P.at - 1]}</div></div>`;
 }
-const sendText = t => t.full && oItems().length ? orderText() : `أهلاً يا يوسف، حوّلت ${t.send.toLocaleString('en')} جنيه على ${WALLET[t.via]}${/^YE-/.test(t.code) ? ` للطلب رقم ${t.code}` : ''}. دي صورة التحويل:`;
+const sendText = t => t.full && oItems().length ? orderText(true) : `أهلاً يا يوسف، حوّلت ${t.send.toLocaleString('en')} جنيه على ${WALLET[t.via]}${/^YE-/.test(t.code) ? ` للطلب رقم ${t.code}` : ''}. دي صورة التحويل:`;
 function openPay(t, at = 1) {
   doneOrder = t; P.at = at; P.left = P.stuck = false;
   P.form = !!(t.full && oItems().length) && !checkStep(true); O.err = {};
